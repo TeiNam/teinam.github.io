@@ -1,0 +1,244 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "KURE 모델군",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/kure-family.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {
+          "label": "모델",
+          "visible": true
+        },
+        "database": {
+          "label": "저장하는 것",
+          "visible": true
+        },
+        "external": {
+          "label": "필요한 인덱스",
+          "visible": true
+        },
+        "cloud": {
+          "label": "쓰는 상황",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "d",
+      "label": "단일 벡터"
+    },
+    {
+      "id": "sp",
+      "label": "희소 벡터"
+    },
+    {
+      "id": "l",
+      "label": "다중 벡터"
+    },
+    {
+      "id": "r",
+      "label": "리랭커"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "d1",
+      "lane": "d",
+      "col": 1,
+      "type": "backend",
+      "label": "KURE-v3",
+      "sublabel": "1.1B",
+      "width": 160
+    },
+    {
+      "id": "d2",
+      "lane": "d",
+      "col": 2,
+      "type": "database",
+      "label": "문서당 벡터 1개",
+      "sublabel": "2,048차원",
+      "width": 160
+    },
+    {
+      "id": "d3",
+      "lane": "d",
+      "col": 3,
+      "type": "external",
+      "label": "일반 벡터 DB",
+      "sublabel": "벡터 하나짜리 컬렉션",
+      "width": 160
+    },
+    {
+      "id": "d4",
+      "lane": "d",
+      "col": 4,
+      "type": "cloud",
+      "label": "1차 검색",
+      "sublabel": "벡터 DB 하나로 바로 사용",
+      "width": 160
+    },
+    {
+      "id": "sp1",
+      "lane": "sp",
+      "col": 1,
+      "type": "backend",
+      "label": "KURE-Sparse",
+      "sublabel": "593M, 149M",
+      "width": 160
+    },
+    {
+      "id": "sp2",
+      "lane": "sp",
+      "col": 2,
+      "type": "database",
+      "label": "단어별 가중치",
+      "sublabel": "대부분 0인 벡터",
+      "width": 160
+    },
+    {
+      "id": "sp3",
+      "lane": "sp",
+      "col": 3,
+      "type": "external",
+      "label": "역색인",
+      "sublabel": "BM25 자리",
+      "width": 160
+    },
+    {
+      "id": "sp4",
+      "lane": "sp",
+      "col": 4,
+      "type": "cloud",
+      "label": "1차 검색",
+      "sublabel": "하이브리드 검색",
+      "width": 160
+    },
+    {
+      "id": "l1",
+      "lane": "l",
+      "col": 1,
+      "type": "backend",
+      "label": "KURE-v2",
+      "sublabel": "154M",
+      "width": 160
+    },
+    {
+      "id": "l2",
+      "lane": "l",
+      "col": 2,
+      "type": "database",
+      "label": "토큰마다 벡터",
+      "sublabel": "128차원",
+      "width": 160
+    },
+    {
+      "id": "l3",
+      "lane": "l",
+      "col": 3,
+      "type": "external",
+      "label": "다중 벡터 인덱스",
+      "sublabel": "PLAID 등",
+      "width": 160
+    },
+    {
+      "id": "l4",
+      "lane": "l",
+      "col": 4,
+      "type": "cloud",
+      "label": "품질 우선",
+      "sublabel": "검색 품질이 최우선일 때",
+      "width": 160
+    },
+    {
+      "id": "r1",
+      "lane": "r",
+      "col": 1,
+      "type": "backend",
+      "label": "KURE-Reranker",
+      "sublabel": "1.7B, 149M",
+      "width": 160
+    },
+    {
+      "id": "r2",
+      "lane": "r",
+      "col": 2,
+      "type": "database",
+      "label": "저장하지 않음",
+      "sublabel": "질의와 문서를 함께 읽음",
+      "width": 160
+    },
+    {
+      "id": "r3",
+      "lane": "r",
+      "col": 3,
+      "type": "external",
+      "label": "인덱스 없음",
+      "sublabel": "후보에만 적용",
+      "width": 160
+    },
+    {
+      "id": "r4",
+      "lane": "r",
+      "col": 4,
+      "type": "cloud",
+      "label": "재정렬",
+      "sublabel": "1차 검색 결과의 순서 교정",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "from": "d1",
+      "to": "d2"
+    },
+    {
+      "from": "d2",
+      "to": "d3"
+    },
+    {
+      "from": "d3",
+      "to": "d4"
+    },
+    {
+      "from": "sp1",
+      "to": "sp2"
+    },
+    {
+      "from": "sp2",
+      "to": "sp3"
+    },
+    {
+      "from": "sp3",
+      "to": "sp4"
+    },
+    {
+      "from": "l1",
+      "to": "l2"
+    },
+    {
+      "from": "l2",
+      "to": "l3"
+    },
+    {
+      "from": "l3",
+      "to": "l4"
+    },
+    {
+      "from": "r1",
+      "to": "r2"
+    },
+    {
+      "from": "r2",
+      "to": "r3"
+    },
+    {
+      "from": "r3",
+      "to": "r4"
+    }
+  ]
+}
