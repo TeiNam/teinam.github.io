@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Python과 Rust를 잇는 세 가지 방법",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/rust-python-boundary.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "Python 쪽",
+          "visible": true
+        },
+        "external": {
+          "label": "연결 방법",
+          "visible": true
+        },
+        "backend": {
+          "label": "Rust로 만드는 일",
+          "visible": true
+        },
+        "cloud": {
+          "label": "옮기는 이유",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "a",
+      "label": "같은 프로세스에서 호출"
+    },
+    {
+      "id": "b",
+      "label": "메모리 형식 공유"
+    },
+    {
+      "id": "c",
+      "label": "별도 서비스"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "a1",
+      "lane": "a",
+      "col": 1,
+      "type": "frontend",
+      "label": "Python 코드",
+      "sublabel": "함수처럼 호출",
+      "width": 160
+    },
+    {
+      "id": "a2",
+      "lane": "a",
+      "col": 2,
+      "type": "external",
+      "label": "PyO3",
+      "sublabel": "Python 확장 모듈",
+      "width": 160
+    },
+    {
+      "id": "a3",
+      "lane": "a",
+      "col": 3,
+      "type": "backend",
+      "label": "핫패스",
+      "sublabel": "파서, 검증",
+      "width": 160
+    },
+    {
+      "id": "b1",
+      "lane": "b",
+      "col": 1,
+      "type": "frontend",
+      "label": "Python 코드",
+      "sublabel": "복사 없이 읽음",
+      "width": 160
+    },
+    {
+      "id": "b2",
+      "lane": "b",
+      "col": 2,
+      "type": "external",
+      "label": "Arrow",
+      "sublabel": "컬럼형 메모리 형식",
+      "width": 160
+    },
+    {
+      "id": "b3",
+      "lane": "b",
+      "col": 3,
+      "type": "backend",
+      "label": "데이터 엔진",
+      "sublabel": "Polars, DataFusion",
+      "width": 160
+    },
+    {
+      "id": "c1",
+      "lane": "c",
+      "col": 1,
+      "type": "frontend",
+      "label": "Python 코드",
+      "sublabel": "요청을 보냄",
+      "width": 160
+    },
+    {
+      "id": "c2",
+      "lane": "c",
+      "col": 2,
+      "type": "external",
+      "label": "HTTP",
+      "sublabel": "서비스 호출",
+      "width": 160
+    },
+    {
+      "id": "c3",
+      "lane": "c",
+      "col": 3,
+      "type": "backend",
+      "label": "서빙",
+      "sublabel": "추론, API",
+      "width": 160
+    },
+    {
+      "id": "a4",
+      "lane": "a",
+      "col": 4,
+      "type": "cloud",
+      "label": "CPU 병목",
+      "sublabel": "파싱·토크나이징·집계",
+      "width": 160
+    },
+    {
+      "id": "b4",
+      "lane": "b",
+      "col": 4,
+      "type": "cloud",
+      "label": "대용량 처리",
+      "sublabel": "피처 파이프라인, ETL",
+      "width": 160
+    },
+    {
+      "id": "c4",
+      "lane": "c",
+      "col": 4,
+      "type": "cloud",
+      "label": "짧은 지연",
+      "sublabel": "동시 요청이 많은 서빙",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "from": "a1",
+      "to": "a2"
+    },
+    {
+      "from": "b1",
+      "to": "b2"
+    },
+    {
+      "from": "c1",
+      "to": "c2"
+    },
+    {
+      "from": "a2",
+      "to": "a3"
+    },
+    {
+      "from": "b2",
+      "to": "b3"
+    },
+    {
+      "from": "c2",
+      "to": "c3"
+    },
+    {
+      "from": "a3",
+      "to": "a4"
+    },
+    {
+      "from": "b3",
+      "to": "b4"
+    },
+    {
+      "from": "c3",
+      "to": "c4"
+    }
+  ]
+}

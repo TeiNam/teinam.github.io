@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "전략 패턴의 세 가지 구현",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/rust-strategy-choice.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "조건",
+          "visible": true
+        },
+        "backend": {
+          "label": "구현 방법",
+          "visible": true
+        },
+        "database": {
+          "label": "호출·분기 방식",
+          "visible": true
+        },
+        "cloud": {
+          "label": "결과",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "g",
+      "label": "제네릭"
+    },
+    {
+      "id": "d",
+      "label": "트레이트 객체"
+    },
+    {
+      "id": "e",
+      "label": "enum"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "g1",
+      "lane": "g",
+      "col": 1,
+      "type": "external",
+      "label": "컴파일할 때 정해짐",
+      "sublabel": "구현이 코드에 고정",
+      "width": 160
+    },
+    {
+      "id": "g2",
+      "lane": "g",
+      "col": 2,
+      "type": "backend",
+      "label": "제네릭",
+      "sublabel": "<S: Strategy>",
+      "width": 160
+    },
+    {
+      "id": "g3",
+      "lane": "g",
+      "col": 3,
+      "type": "database",
+      "label": "정적 디스패치",
+      "sublabel": "타입마다 코드 생성",
+      "width": 160
+    },
+    {
+      "id": "d1",
+      "lane": "d",
+      "col": 1,
+      "type": "external",
+      "label": "실행 중에 바뀜",
+      "sublabel": "주입·교체, 외부 구현",
+      "width": 160
+    },
+    {
+      "id": "d2",
+      "lane": "d",
+      "col": 2,
+      "type": "backend",
+      "label": "dyn Trait",
+      "sublabel": "&dyn Strategy",
+      "width": 160
+    },
+    {
+      "id": "d3",
+      "lane": "d",
+      "col": 3,
+      "type": "database",
+      "label": "동적 디스패치",
+      "sublabel": "실행 중 vtable 조회",
+      "width": 160
+    },
+    {
+      "id": "e1",
+      "lane": "e",
+      "col": 1,
+      "type": "external",
+      "label": "경우가 정해짐",
+      "sublabel": "설정·직렬화 대상",
+      "width": 160
+    },
+    {
+      "id": "e2",
+      "lane": "e",
+      "col": 2,
+      "type": "backend",
+      "label": "enum",
+      "sublabel": "enum Backend",
+      "width": 160
+    },
+    {
+      "id": "e3",
+      "lane": "e",
+      "col": 3,
+      "type": "database",
+      "label": "match 분기",
+      "sublabel": "모든 경우를 강제",
+      "width": 160
+    },
+    {
+      "id": "g4",
+      "lane": "g",
+      "col": 4,
+      "type": "cloud",
+      "label": "조회 비용 없음",
+      "sublabel": "실행 중에 구현을 찾지 않음",
+      "width": 160
+    },
+    {
+      "id": "d4",
+      "lane": "d",
+      "col": 4,
+      "type": "cloud",
+      "label": "조회 비용 있음",
+      "sublabel": "호출을 인라인하지 못함",
+      "width": 160
+    },
+    {
+      "id": "e4",
+      "lane": "e",
+      "col": 4,
+      "type": "cloud",
+      "label": "누락은 컴파일 오류",
+      "sublabel": "빠뜨린 경우를 알려 줌",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "from": "g1",
+      "to": "g2"
+    },
+    {
+      "from": "g2",
+      "to": "g3"
+    },
+    {
+      "from": "d1",
+      "to": "d2"
+    },
+    {
+      "from": "d2",
+      "to": "d3"
+    },
+    {
+      "from": "e1",
+      "to": "e2"
+    },
+    {
+      "from": "e2",
+      "to": "e3"
+    },
+    {
+      "from": "g3",
+      "to": "g4"
+    },
+    {
+      "from": "d3",
+      "to": "d4"
+    },
+    {
+      "from": "e3",
+      "to": "e4"
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "에이전트 작업 순서와 사람의 자리",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/rust-ai-verify-loop.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "사람이 하는 일",
+          "visible": true
+        },
+        "cloud": {
+          "label": "에이전트가 하는 일",
+          "visible": true
+        },
+        "backend": {
+          "label": "도구가 검사",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "h",
+      "label": "사람"
+    },
+    {
+      "id": "a",
+      "label": "에이전트와 도구"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "h1",
+      "lane": "h",
+      "col": 0,
+      "type": "frontend",
+      "label": "인터페이스·규칙",
+      "sublabel": "타입, 오류 타입, 금지 사항"
+    },
+    {
+      "id": "h2",
+      "lane": "h",
+      "col": 5,
+      "type": "frontend",
+      "label": "리뷰",
+      "sublabel": "설계·보안·의존성"
+    },
+    {
+      "id": "a1",
+      "lane": "a",
+      "col": 1,
+      "type": "cloud",
+      "label": "계획",
+      "sublabel": "무엇을 바꿀지"
+    },
+    {
+      "id": "a2",
+      "lane": "a",
+      "col": 2,
+      "type": "cloud",
+      "label": "구현",
+      "sublabel": "코드 생성·수정"
+    },
+    {
+      "id": "a3",
+      "lane": "a",
+      "col": 3,
+      "type": "backend",
+      "label": "컴파일·린트",
+      "sublabel": "build, clippy"
+    },
+    {
+      "id": "a4",
+      "lane": "a",
+      "col": 4,
+      "type": "backend",
+      "label": "테스트",
+      "sublabel": "cargo test"
+    },
+    {
+      "id": "a5",
+      "lane": "a",
+      "col": 5,
+      "type": "cloud",
+      "label": "작은 PR",
+      "sublabel": "변경 이유 설명"
+    }
+  ],
+  "edges": [
+    {
+      "from": "h1",
+      "to": "a1",
+      "label": "경계를 정함",
+      "variant": "default"
+    },
+    {
+      "from": "a1",
+      "to": "a2"
+    },
+    {
+      "from": "a2",
+      "to": "a3"
+    },
+    {
+      "from": "a3",
+      "to": "a4"
+    },
+    {
+      "from": "a4",
+      "to": "a5",
+      "label": "통과",
+      "variant": "default"
+    },
+    {
+      "from": "a4",
+      "to": "a2",
+      "label": "실패 로그 재투입",
+      "variant": "emphasis"
+    },
+    {
+      "from": "a5",
+      "to": "h2",
+      "label": "검토 요청",
+      "variant": "default"
+    }
+  ],
+  "mainPath": [
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+  ]
+}
