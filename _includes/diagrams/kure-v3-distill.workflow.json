@@ -1,0 +1,137 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "KURE-v3의 교사 점수 증류",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/kure-v3-distill.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "학습 데이터",
+          "visible": true
+        },
+        "cloud": {
+          "label": "교사",
+          "visible": true
+        },
+        "backend": {
+          "label": "학생(KURE-v3)",
+          "visible": true
+        },
+        "database": {
+          "label": "손실",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "t",
+      "label": "교사"
+    },
+    {
+      "id": "s",
+      "label": "학생"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "t1",
+      "lane": "t",
+      "col": 1,
+      "type": "external",
+      "label": "질의와 후보 11개",
+      "sublabel": "정답 1개, 오답 10개",
+      "width": 160
+    },
+    {
+      "id": "t2",
+      "lane": "t",
+      "col": 2,
+      "type": "cloud",
+      "label": "교사 점수",
+      "sublabel": "데이터에 저장된 값",
+      "width": 160
+    },
+    {
+      "id": "t3",
+      "lane": "t",
+      "col": 3,
+      "type": "cloud",
+      "label": "교사 분포",
+      "sublabel": "min-max, 온도 0.2",
+      "width": 160
+    },
+    {
+      "id": "s1",
+      "lane": "s",
+      "col": 1,
+      "type": "backend",
+      "label": "KURE-v3 임베딩",
+      "sublabel": "질의 1개, 문서 11개",
+      "width": 160
+    },
+    {
+      "id": "s2",
+      "lane": "s",
+      "col": 2,
+      "type": "backend",
+      "label": "유사도 점수",
+      "sublabel": "질의와 각 문서",
+      "width": 160
+    },
+    {
+      "id": "s3",
+      "lane": "s",
+      "col": 3,
+      "type": "backend",
+      "label": "학생 분포",
+      "sublabel": "min-max, 온도 0.2",
+      "width": 160
+    },
+    {
+      "id": "s4",
+      "lane": "s",
+      "col": 4,
+      "type": "database",
+      "label": "KL 발산",
+      "sublabel": "네 가지 차원에서 계산",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "from": "t1",
+      "to": "t2"
+    },
+    {
+      "from": "t2",
+      "to": "t3"
+    },
+    {
+      "from": "t1",
+      "to": "s1"
+    },
+    {
+      "from": "s1",
+      "to": "s2"
+    },
+    {
+      "from": "s2",
+      "to": "s3"
+    },
+    {
+      "from": "s3",
+      "to": "s4"
+    },
+    {
+      "from": "t3",
+      "to": "s4",
+      "label": "따라갈 목표",
+      "variant": "emphasis"
+    }
+  ]
+}
