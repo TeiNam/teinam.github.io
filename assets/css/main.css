@@ -231,6 +231,47 @@ p { text-wrap: pretty; }
 .pillar h3 { font-size: 19px; }
 .pillar h3 a { color: var(--ink); }
 .pillar p { margin: 0; font-size: 14px; color: var(--ink2); }
+.arcade-slot { padding: 36px 48px 0; } /* .recent 와 같은 좌우 안쪽 여백 — 박스가 Recent writing·all posts 폭 안에 들어간다 */
+.arcade-banner {
+  /* 사이트 색 변수만 쓴다 — 라이트·다크 토글을 따라가고 홈의 차분한 톤을 깨지 않는다 */
+  position: relative; overflow: hidden; display: flex; align-items: center; gap: 28px;
+  height: 84px; padding: 0 28px; border-radius: 10px;
+  border: 1px solid var(--line); color: var(--ink);
+  background: repeating-linear-gradient(0deg, var(--line2) 0 1px, transparent 1px 4px), var(--note-bg);
+  transition: border-color 0.2s ease;
+}
+/* 쓸고 지나가는 빛 — transform 만 움직인다 */
+.arcade-banner::after {
+  content: ""; position: absolute; inset: 0; width: 30%; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent-line), transparent); opacity: 0.35;
+  transform: translateX(-120%); animation: arcade-sweep 5s ease-in-out infinite;
+}
+.arcade-title { display: grid; gap: 2px; white-space: nowrap; }
+.arcade-neon { font-family: var(--mono); font-size: 11px; letter-spacing: 0.24em; color: var(--accent); animation: arcade-flicker 6s infinite; }
+.arcade-title strong { font-size: 19px; line-height: 1.2; }
+.arcade-tag { font-size: 12px; color: var(--ink3); }
+.arcade-marquee {
+  flex: 1; min-width: 0; overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.arcade-track { display: flex; width: max-content; animation: arcade-scroll 32s linear infinite; }
+.arcade-list { display: flex; }
+.arcade-list span { padding: 0 16px; font-family: var(--mono); font-size: 12.5px; color: var(--ink2); white-space: nowrap; }
+.arcade-list span::before { content: "★"; margin-right: 16px; color: var(--accent); }
+.arcade-go {
+  padding: 9px 16px; border: 1px solid var(--accent-line); border-radius: 6px; background: var(--surface);
+  font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap;
+}
+.arcade-coin { animation: arcade-blink 1.2s steps(1) infinite; }
+.arcade-banner:hover, .arcade-banner:focus-visible { border-color: var(--accent-line); }
+.arcade-banner:hover .arcade-track, .arcade-banner:focus-visible .arcade-track { animation-play-state: paused; }
+.arcade-banner:hover .arcade-list span, .arcade-banner:focus-visible .arcade-list span { color: var(--ink); }
+.arcade-banner:hover .arcade-go, .arcade-banner:focus-visible .arcade-go { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+@keyframes arcade-scroll { to { transform: translateX(-50%); } }
+@keyframes arcade-sweep { 0%, 40% { transform: translateX(-120%); } 100% { transform: translateX(420%); } }
+@keyframes arcade-blink { 50% { opacity: 0.3; } } /* 0 이면 꺼진 순간 버튼이 빈 칸으로 보인다 */
+@keyframes arcade-flicker { 0%, 93%, 100% { opacity: 1; } 94% { opacity: 0.55; } 97% { opacity: 0.75; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .recent { padding: 44px 48px; display: flex; flex-direction: column; gap: 22px; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; }
 .section-head h2 { font-size: 22px; }
@@ -538,6 +579,11 @@ p { text-wrap: pretty; }
   /* 3칸 밴드가 세로로 쌓이면 칼럼 구분선(오른쪽 선)이 의미를 잃는다. 아래 선으로 바꾼다. */
   .pillar { border-right: 0; border-bottom: 1px solid var(--line); padding: 26px 24px; }
   .pillar:last-child { border-bottom: 0; }
+  /* 좁은 화면에서는 제목·버튼을 윗줄에, 전광판을 아랫줄 전체 폭에 둔다 */
+  .arcade-slot { padding: 28px 24px 0; }
+  .arcade-banner { flex-wrap: wrap; height: auto; padding: 16px 18px; gap: 12px 16px; }
+  .arcade-title { flex: 1; }
+  .arcade-marquee { order: 3; flex-basis: 100%; }
   /* 1fr 은 minmax(auto, 1fr) 라 최소 폭 660px 인 다이어그램·표가 칼럼째 화면 밖으로 민다.
      데스크톱처럼 0 을 최소로 둬야 넓은 요소가 자기 스크롤 안에서만 넘친다. */
   .article-grid, .docs-shell { grid-template-columns: minmax(0, 1fr); padding: 32px 24px 56px; }
@@ -560,4 +606,6 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  /* 무한 반복 애니메이션은 0.01ms 로 줄이면 오히려 깜박인다. 배너는 아예 멈춘다 */
+  .arcade-banner *, .arcade-banner::after { animation: none !important; }
 }
