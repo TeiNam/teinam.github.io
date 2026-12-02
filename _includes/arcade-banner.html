@@ -1,0 +1,21 @@
+{%- comment %}
+  홈 3칸(pillars)과 Recent writing 사이의 오락실 박스 배너. 폭은 .recent 의 본문 폭(좌우 48px 안쪽)에 맞춘다. 외부 사이트라 새 탭으로 연다.
+  게임 이름은 games.rastalion.dev 대문의 카드 제목을 손으로 옮긴 것이다 — 게임이 늘면 여기도 고친다.
+  전광판은 같은 목록을 두 번 이어 붙이고 -50% 만큼 흘려 끊김 없이 돈다. 두 번째 목록은 스크린 리더에서 뺀다.
+{% endcomment -%}
+{%- assign games = "커피 러시안 룰렛,다트 룰렛,스톱워치 범인,뒤집기 7,라이어 게임,다이스 러너,DRIP FIGHTER II" | split: "," -%}
+<div class="arcade-slot">
+<a class="arcade-banner" href="https://games.rastalion.dev" target="_blank" rel="noopener">
+  <span class="arcade-title"><span class="arcade-neon">ARCADE</span><strong>rastalion 오락실</strong><span class="arcade-tag">설치 없이 링크 하나로 바로 한 판</span></span>
+  <span class="arcade-marquee">
+    <span class="arcade-track">
+      {%- for round in (1..2) %}
+      <span class="arcade-list"{% if round == 2 %} aria-hidden="true"{% endif %}>
+        {%- for g in games %}<span>{{ g }}</span>{% endfor -%}
+      </span>
+      {%- endfor %}
+    </span>
+  </span>
+  <span class="arcade-go"><span class="arcade-coin">INSERT COIN</span> ↗<span class="sr-only"> (새 탭에서 열림)</span></span>
+</a>
+</div>
