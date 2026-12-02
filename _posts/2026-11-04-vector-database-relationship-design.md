@@ -5,11 +5,11 @@ category: ai/ml
 excerpt: "조인이 없거나 약한 벡터 DB에서 레코드 사이의 관계를 표현하는 방법을 정리합니다. ID만 저장하고 두 번 조회하기, 필드를 복사하는 비정규화, DB의 참조 기능을 비교하고, 같은 문서의 청크를 묶는 그룹핑과 Weaviate의 교차 참조·ref2vec-centroid로 만든 추천 스키마를 손으로 계산할 수 있는 예제와 함께 다룹니다."
 last_modified_at: 2026-11-04
 series: "벡터 DB"
-series_index: "7 / 7"
+series_index: "7 / 8"
 image: /assets/img/og/vector-database-relationship-design.png
 ---
 
-**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · **7. 관계 설계**
+**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · **7. 관계 설계** · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/)
 
 [6편](/writing/vector-database-metadata-design/)까지는 레코드 하나 안에 무엇을 담을지를 다뤘습니다. ID·벡터·원문을 정하고 필터와 권한과 추적에 쓰는 메타데이터를 붙였습니다. 서비스를 키우다 보면 레코드와 레코드 사이의 관계가 필요해집니다.
 
@@ -576,7 +576,7 @@ ref2vec-centroid 문서에는 논문(`Article`)이 문단(`Paragraph`)을 참조
 | 추천 결과에 이미 좋아한 상품이 나옴 | 좋아한 상품의 ID를 필터로 뺌 | 7절 |
 | 평점을 반영하거나 싫어요를 반영함 | 앱에서 가중 평균 계산, Qdrant 추천 API의 positive·negative | 8절 |
 
-자기 서비스에서 확인할 것도 남겨 둡니다.
+운영하는 서비스에서 확인할 것도 남겨 둡니다.
 
 - 레코드마다 복사해 둔 필드가 어떤 원본에서 왔는지, 원본이 바뀌면 누가 언제 사본을 고치는지 정해져 있나요?
 - 상위 결과 중 같은 문서의 청크가 몇 개인지 재 봤나요? 그룹핑을 켜면 결과의 문서 수가 얼마나 늘어나나요?

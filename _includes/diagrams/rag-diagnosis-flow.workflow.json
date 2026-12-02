@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "틀린 답의 원인을 찾는 순서",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/rag-diagnosis-flow.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": { "label": "확인할 질문", "visible": true },
+        "backend": { "label": "조치", "visible": true },
+        "cloud": { "label": "통과", "visible": true }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "check", "label": "확인" },
+    { "id": "act", "label": "조치" }
+  ],
+  "nodes": [
+    { "id": "q1", "lane": "check", "col": 0, "type": "external", "label": "응답이 맞았나요", "width": 160 },
+    { "id": "q2", "lane": "check", "col": 1, "type": "external", "label": "검색 지표가 좋나요", "sublabel": "Hit · nDCG", "width": 160 },
+    { "id": "q3", "lane": "check", "col": 2, "type": "external", "label": "답이 든 문서가", "sublabel": "컬렉션에 있나요", "width": 160 },
+    { "id": "q4", "lane": "check", "col": 3, "type": "external", "label": "답이 존재하나요", "width": 160 },
+    { "id": "pass", "lane": "act", "col": 0, "type": "cloud", "label": "통과", "width": 160 },
+    { "id": "resp", "lane": "act", "col": 1, "type": "backend", "label": "응답 쪽 수정", "sublabel": "프롬프트·모델·청크 수", "width": 160 },
+    { "id": "retr", "lane": "act", "col": 2, "type": "backend", "label": "검색 쪽 수정", "sublabel": "청킹·추출·임베딩·리랭킹", "width": 160 },
+    { "id": "add", "lane": "act", "col": 3, "type": "backend", "label": "문서 수집", "sublabel": "인덱스에 추가", "width": 160 },
+    { "id": "unknown", "lane": "act", "col": 4, "type": "backend", "label": "“근거 없음” 응답", "sublabel": "프롬프트에 지시", "width": 160 }
+  ],
+  "edges": [
+    { "from": "q1", "to": "pass", "label": "맞음" },
+    { "from": "q1", "to": "q2", "label": "틀림" },
+    { "from": "q2", "to": "resp", "label": "좋음" },
+    { "from": "q2", "to": "q3", "label": "나쁨" },
+    { "from": "q3", "to": "retr", "label": "있음" },
+    { "from": "q3", "to": "q4", "label": "없음" },
+    { "from": "q4", "to": "add", "label": "존재함" },
+    { "from": "q4", "to": "unknown", "label": "존재하지 않음" }
+  ]
+}

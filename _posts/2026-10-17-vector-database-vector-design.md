@@ -5,11 +5,11 @@ category: ai/ml
 excerpt: "레코드에 dense·sparse 벡터를 어떻게 두는지, 원문을 어떤 단위로 잘라 벡터로 만드는지를 작은 예제와 함께 정리합니다. 모델의 차원·입력 길이 제약, 청크 크기 실험 결과, 분할 방식과 부모-자식 검색 구성을 공식 문서와 공개 실험에 근거해 다룹니다."
 last_modified_at: 2026-10-17
 series: "벡터 DB"
-series_index: "5 / 7"
+series_index: "5 / 8"
 image: /assets/img/og/vector-database-vector-design.png
 ---
 
-**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · **5. 벡터 구조와 청킹 전략** · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/)
+**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · **5. 벡터 구조와 청킹 전략** · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/)
 
 [4편](/writing/vector-database-schema-design/)에서 사내 문서 검색 서비스의 컬렉션을 나눴습니다. 이제 그 안에 레코드를 넣을 차례입니다. 그런데 50쪽짜리 취업규칙을 통째로 벡터 하나로 만들면 “연차휴가는 언제 생기나요?”라는 질문에 맞는 조항을 집어내기 어렵습니다. 50쪽 분량은 대부분의 임베딩 모델 입력 상한을 넘어서 뒷부분이 잘리고, 들어간 부분도 숫자 배열 하나에 뭉뚱그려 담기기 때문입니다. 반대로 문장마다 벡터를 만들면 “이 조항은 계약직에는 적용하지 않습니다” 같은 문장은 ‘이 조항’이 어떤 조항인지 담지 못한 채 저장됩니다.
 
@@ -569,7 +569,7 @@ Late Chunking은 맥락을 텍스트로 붙이는 대신 임베딩 단계에서 
 
 ## 10. 우리 데이터에 맞는 청크는 어떻게 찾을까요
 
-5절의 두 실험은 서로 다른 데이터와 지표로 서로 다른 크기를 가리켰으므로 자기 데이터로 시험해 봐야 합니다. 전체 데이터에 바로 적용하지 말고 작은 표본으로 후보를 비교한 뒤 고른 구성을 전체에 적용합니다.
+5절의 두 실험은 서로 다른 데이터와 지표로 서로 다른 크기를 가리켰으므로 직접 가진 데이터로 시험해 봐야 합니다. 전체 데이터에 바로 적용하지 말고 작은 표본으로 후보를 비교한 뒤 고른 구성을 전체에 적용합니다.
 
 1. **평가 질의와 정답 위치를 준비합니다.** 실제 사용자가 할 법한 질문과, 그 답이 원문의 어디에 있는지를 함께 적습니다. 평가 데이터를 만드는 방법은 [RAG 평가 글](/writing/rag-evaluation/)에 정리했습니다.
 2. **후보 구성을 2~3개 고릅니다.** 먼저 재귀 분할의 크기를 200·400·800토큰으로 바꿔 비교할 수 있습니다. 문서에 따라 구조 기반 분할이나 부모-자식 검색을 후보로 넣어도 됩니다. 비교할 분할 방식과 크기를 정하고 임베딩 모델, 검색 개수(top_k), 프롬프트는 고정합니다.
@@ -597,7 +597,7 @@ print(f"상한 초과 청크: {len(too_long)} / {len(chunks)}")
 
 ## 정리
 
-자기 서비스에 적용할 때는 아래 질문을 차례로 확인해 봅니다.
+운영하는 서비스에 적용할 때는 아래 질문을 차례로 확인해 봅니다.
 
 | 확인할 질문 | “예”라면 | 참고 |
 | --- | --- | --- |

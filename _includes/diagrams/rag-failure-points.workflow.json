@@ -1,0 +1,44 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "RAG의 두 과정과 7가지 실패 지점",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/rag-failure-points.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": { "label": "입력·출력", "visible": true },
+        "backend": { "label": "처리 단계", "visible": true },
+        "database": { "label": "저장소", "visible": true }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "index", "label": "인덱스 과정(개발 시점)" },
+    { "id": "query", "label": "질의 과정(실행 시점)" }
+  ],
+  "nodes": [
+    { "id": "docs", "lane": "index", "col": 0, "type": "external", "label": "문서", "width": 150 },
+    { "id": "chunker", "lane": "index", "col": 1, "type": "backend", "label": "청커", "sublabel": "청크로 자르기", "width": 150 },
+    { "id": "embed", "lane": "index", "col": 2, "type": "backend", "label": "임베딩 모델", "sublabel": "청크 → 벡터", "width": 150 },
+    { "id": "db", "lane": "index", "col": 3, "type": "database", "label": "벡터 DB", "sublabel": "답이 없으면 FP1", "tag": "FP1", "width": 150 },
+    { "id": "question", "lane": "query", "col": 0, "type": "external", "label": "질문", "width": 150 },
+    { "id": "rewriter", "lane": "query", "col": 1, "type": "backend", "label": "재작성기", "sublabel": "모호한 질문 풀기", "width": 150 },
+    { "id": "retriever", "lane": "query", "col": 2, "type": "backend", "label": "검색기 · 리랭커", "sublabel": "top-k 밖이면 FP2", "tag": "FP2", "width": 150 },
+    { "id": "consolidator", "lane": "query", "col": 3, "type": "backend", "label": "통합기", "sublabel": "프롬프트에 못 넣으면 FP3", "tag": "FP3", "width": 150 },
+    { "id": "reader", "lane": "query", "col": 4, "type": "backend", "label": "리더(LLM)", "sublabel": "추출·형식 FP4·FP5", "tag": "FP4·5", "width": 150 },
+    { "id": "response", "lane": "query", "col": 5, "type": "external", "label": "응답", "sublabel": "구체성·누락 FP6·FP7", "tag": "FP6·7", "width": 150 }
+  ],
+  "edges": [
+    { "from": "docs", "to": "chunker" },
+    { "from": "chunker", "to": "embed" },
+    { "from": "embed", "to": "db", "label": "벡터 + 청크" },
+    { "from": "question", "to": "rewriter" },
+    { "from": "rewriter", "to": "retriever", "label": "새 질의" },
+    { "from": "db", "to": "retriever", "label": "비슷한 청크" },
+    { "from": "retriever", "to": "consolidator", "label": "순위 매긴 청크" },
+    { "from": "consolidator", "to": "reader", "label": "프롬프트" },
+    { "from": "reader", "to": "response" }
+  ]
+}
