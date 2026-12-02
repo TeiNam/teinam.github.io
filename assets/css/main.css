@@ -354,6 +354,15 @@ p { text-wrap: pretty; }
 .prose th code, .prose td code { overflow-wrap: anywhere; }
 .table-scroll { overflow-x: auto; }
 .table-scroll table { min-width: 100%; }
+/* 2x2 대조표(행 이름 + 같은 폭의 두 칼럼). 마크다운 표에 `{: .matrix-table}` 을 붙여 쓴다.
+   자동 배치는 내용 길이에 따라 두 칼럼이 몇 px 씩 어긋난다. 고정 배치로 첫 칼럼 폭만
+   정하면 남는 폭을 나머지 칼럼이 똑같이 나눈다. 첫 칼럼은 한 줄로 둔다(한글 6자 안팎). */
+.prose .matrix-table { table-layout: fixed; }
+.matrix-table th:first-child, .matrix-table td:first-child { white-space: nowrap; width: 6rem; }
+/* 마지막 칼럼만 오른쪽 여백이 0 이면 글이 놓이는 폭이 여백만큼 달라진다. */
+.prose .matrix-table th:last-child, .prose .matrix-table td:last-child { padding-right: 16px; }
+/* 좁은 화면에서 칼럼이 좁아져도 한글 낱말 중간에서 줄이 끊기지 않게 한다. */
+.matrix-table td { word-break: keep-all; }
 /* 이름 · 한 일 · 스택 3칼럼 표. 마크다운 표에 `{: .col-table}` 을 붙여 쓴다.
 
    아무 제약 없이 두면 긴 산문 칼럼이 폭을 다 먹고 나머지가 짓눌려
