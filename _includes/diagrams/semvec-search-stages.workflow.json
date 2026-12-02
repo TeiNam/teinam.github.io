@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "서비스 검색의 단계",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/semvec-search-stages.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": { "label": "입력·결과", "visible": true },
+        "backend": { "label": "검색·처리 단계", "visible": true },
+        "cloud": { "label": "리랭커 모델", "visible": true }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "kw", "label": "키워드" },
+    { "id": "main", "label": "공통 단계" },
+    { "id": "vec", "label": "벡터" }
+  ],
+  "nodes": [
+    { "id": "q", "lane": "main", "col": 0, "type": "external", "label": "질의", "sublabel": "사용자가 입력", "width": 160 },
+    { "id": "kws", "lane": "kw", "col": 1, "type": "backend", "label": "키워드 검색", "sublabel": "BM25 · 필터 적용", "width": 160 },
+    { "id": "vs", "lane": "vec", "col": 1, "type": "backend", "label": "벡터 검색", "sublabel": "ANN · 필터 적용", "width": 160 },
+    { "id": "fuse", "lane": "main", "col": 2, "type": "backend", "label": "결과 결합", "sublabel": "RRF 또는 점수 정규화", "width": 160 },
+    { "id": "rerank", "lane": "main", "col": 3, "type": "cloud", "label": "재순위화", "sublabel": "크로스 인코더", "width": 160 },
+    { "id": "post", "lane": "main", "col": 4, "type": "backend", "label": "후처리", "sublabel": "문서 단위 묶기 · 다양성", "width": 160 },
+    { "id": "res", "lane": "main", "col": 5, "type": "external", "label": "최종 결과", "sublabel": "사용자에게 표시", "width": 160 }
+  ],
+  "edges": [
+    { "from": "q", "to": "kws" },
+    { "from": "q", "to": "vs" },
+    { "from": "kws", "to": "fuse", "label": "후보 목록 A" },
+    { "from": "vs", "to": "fuse", "label": "후보 목록 B" },
+    { "from": "fuse", "to": "rerank", "label": "합친 후보", "variant": "emphasis" },
+    { "from": "rerank", "to": "post" },
+    { "from": "post", "to": "res" }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "검색과 추천의 단계",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/semvec-search-vs-recsys.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": { "label": "입력·결과", "visible": true },
+        "backend": { "label": "후보를 추리는 단계", "visible": true },
+        "cloud": { "label": "순서를 정하는 모델", "visible": true }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "s", "label": "검색" },
+    { "id": "r", "label": "추천" }
+  ],
+  "nodes": [
+    { "id": "s0", "lane": "s", "col": 0, "type": "external", "label": "질의", "sublabel": "사용자가 적음", "width": 160 },
+    { "id": "s1", "lane": "s", "col": 1, "type": "backend", "label": "후보 검색", "sublabel": "키워드 + 벡터", "width": 160 },
+    { "id": "s3", "lane": "s", "col": 3, "type": "cloud", "label": "재순위화", "sublabel": "크로스 인코더 리랭커", "width": 160 },
+    { "id": "s4", "lane": "s", "col": 4, "type": "external", "label": "검색 결과", "sublabel": "관련성으로 평가", "width": 160 },
+    { "id": "r0", "lane": "r", "col": 0, "type": "external", "label": "사용자·상황", "sublabel": "행동 기록 포함", "width": 160 },
+    { "id": "r1", "lane": "r", "col": 1, "type": "backend", "label": "후보 생성", "sublabel": "예: two-tower", "width": 160 },
+    { "id": "r2", "lane": "r", "col": 2, "type": "backend", "label": "사전 랭킹", "sublabel": "규모가 큰 시스템", "width": 160 },
+    { "id": "r3", "lane": "r", "col": 3, "type": "cloud", "label": "랭킹", "sublabel": "반응 예측 모델", "width": 160 },
+    { "id": "r4", "lane": "r", "col": 4, "type": "external", "label": "추천 목록", "sublabel": "실제 반응으로 평가", "width": 160 }
+  ],
+  "edges": [
+    { "from": "s0", "to": "s1" },
+    { "from": "s1", "to": "s3", "label": "후보" },
+    { "from": "s3", "to": "s4" },
+    { "from": "r0", "to": "r1" },
+    { "from": "r1", "to": "r2" },
+    { "from": "r2", "to": "r3" },
+    { "from": "r3", "to": "r4" }
+  ]
+}
