@@ -70,11 +70,11 @@ CLI는 `CLAUDECODE`, `CODEX_SANDBOX`, `CURSOR_AGENT` 같은 환경 변수가 있
 | 에이전트에 연결하는 사용자 | `--read-only`로 연결, CLI 사용 통계 설정 |
 | CI·배포 환경 | relate 버전 고정 |
 
-## 생각: SQLite·DuckDB에 이어 그래프 DB도 가볍게 쓰게 됐다
+## 생각: SQLite·Realm·DuckDB에 이어 그래프 DB도 가볍게 쓰게 됐다
 
 여기서부터는 개인적인 생각입니다.
 
-서버 없이 프로세스 안에 넣어 쓰는 데이터베이스는 이미 익숙합니다. 관계형 데이터는 SQLite가, 분석용 데이터는 DuckDB가 그 자리를 맡아 왔습니다.[^sqlite][^duckdb] 반면 제가 다뤄 온 그래프 DB는 Neo4j처럼 서버를 따로 띄우는 방식이었고 서버 없이 관계를 따라가야 할 때는 관계형 테이블에 조인을 쌓았습니다. relate는 그 빈자리를 Cypher로 채운 제품이라고 봅니다. 그래프 DB를 SQLite처럼 가볍게 쓸 수 있는, 반가운 제품이 나왔다고 생각합니다.
+서버 없이 프로세스 안에 넣어 쓰는 데이터베이스는 이미 익숙합니다. 관계형 데이터는 SQLite가, 모바일 앱의 객체 데이터는 Realm이, 분석용 데이터는 DuckDB가 그 자리를 맡아 왔습니다.[^sqlite][^realm][^duckdb] 반면 제가 다뤄 온 그래프 DB는 Neo4j처럼 서버를 따로 띄우는 방식이었고 서버 없이 관계를 따라가야 할 때는 관계형 테이블에 조인을 쌓았습니다. relate는 그 빈자리를 Cypher로 채운 제품이라고 봅니다. 그래프 DB를 SQLite처럼 가볍게 쓸 수 있는, 반가운 제품이 나왔다고 생각합니다.
 
 코딩 플러그인과 지식 기반 애플리케이션 쪽이 특히 기대됩니다. 스토어가 `.rl` 파일 하나이고 에이전트 스킬과 MCP 서버가 처음부터 들어 있어서, 코드베이스나 문서의 연결 관계를 그래프로 담아 두고 에이전트가 Cypher로 읽게 하는 구성을 서버 운영 없이 만들 수 있습니다. relate 홈페이지도 에이전트 기억, 코드베이스, 추천을 예시 데이터로 듭니다.[^home] 지금까지는 마크다운 메모 파일이나 벡터 DB로 흉내 내던 것을, 관계와 벡터 검색을 함께 쓰는 질의 하나로 간단하게 구현할 수 있게 될 것 같습니다. Neo4j가 만든 만큼 Cypher를 이미 아는 사람에게는 진입 장벽도 낮습니다.
 
@@ -94,4 +94,5 @@ CLI는 `CLAUDECODE`, `CODEX_SANDBOX`, `CURSOR_AGENT` 같은 환경 변수가 있
 [^telemetry]: [relate — Privacy and telemetry](https://relatedb.ai/docs/reference/privacy-and-telemetry/). CLI의 익명 사용 통계와 끄는 방법.
 [^project]: [relate — Project](https://relatedb.ai/docs/reference/project/). 라이선스, 기여 방식, 버전 정책과 1.0 이후 Breaking 변경 기록.
 [^sqlite]: [SQLite — About SQLite](https://www.sqlite.org/about.html). 서버 없이 프로세스 안에서 도는 임베디드 SQL 데이터베이스 엔진.
+[^realm]: [realm/realm-swift README](https://github.com/realm/realm-swift). 휴대폰·태블릿 안에서 바로 도는 객체 지향 모바일 데이터베이스.
 [^duckdb]: [DuckDB — Why DuckDB](https://duckdb.org/why_duckdb). 호스트 프로세스 안에 들어가 도는 분석(OLAP)용 데이터베이스.
