@@ -237,7 +237,7 @@ maximum      = vacuum_cost_delay * 4
 vacuum_cost_limit = Max(vacuum_cost_limit / nworkers_for_balance, 1);
 ```
 
-**따라서 `autovacuum_max_workers` 만 올리면 전체 처리량은 늘지 않고 워커당 속도만 떨어집니다.** 앞 절에서 본 대로 워커 추가는 서로 다른 테이블을 동시에 잡는 효과만 있습니다. 처리량을 올리려면 limit 을 올리거나 delay 를 낮춰야 합니다. Albe 는 `autovacuum_vacuum_cost_delay` 를 낮추는 것을 "the effective method", `autovacuum_vacuum_cost_limit` 을 200 보다 올리는 것을 "the gentle method" 로 부르고, 테이블별 변경을 권합니다. 다만 그 글도 cost limit 의 구체적 목표 숫자를 제시하지 않습니다. "cost limit 을 1000 이나 2000 으로 올려라" 류의 구체적인 숫자는 공개된 근거가 없습니다. 자기 환경의 처리량을 재서 정하는 값입니다.
+**따라서 `autovacuum_max_workers` 만 올리면 전체 처리량은 늘지 않고 워커당 속도만 떨어집니다.** 앞 절에서 본 대로 워커 추가는 서로 다른 테이블을 동시에 잡는 효과만 있습니다. 처리량을 올리려면 limit 을 올리거나 delay 를 낮춰야 합니다. Albe 는 `autovacuum_vacuum_cost_delay` 를 낮추는 것을 "the effective method", `autovacuum_vacuum_cost_limit` 을 200 보다 올리는 것을 "the gentle method" 로 부르고, 테이블별 변경을 권합니다. 다만 그 글도 cost limit 의 구체적 목표 숫자를 제시하지 않습니다. "cost limit 을 1000 이나 2000 으로 올려라" 류의 구체적인 숫자는 공개된 근거가 없습니다. 운영하는 환경의 처리량을 재서 정하는 값입니다.
 
 **delay 를 0 으로 두는 것은 위험합니다.** [2편의 「배큠 자체가 성능을 떨어뜨리는 경로」](/writing/vacuuming-maintenance-2-blocked-cleanup/)에서 본 그 사례입니다 — 스로틀을 없애면 freeze 가 만드는 full page image 로 WAL 이 폭증해 동기 복제 커밋이 멈출 수 있습니다. 그 진단의 조치는 기본값 2ms 로 되돌리는 것이었고, 저자는 1ms 만으로도 WAL 홍수를 막는다고 적었습니다. 처리량이 필요하면 delay 를 0 으로 없애는 것보다 limit 을 올리는 편이 통제 가능한 선택입니다.
 
@@ -376,7 +376,7 @@ read-ahead 계열 기본값은 18 에서 올라갔습니다: `effective_io_concu
 
 18 의 비동기 I/O 는 배큠에 직접 작용합니다. 릴리스 노트 Overview 가 수혜 대상에 "**vacuums**" 를 명시적으로 넣었습니다. `io_method` 기본값이 `worker` 이므로 **설정 변경 없이도** 배큠의 힙 스캔 I/O 가 AIO 경로를 탑니다. `io_workers` 기본값이 3 이라 I/O 바운드 환경에서는 이 값이 병목이 될 수 있고, `pg_aios` 뷰로 관측합니다. Linux 에서 `io_uring` 빌드가 가능하면 워커 프로세스 경유 오버헤드를 줄일 수 있지만 정량 효과는 확인되지 않습니다.
 
-반면 NVMe·gp3·네트워크 스토리지 사이의 배큠 시간 배수, OS 레벨 read-ahead 튜닝 효과, 스토리지 유형별 cost 파라미터 권장값, 매니지드 서비스 벤더의 권장 숫자는 공개된 근거가 없습니다. 이런 숫자는 자기 환경에서 측정해서 얻어야 합니다.
+반면 NVMe·gp3·네트워크 스토리지 사이의 배큠 시간 배수, OS 레벨 read-ahead 튜닝 효과, 스토리지 유형별 cost 파라미터 권장값, 매니지드 서비스 벤더의 권장 숫자는 공개된 근거가 없습니다. 이런 숫자는 운영하는 환경에서 측정해서 얻어야 합니다.
 ## PostgreSQL 14 → 18 배큠 변화 요약
 
 13 은 이미 EOL(2025-11-13)이므로 지원 중인 14 부터 정리합니다. 각 항목은 릴리스 노트 기준입니다.

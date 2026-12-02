@@ -199,7 +199,7 @@ SELECT last_autovacuum, autovacuum_count, vacuum_count FROM pg_stat_user_tables;
 
 공개 블로트 추정 쿼리는 두 갈래입니다. PostgreSQL 위키의 "Show database bloat" 는 `check_postgres` 에서 온 것으로 `tbloat`·`wastedbytes`·`ibloat`·`wastedibytes` 를 냅니다. 위키 자신이 "for informational purposes only", "loose estimate" 라고 못박고 정확한 값은 `pgstattuple`·`pg_freespacemap` 을 쓰라고 안내하며, **페이지 최종 수정이 2015-10-06 으로 10년 이상 갱신이 없습니다.** 대안으로 위키가 권하는 ioguix/pgsql-bloat-estimation 은 한계를 문서화해 둔 편입니다. `is_na` 로 통계 신뢰 불가 행을 표시하지만 **TOAST 는 통계가 없어 "might be largely underestimated, even leading to negative bloat for some tables" 이며 `is_na` 로도 안 잡힙니다.** 정렬 패딩은 분리할 수 없어 늘 블로트에 합산되며 "up to 10% or more of the table size" 가 될 수 있고, 작은 관계는 과대평가됩니다 — 문서의 예시가 "150 rows across 2 pages yields a natural bloat of 4kB, 25% of your table" 입니다.
 
-**블로트가 성능을 떨어뜨린다는 말은 경로별로 근거의 무게가 다릅니다.** 배큠 자체의 소요 시간이 커지는 것은 측정 자료가 있고(다음 절), 버퍼 캐시 오염은 문서가 명시한 경로입니다. 반면 "테이블 블로트로 순차 스캔이 느려진다", "블로트가 btree `tree_level` 을 늘려 지연이 커진다", "블로트가 플래너 통계를 왜곡한다"는 **공개된 측정 자료가 없습니다.** 페이지 분할이 위로 연쇄되고 루트 분할 시 레벨이 늘어난다는 것은 문서에 있는 사실이지만, 그것이 실제 지연을 얼마나 늘리는지는 수치로 뒷받침되지 않습니다. 이 대목을 근거로 무언가를 결정하기 전에 자기 환경에서 재 보는 편이 낫습니다.
+**블로트가 성능을 떨어뜨린다는 말은 경로별로 근거의 무게가 다릅니다.** 배큠 자체의 소요 시간이 커지는 것은 측정 자료가 있고(다음 절), 버퍼 캐시 오염은 문서가 명시한 경로입니다. 반면 "테이블 블로트로 순차 스캔이 느려진다", "블로트가 btree `tree_level` 을 늘려 지연이 커진다", "블로트가 플래너 통계를 왜곡한다"는 **공개된 측정 자료가 없습니다.** 페이지 분할이 위로 연쇄되고 루트 분할 시 레벨이 늘어난다는 것은 문서에 있는 사실이지만, 그것이 실제 지연을 얼마나 늘리는지는 수치로 뒷받침되지 않습니다. 이 대목을 근거로 무언가를 결정하기 전에 운영하는 환경에서 재 보는 편이 낫습니다.
 ## 배큠 자체가 성능을 떨어뜨리는 경로
 
 **첫째, 수동 배큠에는 기본 스로틀이 없습니다.** cost-based delay 는 누적 코스트가 `vacuum_cost_limit` 에 닿을 때 `vacuum_cost_delay` 만큼 재우는 방식인데, 문서 표현대로 "This feature is **disabled by default for manually issued `VACUUM` commands**" 입니다.
