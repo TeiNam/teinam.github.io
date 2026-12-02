@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "relate: 프로세스 하나가 엔진과 스토어를 가진다",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "엔진을 부르는 쪽"
+        },
+        "backend": {
+          "label": "relate 엔진"
+        },
+        "database": {
+          "label": "디스크의 스토어"
+        }
+      }
+    },
+    "output": "_workspace/diagrams/relate-process-store.html"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "app",
+      "type": "external",
+      "label": "앱·에이전트·CLI",
+      "sublabel": "엔진을 프로세스 안에 둠"
+    },
+    {
+      "id": "clients",
+      "type": "external",
+      "label": "Bolt·HTTP·MCP 클라이언트",
+      "sublabel": "다른 프로세스"
+    },
+    {
+      "id": "serve",
+      "type": "backend",
+      "label": "relate serve",
+      "sublabel": "스토어를 연 프로세스 하나"
+    },
+    {
+      "id": "engine",
+      "type": "backend",
+      "label": "relate 엔진",
+      "sublabel": "그래프 전체를 메모리에"
+    },
+    {
+      "id": "store",
+      "type": "database",
+      "label": "스토어",
+      "sublabel": ".rl 파일 또는 디렉터리"
+    },
+    {
+      "id": "reader",
+      "type": "external",
+      "label": "다른 프로세스",
+      "sublabel": "--read-only"
+    }
+  ],
+  "connections": [
+    {
+      "id": "app-engine",
+      "from": "app",
+      "to": "engine",
+      "label": "Cypher 실행",
+      "variant": "emphasis"
+    },
+    {
+      "id": "clients-serve",
+      "from": "clients",
+      "to": "serve",
+      "label": "접속"
+    },
+    {
+      "id": "serve-engine",
+      "from": "serve",
+      "to": "engine",
+      "label": "같은 엔진"
+    },
+    {
+      "id": "engine-store",
+      "from": "engine",
+      "to": "store",
+      "label": "WAL → 체크포인트"
+    },
+    {
+      "id": "reader-store",
+      "from": "reader",
+      "to": "store",
+      "label": "디렉터리만 읽기",
+      "variant": "dashed"
+    }
+  ]
+}
