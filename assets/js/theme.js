@@ -115,6 +115,11 @@
     document.querySelectorAll('[data-cards] .post-card').forEach(function (c) {
       c.style.display = (b.dataset.filter === 'all' || c.dataset.category === b.dataset.filter) ? '' : 'none';
     });
+    // 피드 목록: 걸러서 글이 하나도 안 남은 날짜 묶음은 머리글째 숨긴다
+    document.querySelectorAll('[data-feed-day]').forEach(function (day) {
+      var hasVisible = Array.prototype.some.call(day.querySelectorAll('.post-card'), function (c) { return c.style.display !== 'none'; });
+      day.style.display = hasVisible ? '' : 'none';
+    });
   });
   // 헤더 검색 — 글이 적어 색인 라이브러리 없이 부분 문자열 매칭으로 충분하다
   // ponytail: 글이 수백 편이 되면 그때 lunr 같은 색인으로 교체

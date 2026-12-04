@@ -21,6 +21,14 @@ description: 한 편짜리 글로 흩어지면 찾기 어려운 기준 문서들
 | [데이터 암호화]({{ '/docs/database/encryption/' | relative_url }}) | 한 쪽 | 개인정보 암호화의 법정 의무와 DB 적용 방식 |
 | [MongoDB 샤드 재구동 순서]({{ '/docs/database/mongodb-shard-restart/' | relative_url }}) | 한 쪽 | 밸런서·mongos·샤드·config 종료와 기동 런북 |
 | [데이터 3법]({{ '/docs/database/data-3-law/' | relative_url }}) | 한 쪽 | DB 설계·운영에 걸리는 조문 좌표 |
+{: .doc-index}
+
+## Engineering
+
+| 문서 | 구성 | 내용 |
+| --- | --- | --- |
+| [IT 제품 개발 테스트 용어와 진행 순서]({{ '/docs/engineering/software-testing/' | relative_url }}) | 한 쪽 | 테스트 용어를 ISTQB·도구 문서 기준으로 정리하고 진행 순서·진입/종료 기준·결함 보고·출시 전 체크리스트 |
+{: .doc-index}
 
 <!--
   문서를 추가하면 _data/docs_nav.yml 에도 넣어야 사이드바에 뜬다.

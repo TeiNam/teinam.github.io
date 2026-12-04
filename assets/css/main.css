@@ -397,6 +397,10 @@ p { text-wrap: pretty; }
    않는다. break-word 는 반영되지 않아 여기서는 쓸 수 없다. */
 .prose th code, .prose td code { overflow-wrap: anywhere; }
 .table-scroll { overflow-x: auto; }
+/* docs 목록 표 — 그룹마다 표가 따로라 칸 비율을 고정해야 세로줄이 맞는다 */
+.prose table.doc-index { table-layout: fixed; }
+.doc-index th:nth-child(1) { width: 34%; }
+.doc-index th:nth-child(2) { width: 13%; }
 .table-scroll table { min-width: 100%; }
 /* 2x2 대조표(행 이름 + 같은 폭의 두 칼럼). 마크다운 표에 `{: .matrix-table}` 을 붙여 쓴다.
    자동 배치는 내용 길이에 따라 두 칼럼이 몇 px 씩 어긋난다. 고정 배치로 첫 칼럼 폭만
@@ -554,6 +558,16 @@ p { text-wrap: pretty; }
 .card-list .post-card:has(.card-thumb) > * { grid-column: 2; }
 .card-list .post-card > .card-thumb { grid-column: 1; grid-row: 1 / -1; width: 100%; aspect-ratio: 16 / 10; align-self: start; }
 .card-thumb.is-empty { display: block; }
+/* list_style: feed — 뉴스 피드. 왼쪽 열은 날짜, 같은 날 글은 한 묶음 */
+.feed-day { display: grid; grid-template-columns: 220px minmax(0, 1fr); border-bottom: 1px solid var(--line2); }
+.feed-date { margin: 0; padding: 30px 32px 0 48px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--ink3); }
+.feed-day .post-card { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 24px; min-height: 0; padding: 26px 48px 26px 0; border-right: 0; }
+.feed-day .post-card:last-child { border-bottom: 0; }
+.feed-day .post-card > * { grid-column: 2; }
+.feed-day .post-card > .feed-label { grid-column: 1; grid-row: 1 / span 2; padding-top: 4px; font-family: var(--mono); font-size: 11px; }
+.feed-day .post-card strong { font-size: 20px; }
+.feed-day .card-excerpt { line-height: 1.6; }
+.feed-day .post-card > :is(strong, .card-excerpt) { max-width: 760px; }
 .card-thumb { width: 64px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: var(--line2); }
 
 /* docs */
@@ -608,6 +622,11 @@ p { text-wrap: pretty; }
   .card-grid { grid-template-columns: 1fr; }
   .card-list .post-card:has(.card-thumb) { grid-template-columns: 96px 1fr; gap: 6px 16px; padding: 24px; }
   .card-list .post-card > .card-thumb { aspect-ratio: 1; }
+  .feed-day { grid-template-columns: minmax(0, 1fr); }
+  .feed-date { padding: 22px 24px 0; }
+  .feed-day .post-card { grid-template-columns: minmax(0, 1fr); padding: 14px 24px 22px; }
+  .feed-day .post-card > .feed-label { grid-column: 1; grid-row: auto; padding-top: 0; }
+  .feed-day .post-card > * { grid-column: 1; }
   .post-row { grid-template-columns: 1fr; gap: 6px; }
   .post-row .mono:last-child { text-align: left; }
   .post-row:has(.row-thumb) { grid-template-columns: 1fr 56px; column-gap: 14px; }

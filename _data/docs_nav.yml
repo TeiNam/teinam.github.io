@@ -11,3 +11,7 @@
     - { name: "MySQL for Developers", url: /docs/database/mysql-for-developers/ }
     - { name: "MySQL 초기 설치 체크리스트", url: /docs/database/mysql-install-checklist/ }
     - { name: "MongoDB 샤드 재구동 순서", url: /docs/database/mongodb-shard-restart/ }
+
+- group: Engineering
+  items:
+    - { name: "테스트 용어와 진행 순서", url: /docs/engineering/software-testing/ }

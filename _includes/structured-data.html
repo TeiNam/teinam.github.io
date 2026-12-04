@@ -12,7 +12,7 @@
     breadcrumb 프런트매터는 "Docs / Database / 가이드명" 같은 표시용 문자열이라
     중간 단계의 URL 을 만들어 낼 수 없다. 그래서 이름만 그쪽에서 가져온다.
   - 포스트: BreadcrumbList(홈 → Writing·Notes·Products 목록 → 글). 목록은 archive.html 과 같은
-    기준으로 고른다 — notes·products 는 각자의 목록, 나머지는 /writing/.
+    기준으로 고른다 — news·products 는 각자의 목록, 나머지는 /writing/.
 {% endcomment -%}
 {%- capture person -%}
 {
@@ -90,7 +90,7 @@
 </script>
 {%- endif -%}
 {%- if page.layout == 'post' -%}
-{%- if page.category == 'notes' -%}{%- assign list_name = 'Notes' -%}{%- assign list_url = '/notes/' -%}
+{%- if page.category == 'news' -%}{%- assign list_name = 'News' -%}{%- assign list_url = '/news/' -%}
 {%- elsif page.category == 'products' -%}{%- assign list_name = 'Products' -%}{%- assign list_url = '/products/' -%}
 {%- else -%}{%- assign list_name = 'Writing' -%}{%- assign list_url = '/writing/' -%}
 {%- endif -%}
