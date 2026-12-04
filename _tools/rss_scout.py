@@ -16,14 +16,16 @@ import argparse
 import html
 import json
 import logging
+import os
 import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import urllib.request
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import feedparser
 
@@ -43,6 +45,7 @@ FOLD_AT_OR_BELOW = 2
 OUT_OF_WINDOW = "창밖"  # 창 밖 글: 기록만 하고 채점·목록에서 뺀다
 KINDS = ["새 릴리스", "보안", "실무", "제외"]
 USER_AGENT = "Mozilla/5.0 (rss-scout)"
+KST = ZoneInfo("Asia/Seoul")  # 날짜 판정·표시·로그를 Mac 시간대와 무관하게 한국 시간으로
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "_external_rss"
 SEEN_PATH = DATA_DIR / "seen.jsonl"
@@ -90,7 +93,7 @@ def entry_published(entry: dict) -> str | None:
     parsed = entry.get("published_parsed") or entry.get("updated_parsed")
     if not parsed:
         return None
-    return datetime(*parsed[:6], tzinfo=timezone.utc).isoformat()
+    return datetime(*parsed[:6], tzinfo=UTC).isoformat()
 
 
 def fetch_items(source: str, url: str) -> list[dict]:
@@ -123,16 +126,27 @@ def is_fresh(item: dict, now: datetime) -> bool:
 def load_seen(path: Path) -> dict[str, dict]:
     if not path.exists():
         return {}
-    lines = path.read_text(encoding="utf-8").splitlines()
-    records = [json.loads(line) for line in lines if line.strip()]
-    return {record["id"]: record for record in records}
+    records = {}
+    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+            records[record["id"]] = record
+        except (json.JSONDecodeError, KeyError, TypeError) as error:
+            # 줄 하나 때문에 매일 실행이 죽지 않게 한다. 버린 글은 다음 수집 때 새 글로 다시 들어온다
+            log.warning("seen.jsonl %d행을 건너뛴다: %s", number, error)
+    return records
 
 
 def save_seen(path: Path, seen: dict[str, dict]) -> None:
     # 재채점으로 바뀐 줄이 중복되지 않도록 통째로 다시 쓰고 교체한다
     tmp = path.with_suffix(".tmp")
     body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in seen.values())
-    tmp.write_text(body, encoding="utf-8")
+    with tmp.open("w", encoding="utf-8") as handle:
+        handle.write(body)
+        handle.flush()
+        os.fsync(handle.fileno())
     tmp.replace(path)
 
 
@@ -189,10 +203,16 @@ def score_items(items: list[dict]) -> dict[str, dict]:
     return scores
 
 
+def local_date(published: str | None) -> str:
+    if not published:
+        return "날짜 없음"
+    return datetime.fromisoformat(published).astimezone(KST).date().isoformat()
+
+
 def render_row(row: dict) -> str:
     score = "미채점" if row.get("score") is None else f"{row['score']}점"
     kind = f" · {row['kind']}" if row.get("kind") else ""
-    date = (row.get("published") or "날짜 없음")[:10]
+    date = local_date(row.get("published"))
     lines = [f"- **[{score}{kind}]** [{row['title']}]({row['link']}) — {row['source']}, {date}"]
     if row.get("reason"):
         lines.append(f"  - {row['reason']}")
@@ -214,34 +234,53 @@ def render_digest(rows: list[dict], day: str) -> str:
     return "\n".join(parts) + "\n"
 
 
+def is_known(item: dict, seen: dict[str, dict], links: set[str]) -> bool:
+    # 피드가 guid 형식을 바꿔도 같은 링크면 같은 글로 본다
+    return item["id"] in seen or bool(item.get("link")) and item["link"] in links
+
+
+def pending_items(seen: dict[str, dict], now: datetime) -> list[dict]:
+    # 채점이 계속 실패해도 창이 지난 글은 빠져서 대기열이 끝없이 쌓이지 않는다
+    return [r for r in seen.values()
+            if r["score"] is None and r["kind"] != OUT_OF_WINDOW and is_fresh(r, now)]
+
+
+def digest_rows(seen: dict[str, dict], today: str) -> list[dict]:
+    # 같은 날 다시 돌려도 오늘 채점된 글이 목록에서 빠지지 않는다
+    return [r for r in seen.values() if r["kind"] != OUT_OF_WINDOW
+            and (r["first_seen"] == today or r.get("scored_on") == today)]
+
+
 def collect(seen: dict[str, dict], now: datetime, today: str) -> dict[str, dict]:
     updated = dict(seen)
     for source, url in FEEDS.items():
         try:
             items = fetch_items(source, url)
-        except Exception as error:  # 피드 하나가 깨져도 나머지는 계속 본다
+        except Exception as error:  # noqa: BLE001 — 피드 하나가 깨져도 나머지는 계속 본다
             log.error("%s 수집 실패: %s", source, error)
             continue
-        new = [item for item in items if item["id"] not in updated]
+        links = {r.get("link") for r in updated.values()}
+        new = [item for item in items if not is_known(item, updated, links)]
+        new = list({item["id"]: item for item in new}.values())  # 피드 안 중복 제거
         for item in new:
             fresh = is_fresh(item, now)
             updated[item["id"]] = {**item, "first_seen": today, "score": None,
-                                   "kind": None if fresh else OUT_OF_WINDOW, "reason": None}
+                                   "kind": None if fresh else OUT_OF_WINDOW, "reason": None,
+                                   "scored_on": None}
         log.info("%s: %d건 중 새 글 %d건", source, len(items), len(new))
     return updated
 
 
 def run(should_score: bool) -> None:
-    now = datetime.now().astimezone()
+    now = datetime.now(KST)
     today = now.date().isoformat()
     DIGEST_DIR.mkdir(parents=True, exist_ok=True)
     seen = collect(load_seen(SEEN_PATH), now, today)
-    pending = [r for r in seen.values() if r["score"] is None and r["kind"] != OUT_OF_WINDOW]
-    scores = score_items(pending) if should_score else {}
-    seen = {key: {**record, **scores.get(key, {})} for key, record in seen.items()}
+    scores = score_items(pending_items(seen, now)) if should_score else {}
+    seen = {key: {**record, **scores[key], "scored_on": today} if key in scores else record
+            for key, record in seen.items()}
     save_seen(SEEN_PATH, seen)
-    rows = [r for r in seen.values()
-            if r["kind"] != OUT_OF_WINDOW and (r["first_seen"] == today or r["id"] in scores)]
+    rows = digest_rows(seen, today)
     if not rows:
         log.info("오늘 새 후보 없음, digest 를 만들지 않는다")
         return
@@ -251,7 +290,7 @@ def run(should_score: bool) -> None:
 
 
 def self_test() -> None:
-    now = datetime(2026, 12, 5, tzinfo=timezone.utc)
+    now = datetime(2026, 12, 5, tzinfo=UTC)
     ago = lambda days: {"published": (now - timedelta(days=days)).isoformat()}
     assert is_fresh(ago(13), now) and not is_fresh(ago(15), now) and is_fresh({"published": None}, now)
 
@@ -278,6 +317,20 @@ def self_test() -> None:
         save_seen(path, seen)
         save_seen(path, seen)
         assert load_seen(path) == seen and len(path.read_text().splitlines()) == 2
+        path.write_text(path.read_text() + '{"id": "c", "tit\n')  # 잘린 줄
+        assert load_seen(path) == seen
+
+    old, fresh = ago(20)["published"], ago(1)["published"]
+    rec = {"score": None, "kind": None, "first_seen": "2026-12-01", "scored_on": None}
+    seen = {"old": {**rec, "id": "old", "published": old}, "new": {**rec, "id": "new", "published": fresh},
+            "done": {**rec, "id": "done", "published": fresh, "score": 3, "scored_on": "2026-12-05"},
+            "far": {**rec, "id": "far", "published": fresh, "kind": OUT_OF_WINDOW}}
+    assert [r["id"] for r in pending_items(seen, now)] == ["new"]
+    assert {r["id"] for r in digest_rows(seen, "2026-12-05")} == {"done"}
+
+    late_utc = {**base, "title": "t", "score": 5, "kind": "실무", "published": "2026-12-04T20:00:00+00:00"}
+    assert "2026-12-05" in render_row(late_utc)
+    assert is_known({"id": "z", "link": "L"}, {"x": {"id": "x", "link": "L"}}, {"L"})
     print("self-test ok")
 
 
@@ -287,6 +340,7 @@ def main() -> None:
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    logging.getLogger().handlers[0].formatter.converter = lambda ts: datetime.fromtimestamp(ts, KST).timetuple()
     if args.self_test:
         self_test()
         return
