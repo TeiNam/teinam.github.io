@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Table Definer 일괄 생성의 흐름",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/table-definer-batch-run.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": { "label": "데스크톱 앱", "visible": true },
+        "security": { "label": "SSH 터널", "visible": true },
+        "backend": { "label": "td-export CLI", "visible": true },
+        "database": { "label": "DB·결과 파일", "visible": true }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "app", "label": "Table Definer" },
+    { "id": "ssh", "label": "터널 사용 시", "variant": "exception" },
+    { "id": "cli", "label": "td-export" }
+  ],
+  "mainPath": ["pick", "run", "read", "save"],
+  "nodes": [
+    { "id": "pick", "lane": "app", "col": 0, "width": 160, "type": "frontend", "label": "프로필 차례로", "sublabel": "prd → stg → dev" },
+    { "id": "tunnel", "lane": "ssh", "col": 1, "width": 160, "type": "security", "label": "SSH 포워딩", "sublabel": "127.0.0.1 로컬 포트" },
+    { "id": "run", "lane": "cli", "col": 2, "width": 160, "type": "backend", "label": "CLI 실행", "sublabel": "앱에 들어 있는 td-export" },
+    { "id": "read", "lane": "cli", "col": 3, "width": 160, "type": "database", "label": "메타데이터 읽기", "sublabel": "information_schema" },
+    { "id": "save", "lane": "app", "col": 4, "width": 160, "type": "database", "label": "결과 저장", "sublabel": "저장 폴더/프로필 이름" }
+  ],
+  "edges": [
+    { "from": "pick", "to": "tunnel", "label": "SSH 사용" },
+    { "from": "tunnel", "to": "run" },
+    { "from": "pick", "to": "run", "label": "직접 접속" },
+    { "from": "run", "to": "read" },
+    { "from": "read", "to": "save" }
+  ]
+}
