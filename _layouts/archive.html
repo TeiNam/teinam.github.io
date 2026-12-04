@@ -47,6 +47,7 @@ layout: default
 <section class="card-grid" data-cards>
   {%- for post in posts %}
   <a class="post-card" href="{{ post.url | relative_url }}" data-category="{{ post[cat_key] }}">
+    {%- include post-thumb.html post=post class="card-thumb" %}
     <span class="card-meta"><span>{{ post.date | date: '%Y-%m-%d' }}</span><span class="accent">{{ post[cat_key] }}</span></span>
     <strong>{{ post.title }}</strong>
     <span class="card-excerpt">{{ post.excerpt | strip_html | truncate: 90 }}</span>

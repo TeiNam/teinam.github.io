@@ -283,6 +283,9 @@ p { text-wrap: pretty; }
 .row-title { font-size: 18px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
 .row-excerpt { font-size: 14px; color: var(--ink2); }
 .post-row .mono:last-child { text-align: right; }
+/* 썸네일이 있는 줄만 칸을 하나 더 연다 — 없는 줄은 기존 3칸 그대로 (post-thumb.html) */
+.post-row:has(.row-thumb) { grid-template-columns: 104px 1fr 56px 130px; }
+.row-thumb { align-self: center; width: 56px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: var(--line2); }
 .newsletter { display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: center; padding: 36px 48px; background: var(--ink); }
 .newsletter h2 { font-size: 22px; color: var(--surface); }
 .newsletter .mono { font-size: 12px; color: var(--ink3); }
@@ -540,6 +543,12 @@ p { text-wrap: pretty; }
 .card-meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--ink3); }
 .card-excerpt { font-size: 14px; color: var(--ink2); }
 .card-read { margin-top: auto; font-size: 11px; }
+/* 썸네일은 제목·요약 오른쪽의 작은 사각형 — 카드 높이는 그대로 둔다 */
+.post-card:has(.card-thumb) { display: grid; grid-template-columns: 1fr 64px; grid-template-rows: auto auto 1fr auto; gap: 10px 16px; }
+.post-card:has(.card-thumb) > * { grid-column: 1; }
+.post-card > .card-thumb { grid-column: 2; grid-row: 2 / span 2; }
+.post-card:has(.card-thumb) > :is(.card-meta, .card-read) { grid-column: 1 / -1; }
+.card-thumb { width: 64px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: var(--line2); }
 
 /* docs */
 .docs-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr) 208px; }
@@ -593,6 +602,9 @@ p { text-wrap: pretty; }
   .card-grid { grid-template-columns: 1fr; }
   .post-row { grid-template-columns: 1fr; gap: 6px; }
   .post-row .mono:last-child { text-align: left; }
+  .post-row:has(.row-thumb) { grid-template-columns: 1fr 56px; column-gap: 14px; }
+  .post-row:has(.row-thumb) > * { grid-column: 1; }
+  .post-row > .row-thumb { grid-column: 2; grid-row: 1 / span 3; }
   .ad--leaderboard { padding: 0 24px 32px; }
   /* 좁은 화면에서는 최소 폭을 낮춰 스크롤 거리를 줄인다. */
   .diagram-canvas svg { min-width: 660px; }

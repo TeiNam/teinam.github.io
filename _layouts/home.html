@@ -63,6 +63,7 @@ layout: default
         <span class="row-title">{{ post.title }}</span>
         <span class="row-excerpt">{{ post.excerpt | strip_html | truncate: 110 }}</span>
       </span>
+      {%- include post-thumb.html post=post class="row-thumb" %}
       <span class="mono accent">{{ post.category }}</span>
     </a>
     {%- endfor %}
