@@ -2,7 +2,7 @@
 date: 2026-12-05 01:00:00 +0900
 title: "ClickHouse 26.11, 리눅스 바이너리 정적 링크와 비용 기반 JOIN 순서 최적화 기본 적용"
 category: news
-subcategory: 새 릴리스
+subcategory: new release
 excerpt: "ClickHouse가 11월 24일 26.11을 냈습니다. 리눅스 바이너리가 공유 라이브러리 없이 도는 정적 링크로 바뀌었고, JOIN 순서를 비용으로 고르는 DPsub 알고리즘이 기본이 됐으며 INSERT ... RETURNING이 들어갔습니다. 주요 변경과 올리기 전에 확인할 하위 호환 변경을 정리합니다."
 last_modified_at: 2026-12-05
 permalink: /news/:title/

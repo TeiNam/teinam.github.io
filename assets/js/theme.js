@@ -107,20 +107,63 @@
     cl.textContent = 'copied'; setTimeout(function () { cl.textContent = 'copy link'; }, 1400);
   });
 
-  // 아카이브 필터
+  // 아카이브 필터 + 피드 페이지네이션. 필터로 거른 뒤에 자른다(서버에서 나누면 필터가 한 페이지 안에서만 돈다)
   var filters = document.querySelector('[data-filters]');
-  if (filters) filters.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    filters.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-active', x === b); });
-    document.querySelectorAll('[data-cards] .post-card').forEach(function (c) {
-      c.style.display = (b.dataset.filter === 'all' || c.dataset.category === b.dataset.filter) ? '' : 'none';
+  var pager = document.querySelector('[data-pager]');
+  var PAGE_SIZE = 10;
+  var activeFilter = 'all';
+  var currentPage = Math.max(1, parseInt(new URLSearchParams(location.search).get('page'), 10) || 1);
+  function applyList() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cards] .post-card'));
+    var matched = cards.filter(function (c) { return activeFilter === 'all' || c.dataset.category === activeFilter; });
+    var pages = pager ? Math.max(1, Math.ceil(matched.length / PAGE_SIZE)) : 1;
+    currentPage = Math.min(currentPage, pages);
+    cards.forEach(function (c) { c.style.display = 'none'; });
+    matched.forEach(function (c, i) {
+      if (!pager || Math.floor(i / PAGE_SIZE) === currentPage - 1) c.style.display = '';
     });
-    // 피드 목록: 걸러서 글이 하나도 안 남은 날짜 묶음은 머리글째 숨긴다
+    // 피드 목록: 글이 하나도 안 남은 날짜 묶음은 머리글째 숨긴다
     document.querySelectorAll('[data-feed-day]').forEach(function (day) {
       var hasVisible = Array.prototype.some.call(day.querySelectorAll('.post-card'), function (c) { return c.style.display !== 'none'; });
       day.style.display = hasVisible ? '' : 'none';
     });
+    if (pager) { renderPager(pages); syncPageUrl(); }
+  }
+  function syncPageUrl() {
+    var url = new URL(location.href);
+    if (currentPage > 1) url.searchParams.set('page', currentPage); else url.searchParams.delete('page');
+    history.replaceState(null, '', url);
+  }
+  function renderPager(pages) {
+    pager.hidden = pages <= 1;
+    pager.innerHTML = '';
+    function add(label, target, isActive, isDisabled) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.textContent = label; b.dataset.page = target;
+      if (isActive) { b.classList.add('is-active'); b.setAttribute('aria-current', 'page'); }
+      b.disabled = isDisabled;
+      pager.appendChild(b);
+    }
+    add('←', currentPage - 1, false, currentPage === 1);
+    for (var n = 1; n <= pages; n++) add(String(n), n, n === currentPage, false);
+    add('→', currentPage + 1, false, currentPage === pages);
+  }
+  if (filters) filters.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    filters.querySelectorAll('button').forEach(function (x) { x.classList.toggle('is-active', x === b); });
+    activeFilter = b.dataset.filter;
+    currentPage = 1;
+    applyList();
   });
+  if (pager) {
+    pager.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled) return;
+      currentPage = parseInt(b.dataset.page, 10);
+      applyList();
+      document.querySelector('[data-cards]').scrollIntoView({ block: 'start' });
+    });
+    applyList();
+  }
   // 헤더 검색 — 글이 적어 색인 라이브러리 없이 부분 문자열 매칭으로 충분하다
   // ponytail: 글이 수백 편이 되면 그때 lunr 같은 색인으로 교체
   var searchBox = document.querySelector('[data-search]');
