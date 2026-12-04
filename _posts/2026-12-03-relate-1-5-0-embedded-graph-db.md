@@ -1,11 +1,12 @@
 ---
 date: 2026-12-03 00:30:00 +0900
 title: "Neo4j의 임베디드 그래프 DB ‘relate’ 1.5.0, 서버 없이 에이전트가 Cypher로 질의"
-category: notes
+category: news
 subcategory: 새 릴리스
 excerpt: "Neo4j가 만든 오픈소스 임베디드 그래프 데이터베이스 relate가 12월 1일 1.5.0을 냈습니다. 애플리케이션 프로세스 안에서 돌고 그래프를 메모리·디렉터리·.rl 파일 하나에 두며, 코딩 에이전트용 스킬과 MCP 서버를 함께 줍니다. 1.5.0의 변경 사항과 쓰기 전에 알아 둘 제약을 정리합니다."
 last_modified_at: 2026-12-03
-permalink: /notes/:title/
+permalink: /news/:title/
+redirect_from: /notes/relate-1-5-0-embedded-graph-db/
 image: /assets/img/og/relate-1-5-0-embedded-graph-db.png
 ---
 

@@ -23,12 +23,12 @@ sitemap: false
 가이드는 여러 쪽으로 나뉘어 있습니다. 쪽 목록은 각 가이드 첫 쪽에 있습니다.
 
 ## Writing — 기술 포스트
-{% assign cats = site.categories | sort %}{% for cat in cats %}{% unless cat[0] == 'notes' or cat[0] == 'products' %}
+{% assign cats = site.categories | sort %}{% for cat in cats %}{% unless cat[0] == 'news' or cat[0] == 'products' %}
 ### {{ cat[0] }}
 {% assign posts = cat[1] | sort: "date" | reverse %}{% for post in posts %}- [{{ post.title }}]({{ post.url | absolute_url }}){% if post.excerpt %} — {{ post.excerpt | strip_newlines | strip }}{% endif %}
 {% endfor %}{% endunless %}{% endfor %}
-## Notes — 뉴스·이슈와 실무
-{% assign posts = site.categories['notes'] | sort: "date" | reverse %}{% for post in posts %}- [{{ post.title }}]({{ post.url | absolute_url }}){% if post.subcategory %} ({{ post.subcategory }}){% endif %}{% if post.excerpt %} — {{ post.excerpt | strip_newlines | strip }}{% endif %}
+## News — 뉴스·이슈
+{% assign posts = site.categories['news'] | sort: "date" | reverse %}{% for post in posts %}- [{{ post.title }}]({{ post.url | absolute_url }}){% if post.subcategory %} ({{ post.subcategory }}){% endif %}{% if post.excerpt %} — {{ post.excerpt | strip_newlines | strip }}{% endif %}
 {% endfor %}
 ## Products — 만든 것
 {% assign posts = site.categories['products'] | sort: "date" | reverse %}{% for post in posts %}- [{{ post.title }}]({{ post.url | absolute_url }}){% if post.excerpt %} — {{ post.excerpt | strip_newlines | strip }}{% endif %}
