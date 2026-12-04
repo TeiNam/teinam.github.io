@@ -110,14 +110,20 @@
   // 아카이브 필터 + 피드 페이지네이션. 필터로 거른 뒤에 자른다(서버에서 나누면 필터가 한 페이지 안에서만 돈다)
   var filters = document.querySelector('[data-filters]');
   var pager = document.querySelector('[data-pager]');
-  var PAGE_SIZE = 10;
+  var featuredGrid = document.querySelector('[data-featured-grid]');
+  var PAGE_SIZE = pager ? parseInt(pager.dataset.pageSize, 10) || 10 : 0;
   var activeFilter = 'all';
   var currentPage = Math.max(1, parseInt(new URLSearchParams(location.search).get('page'), 10) || 1);
   function applyList() {
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-cards] .post-card'));
-    var matched = cards.filter(function (c) { return activeFilter === 'all' || c.dataset.category === activeFilter; });
+    // 큰 카드에 이미 나온 글은 all 에서 목록에 다시 싣지 않는다
+    var matched = cards.filter(function (c) {
+      if (activeFilter === 'all') return !(featuredGrid && c.hasAttribute('data-featured'));
+      return c.dataset.category === activeFilter;
+    });
     var pages = pager ? Math.max(1, Math.ceil(matched.length / PAGE_SIZE)) : 1;
     currentPage = Math.min(currentPage, pages);
+    if (featuredGrid) featuredGrid.style.display = (activeFilter === 'all' && currentPage === 1) ? '' : 'none';
     cards.forEach(function (c) { c.style.display = 'none'; });
     matched.forEach(function (c, i) {
       if (!pager || Math.floor(i / PAGE_SIZE) === currentPage - 1) c.style.display = '';
@@ -160,7 +166,7 @@
       var b = e.target.closest('button'); if (!b || b.disabled) return;
       currentPage = parseInt(b.dataset.page, 10);
       applyList();
-      document.querySelector('[data-cards]').scrollIntoView({ block: 'start' });
+      (featuredGrid && featuredGrid.style.display !== 'none' ? featuredGrid : document.querySelector('[data-cards]')).scrollIntoView({ block: 'start' });
     });
     applyList();
   }

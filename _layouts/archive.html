@@ -72,7 +72,45 @@ layout: default
   {%- endif -%}
   {%- endfor %}
 </div>
-<nav class="filters pager" data-pager aria-label="페이지" hidden></nav>
+<nav class="filters pager" data-pager data-page-size="10" aria-label="페이지" hidden></nav>
+{%- elsif page.list_style == "years" -%}
+{%- comment -%}
+  list_style: years 면 최신 3편은 큰 카드로, 나머지는 연도별 한 줄 목록으로(/writing/).
+  큰 카드에 나온 글은 목록에 data-featured 로 표시해 all 필터에서는 목록에서 뺀다(theme.js).
+{%- endcomment -%}
+<section class="card-grid featured-grid" data-featured-grid>
+  {%- for post in posts limit: 3 %}
+  <a class="post-card" href="{{ post.url | relative_url }}">
+    {%- include post-thumb.html post=post class="card-thumb" %}
+    <span class="card-meta"><span>{{ post.date | date: '%Y-%m-%d' }}</span><span class="accent">{{ post[cat_key] }}</span></span>
+    <strong>{{ post.title }}</strong>
+    <span class="card-excerpt">{{ post.excerpt | strip_html | truncate: 140 }}</span>
+    <span class="mono dim card-read">{{ post.content | number_of_words | divided_by: 500 | plus: 1 }} MIN</span>
+  </a>
+  {%- endfor %}
+</section>
+<div class="year-list" data-cards>
+  {%- assign prev_year = "" -%}
+  {%- for post in posts %}
+  {%- assign year = post.date | date: "%Y" -%}
+  {%- if year != prev_year -%}
+  {%- unless forloop.first %}</section>{% endunless %}
+  <section class="feed-day year-group" data-feed-day>
+    <h2 class="feed-date">{{ year }}</h2>
+  {%- assign prev_year = year -%}
+  {%- endif %}
+    <a class="post-card year-row" href="{{ post.url | relative_url }}" data-category="{{ post[cat_key] }}"{% if forloop.index <= 3 %} data-featured{% endif %}>
+      <span class="year-date">{{ post.date | date: "%m-%d" }}</span>
+      <span class="accent year-cat">{{ post[cat_key] }}</span>
+      <strong>{{ post.title }}</strong>
+      <span class="mono dim card-read">{{ post.content | number_of_words | divided_by: 500 | plus: 1 }} MIN</span>
+    </a>
+  {%- if forloop.last %}
+  </section>
+  {%- endif -%}
+  {%- endfor %}
+</div>
+<nav class="filters pager" data-pager data-page-size="20" aria-label="페이지" hidden></nav>
 {%- else -%}
 {%- comment -%} list_style: rows 면 한 줄에 글 하나, 왼쪽에 썸네일(/products/). 썸네일이 없는 글은 빈 칸으로 줄을 맞춘다. {%- endcomment -%}
 {%- assign is_rows = page.list_style == "rows" -%}
