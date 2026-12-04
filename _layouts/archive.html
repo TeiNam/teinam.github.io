@@ -42,7 +42,12 @@ layout: default
   </div>
 </section>
 
+{%- comment -%} top_banner: arcade 면 목록 위에 오락실 배너를 두고 광고는 목록 아래로 내린다(/products/). {%- endcomment -%}
+{%- if page.top_banner == "arcade" %}
+{% include arcade-banner.html %}
+{%- else %}
 {% include ad.html slot=site.adsense.leaderboard variant="leaderboard" format="horizontal" %}
+{%- endif %}
 
 {%- comment -%}
   list_style: feed 면 뉴스 피드처럼 날짜별로 묶는다(/news/). 왼쪽 열에 날짜, 오른쪽에 분류·제목·리드.
@@ -127,3 +132,6 @@ layout: default
   {%- endfor %}
 </section>
 {%- endif -%}
+{%- if page.top_banner == "arcade" %}
+{% include ad.html slot=site.adsense.leaderboard variant="leaderboard" format="horizontal" %}
+{%- endif %}
