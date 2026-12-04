@@ -7,6 +7,7 @@ excerpt: "바이브 코딩으로 앱을 만들 때 AI가 기본값으로 정해 
 last_modified_at: 2026-11-06
 permalink: /products/:title/
 image: /assets/img/og/easy-rdbms-plugin.png
+thumbnail: /assets/img/thumbs/easy-rdbms.webp
 ---
 
 AI 코딩 에이전트에게 앱을 맡기면 데이터베이스(DB) 설계도 에이전트가 알아서 정합니다. 테이블 이름, 기본 키의 타입, 금액 컬럼의 타입, 삭제할 때의 동작까지 그럴듯해 보이는 기본값을 고릅니다. easy-rdbms는 이 결정들을 처음부터 데이터베이스 엔지니어가 설계하는 방식으로 잡아 주는 Claude Code·Codex 플러그인이고, 0.8.0부터는 Kiro에서도 씁니다. DB 선택, 이름 규칙, 단계별 모델링, 스키마·쿼리·마이그레이션 리뷰를 맡습니다. 대상은 MySQL 8.4·9.7 LTS·PostgreSQL 18·SQLite 3.37 이상입니다. 코드는 [GitHub](https://github.com/TeiNam/easy-rdbms)에 MIT 라이선스로 공개했고 이 글은 0.8.0 기준입니다.

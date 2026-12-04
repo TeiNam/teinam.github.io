@@ -7,6 +7,7 @@ excerpt: "유튜브 영상의 자막을 가져와 원하는 AI 모델로 번역�
 last_modified_at: 2026-11-14
 permalink: /products/:title/
 image: /assets/img/og/obsidian-youtube-llm-summarizer.png
+thumbnail: /assets/img/thumbs/youtube-llm-summarizer.webp
 ---
 
 유튜브 영상의 자막을 가져와 AI 모델로 번역·요약하고 공부 노트로 저장하는 옵시디언(Obsidian) 플러그인 ‘YouTube LLM Summarizer’를 공개했습니다. 사이드바에 영상 링크를 붙여 넣으면 자막 추출, 번역, 요약, 노트 생성까지 이어서 진행하고 결과는 볼트(vault, 옵시디언이 노트를 보관하는 폴더)에 마크다운 노트로 남습니다. 요약에 쓸 모델은 Amazon Bedrock, OpenAI와 OpenAI 호환 서버, Anthropic Claude, Google Gemini 가운데 고릅니다. 옵시디언 커뮤니티 플러그인 목록에 올라 있고 코드는 [GitHub](https://github.com/TeiNam/obsidian-youtube-llm-summarizer)에 MIT 라이선스로 공개했습니다. 이 글은 1.0.0 기준입니다.

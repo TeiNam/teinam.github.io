@@ -44,13 +44,16 @@ layout: default
 
 {% include ad.html slot=site.adsense.leaderboard variant="leaderboard" format="horizontal" %}
 
-<section class="card-grid" data-cards>
+{%- comment -%} list_style: rows 면 한 줄에 글 하나, 왼쪽에 썸네일(/products/). 썸네일이 없는 글은 빈 칸으로 줄을 맞춘다. {%- endcomment -%}
+{%- assign is_rows = page.list_style == "rows" -%}
+{%- if is_rows -%}{%- assign excerpt_len = 180 -%}{%- else -%}{%- assign excerpt_len = 90 -%}{%- endif -%}
+<section class="card-grid{% if is_rows %} card-list{% endif %}" data-cards>
   {%- for post in posts %}
   <a class="post-card" href="{{ post.url | relative_url }}" data-category="{{ post[cat_key] }}">
-    {%- include post-thumb.html post=post class="card-thumb" %}
+    {%- include post-thumb.html post=post class="card-thumb" placeholder=is_rows %}
     <span class="card-meta"><span>{{ post.date | date: '%Y-%m-%d' }}</span><span class="accent">{{ post[cat_key] }}</span></span>
     <strong>{{ post.title }}</strong>
-    <span class="card-excerpt">{{ post.excerpt | strip_html | truncate: 90 }}</span>
+    <span class="card-excerpt">{{ post.excerpt | strip_html | truncate: excerpt_len }}</span>
     <span class="mono dim card-read">{{ post.content | number_of_words | divided_by: 500 | plus: 1 }} MIN</span>
   </a>
   {%- endfor %}
