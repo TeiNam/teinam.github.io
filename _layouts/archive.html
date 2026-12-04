@@ -10,7 +10,7 @@ layout: default
   news 는 시점 브리핑, products 는 만든 것 소개라 기술 노트와 목록을 나눈다. 홈(home.html)은 셋을 모두 싣는다.
 {%- endcomment -%}
 {%- comment -%}
-  /news/·/products/ 안에서는 글이 모두 같은 category 라서 필터와 카드 라벨은 subcategory(예: 보안)를 쓴다.
+  /news/·/products/ 안에서는 글이 모두 같은 category 라서 필터와 카드 라벨은 subcategory(예: security)를 쓴다.
 {%- endcomment -%}
 {%- assign cat_key = "category" -%}
 {%- if page.post_category -%}
@@ -72,6 +72,7 @@ layout: default
   {%- endif -%}
   {%- endfor %}
 </div>
+<nav class="filters pager" data-pager aria-label="페이지" hidden></nav>
 {%- else -%}
 {%- comment -%} list_style: rows 면 한 줄에 글 하나, 왼쪽에 썸네일(/products/). 썸네일이 없는 글은 빈 칸으로 줄을 맞춘다. {%- endcomment -%}
 {%- assign is_rows = page.list_style == "rows" -%}

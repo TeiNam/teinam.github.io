@@ -1,0 +1,169 @@
+<svg viewBox="0 0 1068 512" data-reader-fit="intrinsic-height" role="img" lang="ko" aria-labelledby="duckdb-scales-aggregate-archify-diagram-title duckdb-scales-aggregate-archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream">
+        <title id="duckdb-scales-aggregate-archify-diagram-title">DuckDB Scales 집계 쿼리: 두 단계와 버킷 교환</title>
+        <desc id="duckdb-scales-aggregate-archify-diagram-description">Archify로 생성한 데이터플로우 다이어그램입니다.</desc>
+        <!-- Definitions -->
+        <defs>
+          <marker id="duckdb-scales-aggregate-arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-default" />
+          </marker>
+          <marker id="duckdb-scales-aggregate-arrowhead-emphasis" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-emphasis" />
+          </marker>
+          <marker id="duckdb-scales-aggregate-arrowhead-security" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-security" />
+          </marker>
+          <marker id="duckdb-scales-aggregate-arrowhead-dashed" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+            <polygon points="0 0, 10 3.5, 0 7" class="m-dashed" />
+          </marker>
+          <pattern id="duckdb-scales-aggregate-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" class="c-grid" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+
+        <!-- Background Grid -->
+        <rect width="100%" height="100%" fill="url(#duckdb-scales-aggregate-grid)" />
+
+        <!-- Data Stages -->
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="0" x="16" y="46" width="168" height="392" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="100" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">01 / 요청</text>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="1" x="231" y="46" width="168" height="392" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="315" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">02 / 계획</text>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="2" x="446" y="46" width="168" height="392" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="530" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">03 / 1단계</text>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="3" x="661" y="46" width="168" height="392" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="745" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">04 / 교환</text>
+
+        <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="4" x="876" y="46" width="168" height="392" rx="10" class="c-lane" stroke-width="1"/>
+        <text x="960" y="68" class="t-dim" font-size="9" font-weight="600" text-anchor="middle">05 / 2단계</text>
+
+        <!-- Flow paths -->
+        <path data-edge-from="client" data-edge-to="coord" data-edge-label="쿼리" data-edge-key="0" data-edge-id="duckdb-scales-aggregate-query" data-composition-points="156,148;259,148" d="M 156 148 L 259 148" class="a-emphasis" data-animate="edge" style="--step:0" stroke-width="1.8" marker-end="url(#duckdb-scales-aggregate-arrowhead-emphasis)"/>
+        <path data-edge-from="coord" data-edge-to="w1" data-edge-label="작업(SQL 문장)" data-edge-key="1" data-edge-id="duckdb-scales-aggregate-assign" data-composition-points="371,166;422.5,166;422.5,262;474,262" d="M 371 166 L 422.5 166 L 422.5 262 L 474 262" class="a-default" data-animate="edge" style="--step:1" stroke-width="1.4" marker-end="url(#duckdb-scales-aggregate-arrowhead)"/>
+        <path data-edge-from="tables" data-edge-to="w1" data-edge-label="자기 몫 파일" data-edge-key="2" data-edge-id="duckdb-scales-aggregate-read" data-composition-points="371,385;422.5,385;422.5,280;474,280" d="M 371 385 L 422.5 385 L 422.5 280 L 474 280" class="a-emphasis" data-animate="edge" style="--step:2" stroke-width="1.8" marker-end="url(#duckdb-scales-aggregate-arrowhead-emphasis)"/>
+        <path data-edge-from="w1" data-edge-to="buckets" data-edge-label="부분 결과 쓰기" data-edge-key="3" data-edge-id="duckdb-scales-aggregate-partial" data-composition-points="586,271;689,271" d="M 586 271 L 689 271" class="a-emphasis" data-animate="edge" style="--step:3" stroke-width="1.8" marker-end="url(#duckdb-scales-aggregate-arrowhead-emphasis)"/>
+        <path data-edge-from="buckets" data-edge-to="w2" data-edge-label="버킷 읽기" data-edge-key="4" data-edge-id="duckdb-scales-aggregate-pick" data-composition-points="801,271;852.5,271;852.5,166;904,166" d="M 801 271 L 852.5 271 L 852.5 166 L 904 166" class="a-emphasis" data-animate="edge" style="--step:4" stroke-width="1.8" marker-end="url(#duckdb-scales-aggregate-arrowhead-emphasis)"/>
+        <path data-edge-from="w2" data-edge-to="coord" data-edge-label="최종 집계값" data-edge-key="5" data-edge-id="duckdb-scales-aggregate-final" data-composition-points="904,148;371,148" d="M 904 148 L 371 148" class="a-emphasis" data-animate="edge" style="--step:5" stroke-width="1.8" marker-end="url(#duckdb-scales-aggregate-arrowhead-emphasis)"/>
+        <path data-edge-from="coord" data-edge-to="client" data-edge-label="결과" data-edge-key="6" data-edge-id="duckdb-scales-aggregate-result" data-composition-points="259,166;156,166" d="M 259 166 L 156 166" class="a-default" data-animate="edge" style="--step:6" stroke-width="1.4" marker-end="url(#duckdb-scales-aggregate-arrowhead)"/>
+
+        <!-- Nodes -->
+        <g id="duckdb-scales-aggregate-node-client" data-node-id="duckdb-scales-aggregate-client" data-node-label="클라이언트" tabindex="0" role="button" aria-label="클라이언트 포커스, SQL 쿼리, 01 / 요청" aria-pressed="false" data-node-kind="frontend" data-node-sublabel="SQL 쿼리" data-node-context="01 / 요청">
+          <title>클라이언트 · SQL 쿼리 · 01 / 요청</title>
+          <rect x="44" y="128" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="44" y="128" width="112" height="58" rx="6" class="c-frontend" data-animate="node" style="--step:0" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="person" class="semantic-sigil s-frontend" transform="translate(50 134) scale(0.6875)">
+            <circle cx="8" cy="4.5" r="2.5"/><path d="M3 14v-2a5 5 0 0 1 10 0v2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="100" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">클라이언트</text>
+          <text data-detail="context" x="100" y="165" class="t-muted" font-size="7" text-anchor="middle">SQL 쿼리</text>
+        </g>
+
+        <g id="duckdb-scales-aggregate-node-coord" data-node-id="duckdb-scales-aggregate-coord" data-node-label="코디네이터" tabindex="0" role="button" aria-label="코디네이터 포커스, 논리 계획을 단계로, 02 / 계획" aria-pressed="false" data-node-kind="backend" data-node-sublabel="논리 계획을 단계로" data-node-tag="작업 배정" data-node-context="02 / 계획">
+          <title>코디네이터 · 논리 계획을 단계로 · 02 / 계획 · 작업 배정</title>
+          <rect x="259" y="128" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="259" y="128" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:1" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(265 134) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="315" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">코디네이터</text>
+          <text data-detail="context" x="315" y="165" class="t-muted" font-size="7" text-anchor="middle">논리 계획을 단계로</text>
+        <text data-detail="fine" x="315" y="175" class="t-backend" font-size="7" text-anchor="middle">작업 배정</text>
+        </g>
+
+        <g id="duckdb-scales-aggregate-node-tables" data-node-id="duckdb-scales-aggregate-tables" data-node-label="테이블 파일" tabindex="0" role="button" aria-label="테이블 파일 포커스, DuckLake · Iceberg, 02 / 계획" aria-pressed="false" data-node-kind="database" data-node-sublabel="DuckLake · Iceberg" data-node-tag="오브젝트 스토리지" data-node-context="02 / 계획">
+          <title>테이블 파일 · DuckLake · Iceberg · 02 / 계획 · 오브젝트 스토리지</title>
+          <rect x="259" y="356" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="259" y="356" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(265 362) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="315" y="377" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">테이블 파일</text>
+          <text data-detail="context" x="315" y="393" class="t-muted" font-size="7" text-anchor="middle">DuckLake · Iceberg</text>
+        <text data-detail="fine" x="315" y="403" class="t-database" font-size="7" text-anchor="middle">오브젝트 스토리지</text>
+        </g>
+
+        <g id="duckdb-scales-aggregate-node-w1" data-node-id="duckdb-scales-aggregate-w1" data-node-label="1단계 워커들" tabindex="0" role="button" aria-label="1단계 워커들 포커스, 그룹별 부분 집계, 03 / 1단계" aria-pressed="false" data-node-kind="backend" data-node-sublabel="그룹별 부분 집계" data-node-context="03 / 1단계">
+          <title>1단계 워커들 · 그룹별 부분 집계 · 03 / 1단계</title>
+          <rect x="474" y="242" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="474" y="242" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:2" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(480 248) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="530" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">1단계 워커들</text>
+          <text data-detail="context" x="530" y="279" class="t-muted" font-size="7" text-anchor="middle">그룹별 부분 집계</text>
+        </g>
+
+        <g id="duckdb-scales-aggregate-node-buckets" data-node-id="duckdb-scales-aggregate-buckets" data-node-label="버킷 파일" tabindex="0" role="button" aria-label="버킷 파일 포커스, 그룹 컬럼 해시로 나눔, 04 / 교환" aria-pressed="false" data-node-kind="database" data-node-sublabel="그룹 컬럼 해시로 나눔" data-node-tag="오브젝트 스토리지" data-node-context="04 / 교환">
+          <title>버킷 파일 · 그룹 컬럼 해시로 나눔 · 04 / 교환 · 오브젝트 스토리지</title>
+          <rect x="689" y="242" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="689" y="242" width="112" height="58" rx="6" class="c-database" data-animate="node" style="--step:4" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="database" class="semantic-sigil s-database" transform="translate(695 248) scale(0.6875)">
+            <ellipse cx="8" cy="4" rx="5" ry="2"/>
+            <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="745" y="263" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">버킷 파일</text>
+          <text data-detail="context" x="745" y="279" class="t-muted" font-size="7" text-anchor="middle">그룹 컬럼 해시로 나눔</text>
+        <text data-detail="fine" x="745" y="289" class="t-database" font-size="7" text-anchor="middle">오브젝트 스토리지</text>
+        </g>
+
+        <g id="duckdb-scales-aggregate-node-w2" data-node-id="duckdb-scales-aggregate-w2" data-node-label="2단계 워커들" tabindex="0" role="button" aria-label="2단계 워커들 포커스, 버킷 하나씩 최종 집계, 05 / 2단계" aria-pressed="false" data-node-kind="backend" data-node-sublabel="버킷 하나씩 최종 집계" data-node-context="05 / 2단계">
+          <title>2단계 워커들 · 버킷 하나씩 최종 집계 · 05 / 2단계</title>
+          <rect x="904" y="128" width="112" height="58" rx="6" class="c-mask"/>
+          <rect x="904" y="128" width="112" height="58" rx="6" class="c-backend" data-animate="node" style="--step:5" stroke-width="1.5"/>
+          <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(910 134) scale(0.6875)">
+            <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
+          </g>
+          <text data-node-label="" data-detail-anchor="" x="960" y="149" class="t-primary" font-size="10" font-weight="600" text-anchor="middle">2단계 워커들</text>
+          <text data-detail="context" x="960" y="165" class="t-muted" font-size="7" text-anchor="middle">버킷 하나씩 최종 집계</text>
+        </g>
+
+        <!-- Flow labels -->
+        <g data-detail="context" data-edge-from="client" data-edge-to="coord" data-edge-label="쿼리" data-edge-key="0" data-edge-id="duckdb-scales-aggregate-query">
+          <rect x="190.5" y="127" width="34" height="16" rx="4" class="c-mask"/>
+          <text x="207.5" y="138" class="t-edge-emphasis" font-size="8" text-anchor="middle">쿼리</text>
+        </g>
+        <g data-detail="context" data-edge-from="coord" data-edge-to="w1" data-edge-label="작업(SQL 문장)" data-edge-key="1" data-edge-id="duckdb-scales-aggregate-assign">
+          <rect x="382.2" y="193" width="80.6" height="16" rx="4" class="c-mask"/>
+          <text x="422.5" y="204" class="t-edge-default" font-size="8" text-anchor="middle">작업(SQL 문장)</text>
+        </g>
+        <g data-detail="context" data-edge-from="tables" data-edge-to="w1" data-edge-label="자기 몫 파일" data-edge-key="2" data-edge-id="duckdb-scales-aggregate-read">
+          <rect x="387.1" y="311.5" width="70.8" height="16" rx="4" class="c-mask"/>
+          <text x="422.5" y="322.5" class="t-edge-emphasis" font-size="8" text-anchor="middle">자기 몫 파일</text>
+        </g>
+        <g data-detail="context" data-edge-from="w1" data-edge-to="buckets" data-edge-label="부분 결과 쓰기" data-edge-key="3" data-edge-id="duckdb-scales-aggregate-partial">
+          <rect x="597.2" y="250" width="80.6" height="16" rx="4" class="c-mask"/>
+          <text x="637.5" y="261" class="t-edge-emphasis" font-size="8" text-anchor="middle">부분 결과 쓰기</text>
+        </g>
+        <g data-detail="context" data-edge-from="buckets" data-edge-to="w2" data-edge-label="버킷 읽기" data-edge-key="4" data-edge-id="duckdb-scales-aggregate-pick">
+          <rect x="824.45" y="197.5" width="56.1" height="16" rx="4" class="c-mask"/>
+          <text x="852.5" y="208.5" class="t-edge-emphasis" font-size="8" text-anchor="middle">버킷 읽기</text>
+        </g>
+        <g data-detail="context" data-edge-from="w2" data-edge-to="coord" data-edge-label="최종 집계값" data-edge-key="5" data-edge-id="duckdb-scales-aggregate-final">
+          <rect x="604.55" y="127" width="65.9" height="16" rx="4" class="c-mask"/>
+          <text x="637.5" y="138" class="t-edge-emphasis" font-size="8" text-anchor="middle">최종 집계값</text>
+        </g>
+        <g data-detail="context" data-edge-from="coord" data-edge-to="client" data-edge-label="결과" data-edge-key="6" data-edge-id="duckdb-scales-aggregate-result">
+          <rect x="190.5" y="176" width="34" height="16" rx="4" class="c-mask"/>
+          <text x="207.5" y="187" class="t-edge-default" font-size="8" text-anchor="middle">결과</text>
+        </g>
+
+        <!-- Legend -->
+        <g data-legend="" data-legend-bridge="">
+          <text x="40" y="456" class="t-primary" font-size="12" font-weight="650">범례</text>
+          <g data-legend-semantic-kind="emphasis" data-legend-x="40" data-legend-baseline="476" data-legend-width="112">
+            <path d="M 40 473 L 74 473" class="a-emphasis" stroke-width="1.8" marker-end="url(#duckdb-scales-aggregate-arrowhead-emphasis)"/>
+            <text x="83" y="476" class="t-muted" font-size="10" font-weight="500">주요 데이터</text>
+          </g>
+          <g data-legend-semantic-kind="database" data-legend-kind="database" data-legend-label="데이터 저장소" data-legend-x="174" data-legend-baseline="476" data-legend-width="124">
+            <rect x="174" y="468" width="14" height="9" rx="2" class="c-database" stroke-width="1"/>
+            <text x="196" y="476" class="t-muted" font-size="10" font-weight="500">데이터 저장소</text>
+          </g>
+          <g data-legend-semantic-kind="default" data-legend-x="320" data-legend-baseline="476" data-legend-width="112">
+            <path d="M 320 473 L 354 473" class="a-default" stroke-width="1.4" marker-end="url(#duckdb-scales-aggregate-arrowhead)"/>
+            <text x="363" y="476" class="t-muted" font-size="10" font-weight="500">데이터 흐름</text>
+          </g>
+        </g>
+      </svg>

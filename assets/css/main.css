@@ -567,16 +567,20 @@ p { text-wrap: pretty; }
 .card-list .post-card:has(.card-thumb) > * { grid-column: 2; }
 .card-list .post-card > .card-thumb { grid-column: 1; grid-row: 1 / -1; width: 100%; aspect-ratio: 16 / 10; align-self: start; }
 .card-thumb.is-empty { display: block; }
-/* list_style: feed — 뉴스 피드. 왼쪽 열은 날짜, 같은 날 글은 한 묶음 */
+/* list_style: feed — 뉴스 피드. 왼쪽 열은 날짜, 같은 날 글은 한 묶음(카드는 둘째 열에 고정해야 같은 날 두 번째 글이 날짜 열로 밀리지 않는다) */
 .feed-day { display: grid; grid-template-columns: 220px minmax(0, 1fr); border-bottom: 1px solid var(--line2); }
-.feed-date { margin: 0; padding: 30px 32px 0 48px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--ink3); }
-.feed-day .post-card { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 24px; min-height: 0; padding: 26px 48px 26px 0; border-right: 0; }
+.feed-date { margin: 0; padding: 20px 32px 0 48px; font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: 0.02em; color: var(--ink3); }
+.feed-day .post-card { grid-column: 2; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 24px; min-height: 0; padding: 17px 48px 17px 0; border-right: 0; }
 .feed-day .post-card:last-child { border-bottom: 0; }
 .feed-day .post-card > * { grid-column: 2; }
 .feed-day .post-card > .feed-label { grid-column: 1; grid-row: 1 / span 2; padding-top: 4px; font-family: var(--mono); font-size: 11px; }
-.feed-day .post-card strong { font-size: 20px; }
-.feed-day .card-excerpt { line-height: 1.6; }
+.feed-day .post-card strong { font-size: 18px; }
+/* 하루에 글이 여러 편이어도 묶음이 길어지지 않게 요약은 두 줄까지만 */
+.feed-day .card-excerpt { line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .feed-day .post-card > :is(strong, .card-excerpt) { max-width: 760px; }
+.pager { justify-content: center; padding: 28px 24px; }
+.pager[hidden] { display: none; }
+.pager button:disabled { opacity: 0.35; cursor: default; }
 .card-thumb { width: 64px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: var(--line2); }
 
 /* docs */
@@ -632,8 +636,8 @@ p { text-wrap: pretty; }
   .card-list .post-card:has(.card-thumb) { grid-template-columns: 96px 1fr; gap: 6px 16px; padding: 24px; }
   .card-list .post-card > .card-thumb { aspect-ratio: 1; }
   .feed-day { grid-template-columns: minmax(0, 1fr); }
-  .feed-date { padding: 22px 24px 0; }
-  .feed-day .post-card { grid-template-columns: minmax(0, 1fr); padding: 14px 24px 22px; }
+  .feed-date { padding: 16px 24px 0; }
+  .feed-day .post-card { grid-column: 1; grid-template-columns: minmax(0, 1fr); padding: 10px 24px 16px; }
   .feed-day .post-card > .feed-label { grid-column: 1; grid-row: auto; padding-top: 0; }
   .feed-day .post-card > * { grid-column: 1; }
   .post-row { grid-template-columns: 1fr; gap: 6px; }
