@@ -7,6 +7,7 @@ excerpt: "옵시디언 사이드바에서 AI와 대화하며 볼트를 검색하
 last_modified_at: 2026-11-14
 permalink: /products/:title/
 image: /assets/img/og/obsidian-agent-llms.png
+thumbnail: /assets/img/thumbs/agent-llms.webp
 ---
 
 옵시디언(Obsidian) 사이드바에서 AI와 대화하면서 볼트(vault, 옵시디언이 노트를 보관하는 폴더)를 검색하고 노트를 만들고 고치는 플러그인 ‘Agent LLMs’를 소개합니다. 모델은 AWS Bedrock, Google Gemini, OpenAI, Ollama 네 백엔드 가운데 골라 쓰고 PC와 휴대폰·태블릿에서 모두 동작합니다. 옵시디언 커뮤니티 플러그인 목록에 올라 있고 코드는 [GitHub](https://github.com/TeiNam/obsidian-agent-llms)에 MIT 라이선스로 공개했습니다. 이 글은 0.8.0 기준입니다.

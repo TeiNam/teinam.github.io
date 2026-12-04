@@ -14,4 +14,6 @@
 {%- endif -%}
 {%- if thumb and thumb != false -%}
 <img class="{{ include.class }}" src="{{ thumb }}" alt="" loading="lazy" decoding="async">
+{%- elsif include.placeholder -%}
+<span class="{{ include.class }} is-empty" aria-hidden="true"></span>
 {%- endif -%}

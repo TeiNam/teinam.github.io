@@ -548,6 +548,12 @@ p { text-wrap: pretty; }
 .post-card:has(.card-thumb) > * { grid-column: 1; }
 .post-card > .card-thumb { grid-column: 2; grid-row: 2 / span 2; }
 .post-card:has(.card-thumb) > :is(.card-meta, .card-read) { grid-column: 1 / -1; }
+/* list_style: rows — 한 줄에 글 하나, 왼쪽 썸네일이 줄 높이를 다 쓴다 */
+.card-grid.card-list { grid-template-columns: 1fr; }
+.card-list .post-card:has(.card-thumb) { grid-template-columns: 240px 1fr; grid-template-rows: auto auto 1fr auto; gap: 8px 32px; min-height: 0; padding: 28px 48px; border-right: 0; }
+.card-list .post-card:has(.card-thumb) > * { grid-column: 2; }
+.card-list .post-card > .card-thumb { grid-column: 1; grid-row: 1 / -1; width: 100%; aspect-ratio: 16 / 10; align-self: start; }
+.card-thumb.is-empty { display: block; }
 .card-thumb { width: 64px; aspect-ratio: 1; object-fit: cover; border: 1px solid var(--line); border-radius: 6px; background: var(--line2); }
 
 /* docs */
@@ -600,6 +606,8 @@ p { text-wrap: pretty; }
   .docs-body { padding-left: 0; padding-right: 0; }
   .toc-rail, .docs-nav { position: static; border: 0; padding: 0 0 16px; }
   .card-grid { grid-template-columns: 1fr; }
+  .card-list .post-card:has(.card-thumb) { grid-template-columns: 96px 1fr; gap: 6px 16px; padding: 24px; }
+  .card-list .post-card > .card-thumb { aspect-ratio: 1; }
   .post-row { grid-template-columns: 1fr; gap: 6px; }
   .post-row .mono:last-child { text-align: left; }
   .post-row:has(.row-thumb) { grid-template-columns: 1fr 56px; column-gap: 14px; }
