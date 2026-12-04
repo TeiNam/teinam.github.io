@@ -578,6 +578,17 @@ p { text-wrap: pretty; }
 /* 하루에 글이 여러 편이어도 묶음이 길어지지 않게 요약은 두 줄까지만 */
 .feed-day .card-excerpt { line-height: 1.55; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
 .feed-day .post-card > :is(strong, .card-excerpt) { max-width: 760px; }
+/* list_style: years — writing. 최신 3편은 큰 카드, 나머지는 연도별 한 줄 목록 */
+.featured-grid { border-bottom: 1px solid var(--line2); }
+.featured-grid .post-card { min-height: 0; }
+.featured-grid .post-card:last-child { border-right: 0; }
+.year-group .feed-date { font-size: 13px; }
+.year-group .year-row { grid-template-columns: 48px 72px minmax(0, 1fr) 64px; align-items: baseline; gap: 0 20px; padding: 12px 48px 12px 0; }
+.year-group .year-row > * { grid-column: auto; }
+.year-group .year-row :is(.year-date, .year-cat) { font-family: var(--mono); font-size: 11px; }
+.year-group .year-row .year-date { color: var(--ink3); }
+.year-group .year-row strong { font-size: 16px; font-weight: 600; }
+.year-group .year-row .card-read { margin: 0; text-align: right; }
 .pager { justify-content: center; padding: 28px 24px; }
 .pager[hidden] { display: none; }
 .pager button:disabled { opacity: 0.35; cursor: default; }
@@ -640,6 +651,10 @@ p { text-wrap: pretty; }
   .feed-day .post-card { grid-column: 1; grid-template-columns: minmax(0, 1fr); padding: 10px 24px 16px; }
   .feed-day .post-card > .feed-label { grid-column: 1; grid-row: auto; padding-top: 0; }
   .feed-day .post-card > * { grid-column: 1; }
+  .year-group .year-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; padding: 10px 24px 12px; }
+  .year-group .year-row > * { grid-column: auto; }
+  .year-group .year-row strong { grid-column: 1 / -1; grid-row: 2; }
+  .featured-grid .post-card { border-right: 0; }
   .post-row { grid-template-columns: 1fr; gap: 6px; }
   .post-row .mono:last-child { text-align: left; }
   .post-row:has(.row-thumb) { grid-template-columns: 1fr 56px; column-gap: 14px; }
