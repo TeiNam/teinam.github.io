@@ -82,6 +82,15 @@ p { text-wrap: pretty; }
 }
 .foot-col { display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; }
 .foot-col a { color: var(--ink2); }
+.foot-meta { margin-top: auto; padding-top: 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12px; }
+.foot-icon[hidden] { display: none; }
+.foot-legal {
+  grid-column: 1 / -1; margin: 0; padding-top: 20px; border-top: 1px solid var(--line2);
+  text-align: center; font-size: 12px; line-height: 1.7; color: var(--ink3); word-break: keep-all;
+}
+.foot-legal a { color: var(--ink2); text-decoration: underline; text-underline-offset: 2px; }
+.foot-icon { display: inline-flex; align-items: center; gap: 8px; }
+.foot-icon svg { width: 14px; height: 14px; flex: none; }
 
 /* search */
 .site-search { position: relative; display: flex; align-items: center; }
