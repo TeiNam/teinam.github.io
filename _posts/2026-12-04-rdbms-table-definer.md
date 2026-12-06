@@ -15,6 +15,17 @@ image: /assets/img/og/rdbms-table-definer.png
 
 이 프로젝트는 [sizzlei/TD-EXPORT](https://github.com/sizzlei/TD-EXPORT)(Go)를 원작자의 허락을 받아 Rust로 다시 구현하고 기능을 더한 포트입니다. 원본의 출력 형식은 가능한 한 바이트 단위로 맞췄습니다.
 
+<aside class="download-banner" aria-label="td-export CLI 내려받기">
+  <p class="download-banner-title"><strong>td-export CLI 내려받기</strong> · 최신 릴리스</p>
+  <div class="download-banner-links">
+    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-macos-aarch64.tar.gz">macOS · Apple Silicon</a>
+    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-macos-x86_64.tar.gz">macOS · Intel</a>
+    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-linux-x86_64.tar.gz">Linux · x86_64</a>
+    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-windows-x86_64.zip">Windows · x86_64</a>
+  </div>
+  <p class="download-banner-note"><a href="https://github.com/TeiNam/rdbms-table-definer/releases">모든 버전 보기</a> · 데스크톱 앱 설치 파일은 아직 없어서 소스에서 빌드합니다</p>
+</aside>
+
 ## 무엇을 하는 도구인가요
 
 테이블 정의서(table definition document)는 DB에 어떤 테이블이 있고, 각 테이블에 어떤 컬럼·타입·기본값·인덱스·제약 조건이 있는지를 사람이 읽을 수 있게 정리한 문서입니다. Table Definer는 이 정보를 `information_schema`와 시스템 카탈로그에서 읽어 세 가지 형식으로 씁니다.
