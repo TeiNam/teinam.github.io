@@ -16,7 +16,7 @@
   "layout": {
     "mode": "grid",
     "cols": 3,
-    "gapX": 24,
+    "gapX": 130,
     "gapY": 40,
     "cellW": 216,
     "cellH": 64

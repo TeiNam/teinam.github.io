@@ -1,26 +1,57 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
     "title": "MySQL 접속이 통과하는 TLS 강제 지점",
     "quality_profile": "showcase",
-    "viewBox": [900, 528],
+    "viewBox": [
+      980,
+      528
+    ],
     "legend": {
       "mode": "auto",
       "entries": {
-        "frontend": { "label": "클라이언트", "visible": true },
-        "security": { "label": "서버·계정 강제", "visible": true },
-        "backend": { "label": "핸드셰이크", "visible": true },
-        "cloud": { "label": "약한 결과", "visible": true }
+        "frontend": {
+          "label": "클라이언트",
+          "visible": true
+        },
+        "security": {
+          "label": "서버·계정 강제",
+          "visible": true
+        },
+        "backend": {
+          "label": "핸드셰이크",
+          "visible": true
+        },
+        "cloud": {
+          "label": "약한 결과",
+          "visible": true
+        }
       }
-    }
+    },
+    "output": "_workspace/diagrams/tls-enforcement.html"
   },
   "lanes": [
-    { "id": "client", "label": "클라이언트" },
-    { "id": "server", "label": "서버·계정 강제" },
-    { "id": "weak", "label": "거절과 평문" }
+    {
+      "id": "client",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server",
+      "label": "서버·계정 강제"
+    },
+    {
+      "id": "weak",
+      "label": "거절과 평문"
+    }
   ],
-  "mainPath": ["attempt", "transport", "account", "handshake", "encrypted"],
+  "mainPath": [
+    "attempt",
+    "transport",
+    "account",
+    "handshake",
+    "encrypted"
+  ],
   "nodes": [
     {
       "id": "attempt",
@@ -89,12 +120,47 @@
     }
   ],
   "edges": [
-    { "from": "attempt", "to": "transport", "variant": "default" },
-    { "from": "transport", "to": "denied_tcp", "label": "암호화 없음", "variant": "default", "role": "branch" },
-    { "from": "transport", "to": "account", "variant": "emphasis" },
-    { "from": "account", "to": "denied_socket", "label": "소켓 접속", "variant": "default", "role": "branch" },
-    { "from": "account", "to": "handshake", "variant": "emphasis" },
-    { "from": "handshake", "to": "plaintext", "label": "핸드셰이크 실패", "variant": "default", "role": "branch" },
-    { "from": "handshake", "to": "encrypted", "label": "REQUIRED 이상", "variant": "emphasis" }
+    {
+      "from": "attempt",
+      "to": "transport",
+      "variant": "default"
+    },
+    {
+      "from": "transport",
+      "to": "denied_tcp",
+      "label": "암호화 없음",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "from": "transport",
+      "to": "account",
+      "variant": "emphasis"
+    },
+    {
+      "from": "account",
+      "to": "denied_socket",
+      "label": "소켓 접속",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "from": "account",
+      "to": "handshake",
+      "variant": "emphasis"
+    },
+    {
+      "from": "handshake",
+      "to": "plaintext",
+      "label": "핸드셰이크 실패",
+      "variant": "default",
+      "role": "branch"
+    },
+    {
+      "from": "handshake",
+      "to": "encrypted",
+      "label": "REQUIRED 이상",
+      "variant": "emphasis"
+    }
   ]
 }

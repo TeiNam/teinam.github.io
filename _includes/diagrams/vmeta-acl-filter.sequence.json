@@ -3,7 +3,7 @@
   "diagram_type": "sequence",
   "meta": {
     "title": "권한 조건을 붙인 벡터 검색",
-    "output": "_workspace/diagrams/vmeta-acl-filter.html",
+    "output": "_workspace/diagrams/vmeta-acl-filter.html", "viewBox": [980, 544], "column_fit": "spread",
     "quality_profile": "showcase",
     "legend": {
       "mode": "auto",
