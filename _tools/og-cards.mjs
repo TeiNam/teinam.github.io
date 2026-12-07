@@ -3,16 +3,18 @@
 // 배포 워크플로(.github/workflows/pages.yml)가 Jekyll 빌드 직전에 돌리므로 새 글은
 // 따로 돌리지 않아도 카드가 붙는다. CI 에서 만든 카드와 image: 줄은 러너 안에서만
 // 쓰이고 커밋되지 않는다. 로컬에서 미리 보거나 카드를 커밋해 두려면 직접 돌린다.
+// products 글은 목록 썸네일과 같은 사진을 카드 오른쪽에 넣는다(photoOf).
 //
-//   node _tools/og-cards.mjs [--force] [파일...]
+//   node _tools/og-cards.mjs [--force] [--self-test] [파일...]
 //   OG_BROWSER=/path/to/chrome node _tools/og-cards.mjs
 //
 // 폰트는 사이트와 같은 Google Fonts 를 불러오므로 네트워크가 필요하다.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, readFileSync, writeFileSync, readdirSync, existsSync, rmSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join, basename, dirname } from 'node:path';
+import { join, basename, dirname, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = join(ROOT, 'assets/img/og');
@@ -22,6 +24,15 @@ const SANDBOX_ARGS = process.env.CI ? ['--no-sandbox'] : [];
 const WIDTH = 1200;
 const HEIGHT = 630;
 const LONG_TITLE = 34; // 이 글자 수를 넘으면 제목 글자를 줄여 3줄 안에 담는다
+const PHOTO_LONG_TITLE = 24; // 사진 카드는 제목 칸이 좁아 더 일찍 줄인다
+const MIME = { '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif' };
+// 사진 카드: 왼쪽에 글, 오른쪽에 사진을 잘리지 않게 담는다
+const PHOTO_CSS = `
+  body{padding:64px 64px 60px 80px;display:grid;grid-template-columns:1fr 500px;gap:0 56px}
+  .text{display:flex;flex-direction:column;min-width:0}
+  h1{margin-top:30px;line-height:1.3;-webkit-line-clamp:5}
+  .photo{display:flex;align-items:center;justify-content:center;min-height:0}
+  .photo img{max-width:100%;max-height:100%;border-radius:12px;border:1px solid #d9dee4;box-shadow:0 12px 32px rgba(27,30,36,.14)}`;
 
 const args = process.argv.slice(2);
 const force = args.includes('--force');
@@ -37,11 +48,33 @@ function parsePost(file) {
     const v = m[1].match(new RegExp(`^${k}:\\s*(.*)$`, 'm'));
     return v ? v[1].trim().replace(/^["']|["']$/g, '') : '';
   };
-  return { src, fm: m[1], title: get('title'), category: get('category') || 'writing', date: get('date').slice(0, 10), hasImage: /^image:/m.test(m[1]) };
+  const category = get('category') || 'writing';
+  return { src, fm: m[1], title: get('title'), category, date: get('date').slice(0, 10), hasImage: /^image:/m.test(m[1]),
+    photo: photoOf(category, get('thumbnail'), src.slice(m[0].length)) };
 }
 
-function cardHtml({ title, category, date }) {
-  const size = [...title].length > LONG_TITLE ? 54 : 66;
+// 목록 썸네일(post-thumb.html)과 같은 규칙: thumbnail, 없으면 본문 첫 이미지(코드 블록 밖). thumbnail: false 면 없음
+function photoOf(category, thumbnail, body) {
+  if (category !== 'products' || thumbnail === 'false') return '';
+  if (thumbnail) return thumbnail;
+  const m = body.replace(/^```[\s\S]*?^```/gm, '').match(/!\[[^\]]*\]\(([^)\s]+)|<img[^>]*\ssrc="([^"]+)"/);
+  return m ? m[1] || m[2] : '';
+}
+
+// 카드 HTML 은 브라우저 임시 폴더에서 열리므로 사진을 data URI 로 넣는다
+function photoUri(rel) {
+  const file = join(ROOT, rel);
+  const mime = MIME[extname(file).toLowerCase()];
+  if (!mime || !existsSync(file)) throw new Error(`카드에 넣을 사진을 읽지 못했습니다: ${rel}`);
+  return `data:${mime};base64,${readFileSync(file).toString('base64')}`;
+}
+
+function cardHtml({ title, category, date, photo }) {
+  const long = [...title].length > (photo ? PHOTO_LONG_TITLE : LONG_TITLE);
+  const size = photo ? (long ? 44 : 54) : (long ? 54 : 66);
+  const text = `  <div class="kicker"><i></i>${esc(category.toUpperCase())}</div>
+  <h1>${esc(title)}</h1>
+  <footer><b>rastalion<span>.dev</span></b><span>${esc(date)}</span></footer>`;
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Spline+Sans+Mono:wght@500&display=block" rel="stylesheet">
 <style>
@@ -56,12 +89,20 @@ function cardHtml({ title, category, date }) {
     word-break:keep-all;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   footer{margin-top:auto;padding-top:22px;border-top:1px solid #d9dee4;display:flex;justify-content:space-between;
     font:500 22px "Spline Sans Mono",monospace;color:#5d636c}
-  footer b{color:#1b1e24;font-weight:500}footer b span{color:#00759a}
+  footer b{color:#1b1e24;font-weight:500}footer b span{color:#00759a}${photo ? PHOTO_CSS : ''}
 </style></head><body>
-  <div class="kicker"><i></i>${esc(category.toUpperCase())}</div>
-  <h1>${esc(title)}</h1>
-  <footer><b>rastalion<span>.dev</span></b><span>${esc(date)}</span></footer>
+${photo ? `<div class="text">\n${text}\n</div><div class="photo"><img src="${photoUri(photo)}" alt=""></div>` : text}
 </body></html>`;
+}
+
+if (args.includes('--self-test')) {
+  assert.equal(photoOf('products', '/a.webp', '![x](/b.png)'), '/a.webp');
+  assert.equal(photoOf('products', '', '```\n![x](/code.png)\n```\n<img alt="" src="/c.png">'), '/c.png');
+  assert.equal(photoOf('products', 'false', '![x](/b.png)'), '');
+  assert.equal(photoOf('mysql', '', '![x](/b.png)'), '');
+  assert.ok(!cardHtml({ title: 't', category: 'mysql', date: '2026-01-01', photo: '' }).includes('class="photo"'));
+  console.log('self-test ok');
+  process.exit(0);
 }
 
 async function startBrowser() {
