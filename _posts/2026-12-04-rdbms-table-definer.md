@@ -4,7 +4,7 @@ title: "테이블 정의서를 Excel·Markdown·SQL로 뽑는 ‘RDBMS Table Def
 category: products
 subcategory: 개발 도구
 excerpt: "MySQL·PostgreSQL에 접속해 테이블 정의서를 Excel·Markdown·SQL 파일로 내보내는 도구 RDBMS Table Definer를 소개합니다. 터미널·자동화용 CLI td-export와, 접속 목록을 저장해 두고 여러 DB의 정의서를 한 번에 만드는 데스크톱 앱 Table Definer(베타)를 다룹니다. SSH 터널, 그대로 실행되는 SQL 출력, 원본 Go 판과 달라진 점까지 0.1.54 기준으로 정리합니다."
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-07
 permalink: /products/:title/
 image: /assets/img/og/rdbms-table-definer.png
 ---
@@ -15,15 +15,29 @@ image: /assets/img/og/rdbms-table-definer.png
 
 이 프로젝트는 [sizzlei/TD-EXPORT](https://github.com/sizzlei/TD-EXPORT)(Go)를 원작자의 허락을 받아 Rust로 다시 구현하고 기능을 더한 포트입니다. 원본의 출력 형식은 가능한 한 바이트 단위로 맞췄습니다.
 
-<aside class="download-banner" aria-label="td-export CLI 내려받기">
-  <p class="download-banner-title"><strong>td-export CLI 내려받기</strong> · 최신 릴리스</p>
-  <div class="download-banner-links">
-    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-macos-aarch64.tar.gz">macOS · Apple Silicon</a>
-    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-macos-x86_64.tar.gz">macOS · Intel</a>
-    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-linux-x86_64.tar.gz">Linux · x86_64</a>
-    <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-windows-x86_64.zip">Windows · x86_64</a>
+<aside class="download-banner" aria-label="RDBMS Table Definer 내려받기">
+  <p class="download-banner-title"><strong>RDBMS Table Definer 내려받기</strong></p>
+  <div class="download-banner-group">
+    <p class="download-banner-label">데스크톱 앱 Table Definer · v0.1.56</p>
+    <div class="download-banner-links">
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_aarch64.dmg">macOS · Apple Silicon (.dmg)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_x64_en-US.msi">Windows (.msi)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_x64-setup.exe">Windows (.exe)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_amd64.AppImage">Linux (.AppImage)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_amd64.deb">Linux (.deb)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer-0.1.56-1.x86_64.rpm">Linux (.rpm)</a>
+    </div>
   </div>
-  <p class="download-banner-note"><a href="https://github.com/TeiNam/rdbms-table-definer/releases">모든 버전 보기</a> · 데스크톱 앱 설치 파일은 아직 없어서 소스에서 빌드합니다</p>
+  <div class="download-banner-group">
+    <p class="download-banner-label">CLI td-export · 최신 릴리스</p>
+    <div class="download-banner-links">
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-macos-aarch64.tar.gz">macOS · Apple Silicon</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-macos-x86_64.tar.gz">macOS · Intel</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-linux-x86_64.tar.gz">Linux · x86_64</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/latest/download/td-export-windows-x86_64.zip">Windows · x86_64</a>
+    </div>
+  </div>
+  <p class="download-banner-note"><a href="https://github.com/TeiNam/rdbms-table-definer/releases">모든 버전 보기</a> · 데스크톱 앱은 코드 서명이 없어 처음 실행할 때 OS 경고가 나옵니다. <a href="#설치">설치</a> 절을 참고하세요</p>
 </aside>
 
 ## 무엇을 하는 도구인가요
@@ -56,7 +70,28 @@ cargo build --release
 # 결과: target/release/td-export
 ```
 
-`main` 브랜치에 푸시할 때마다 패치 버전을 올려 네 플랫폼 바이너리를 만들고 릴리스를 자동으로 올립니다. 지금 릴리스에는 CLI 압축 파일만 있고, 데스크톱 앱 설치 파일은 아직 없습니다. 데스크톱 앱은 실행과 빌드 절의 방법대로 소스에서 빌드해 씁니다.
+`main` 브랜치에 푸시할 때마다 패치 버전을 올려 네 플랫폼 바이너리를 만들고 릴리스를 자동으로 올립니다.
+
+### 데스크톱 앱 설치 파일
+
+0.1.56부터 릴리스에 데스크톱 앱 Table Definer 설치 파일도 함께 올라옵니다. 버전은 CLI와 같습니다.
+
+| 플랫폼 | 파일 |
+|---|---|
+| macOS(Apple Silicon) | `Table.Definer_<버전>_aarch64.dmg` |
+| Windows x86_64 | `Table.Definer_<버전>_x64_en-US.msi` 또는 `Table.Definer_<버전>_x64-setup.exe` |
+| Linux x86_64 | `.AppImage`, `.deb`, `.rpm` |
+
+설치 파일에 코드 서명이 없어서 처음 실행할 때 OS가 경고를 띄웁니다.
+
+- **macOS**: “손상되었기 때문에 열 수 없습니다” 또는 “확인할 수 없습니다”라는 메시지가 나올 수 있습니다. `.dmg`에서 앱을 `응용 프로그램`(Applications) 폴더로 끌어다 놓은 뒤, 격리(quarantine) 속성을 한 번 지웁니다. 그다음부터는 정상으로 열립니다. 새 버전을 설치할 때마다 다시 해야 합니다. Intel 맥용 설치 파일은 아직 없습니다.
+
+  ```bash
+  xattr -dr com.apple.quarantine "/Applications/Table Definer.app"
+  ```
+
+- **Windows**: SmartScreen이 “Windows의 PC 보호” 창을 띄우면 **추가 정보 → 실행**을 누릅니다.
+- **Linux**: AppImage에 실행 권한을 주거나(`chmod +x Table.Definer_*.AppImage`) `.deb`·`.rpm` 패키지로 설치합니다.
 
 ## CLI로 정의서 뽑기
 
@@ -179,7 +214,7 @@ DB가 bastion(점프 호스트, 외부에서 내부망으로 들어가는 중계
 
 ### 실행과 빌드
 
-데스크톱 앱은 Rust 1.100 이상과 Node.js 22 이상이 있어야 빌드합니다. Linux에서는 Tauri가 요구하는 패키지(webkit2gtk 4.1 등)와 Secret Service 구현(gnome-keyring, KWallet 등)도 필요합니다.
+설치 파일을 쓰지 않고 소스에서 직접 빌드하려면 Rust 1.100 이상과 Node.js 22 이상이 있어야 합니다. Linux에서는 Tauri가 요구하는 패키지(webkit2gtk 4.1 등)와 Secret Service 구현(gnome-keyring, KWallet 등)도 필요합니다.
 
 ```bash
 cd desktop
