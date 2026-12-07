@@ -47,7 +47,7 @@
           <rect x="161.5666666666667" y="160" width="190.2" height="18" rx="3" class="c-mask"/>
           <text x="256.6666666666667" y="170" class="t-muted" font-size="11" text-anchor="middle">질문 + 선택 조건(부서·기간)</text>
         </g>
-        <text data-detail="context" x="168.5" y="198" class="t-muted" font-size="7"><tspan x="168.5" dy="0">클라이언트가 보낸 그룹 값은 권한 조건으로</tspan><tspan x="168.5" dy="11">쓰지 않음</tspan></text>
+        <text data-detail="context" x="168.5" y="198" class="t-muted" font-size="8.5"><tspan x="168.5" dy="0">클라이언트가 보낸 그룹 값은 권한</tspan><tspan x="168.5" dy="11">조건으로 쓰지 않음</tspan></text>
         </g>
 
         <g data-edge-from="server" data-edge-to="auth" data-edge-label="get_groups(user.id)" data-edge-key="1" data-edge-id="lookup-groups">
@@ -56,7 +56,7 @@
           <rect x="402.30000000000007" y="225" width="137.39999999999998" height="18" rx="3" class="c-mask"/>
           <text x="471.00000000000006" y="235" class="t-edge-security" font-size="11" text-anchor="middle">get_groups(user.id)</text>
         </g>
-        <text data-detail="context" x="382.83333333333337" y="263" class="t-muted" font-size="7">인증된 세션의 사용자 기준</text>
+        <text data-detail="context" x="382.83333333333337" y="263" class="t-muted" font-size="8.5">인증된 세션의 사용자 기준</text>
         </g>
 
         <g data-edge-from="auth" data-edge-to="server" data-edge-label="사용자 그룹 목록" data-edge-key="2" data-edge-id="groups">
@@ -73,7 +73,7 @@
           <rect x="519.3666666666668" y="315" width="117.6" height="18" rx="3" class="c-mask"/>
           <text x="578.1666666666667" y="325" class="t-edge-emphasis" font-size="11" text-anchor="middle">질의 벡터 + 필터</text>
         </g>
-        <text data-detail="context" x="382.83333333333337" y="353" class="t-muted" font-size="7"><tspan x="382.83333333333337" dy="0">권한 조건 acl_groups ∈ 사용자 그룹을 선택</tspan><tspan x="382.83333333333337" dy="11">조건과 합침</tspan></text>
+        <text data-detail="context" x="382.83333333333337" y="353" class="t-muted" font-size="8.5"><tspan x="382.83333333333337" dy="0">권한 조건 acl_groups ∈ 사용자 그룹을</tspan><tspan x="382.83333333333337" dy="11">선택 조건과 합침</tspan></text>
         </g>
 
         <g data-edge-from="vectordb" data-edge-to="server" data-edge-label="권한이 맞는 청크만" data-edge-key="4" data-edge-id="chunks">
@@ -104,8 +104,8 @@
             <rect x="2.5" y="5" width="8.5" height="8" rx="1.5"/>
             <path d="M8 2.5h5.5V8M13.5 2.5 7.5 8.5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="149.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">사용자</text>
-          <text data-detail="context" x="149.5" y="122" class="t-muted" font-size="7" text-anchor="middle">브라우저·앱</text>
+          <text data-node-label="" data-detail-anchor="" x="149.5" y="101" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">사용자</text>
+          <text data-detail="context" x="149.5" y="115" class="t-muted" font-size="7" text-anchor="middle">브라우저·앱</text>
         </g>
 
         <g id="vmeta-acl-filter-node-server" data-node-id="server" data-node-label="애플리케이션 서버" tabindex="0" role="button" aria-label="Focus 애플리케이션 서버, 권한 조건 생성, Sequence participant" aria-pressed="false" data-node-kind="backend" data-node-sublabel="권한 조건 생성" data-node-context="Sequence participant">
@@ -115,8 +115,8 @@
           <g aria-hidden="true" data-semantic-sigil="backend" class="semantic-sigil s-backend" transform="translate(282.33333333333337 78) scale(0.6875)">
             <path d="M6 3 3 8l3 5M10 3l3 5-3 5"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="363.83333333333337" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">애플리케이션 서버</text>
-          <text data-detail="context" x="363.83333333333337" y="122" class="t-muted" font-size="7" text-anchor="middle">권한 조건 생성</text>
+          <text data-node-label="" data-detail-anchor="" x="363.83333333333337" y="101" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">애플리케이션 서버</text>
+          <text data-detail="context" x="363.83333333333337" y="115" class="t-muted" font-size="7" text-anchor="middle">권한 조건 생성</text>
         </g>
 
         <g id="vmeta-acl-filter-node-auth" data-node-id="auth" data-node-label="인증 시스템" tabindex="0" role="button" aria-label="Focus 인증 시스템, 그룹 목록, Sequence participant" aria-pressed="false" data-node-kind="security" data-node-sublabel="그룹 목록" data-node-context="Sequence participant">
@@ -127,8 +127,8 @@
             <path d="M8 2.2 13 4v3.5c0 3.1-1.8 5.4-5 6.5-3.2-1.1-5-3.4-5-6.5V4Z"/>
             <path d="m5.8 8 1.5 1.5 3-3"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="578.1666666666667" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">인증 시스템</text>
-          <text data-detail="context" x="578.1666666666667" y="122" class="t-muted" font-size="7" text-anchor="middle">그룹 목록</text>
+          <text data-node-label="" data-detail-anchor="" x="578.1666666666667" y="101" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">인증 시스템</text>
+          <text data-detail="context" x="578.1666666666667" y="115" class="t-muted" font-size="7" text-anchor="middle">그룹 목록</text>
         </g>
 
         <g id="vmeta-acl-filter-node-vectordb" data-node-id="vectordb" data-node-label="벡터 DB" tabindex="0" role="button" aria-label="Focus 벡터 DB, 예: Qdrant, Sequence participant" aria-pressed="false" data-node-kind="database" data-node-sublabel="예: Qdrant" data-node-context="Sequence participant">
@@ -139,8 +139,8 @@
             <ellipse cx="8" cy="4" rx="5" ry="2"/>
             <path d="M3 4v8c0 1.1 2.2 2 5 2s5-.9 5-2V4M3 8c0 1.1 2.2 2 5 2s5-.9 5-2"/>
           </g>
-          <text data-node-label="" data-detail-anchor="" x="792.5" y="108" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">벡터 DB</text>
-          <text data-detail="context" x="792.5" y="122" class="t-muted" font-size="7" text-anchor="middle">예: Qdrant</text>
+          <text data-node-label="" data-detail-anchor="" x="792.5" y="101" class="t-primary" font-size="11" font-weight="600" text-anchor="middle">벡터 DB</text>
+          <text data-detail="context" x="792.5" y="115" class="t-muted" font-size="7" text-anchor="middle">예: Qdrant</text>
         </g>
 
         <!-- Legend -->
