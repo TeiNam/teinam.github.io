@@ -1,4 +1,4 @@
-<svg viewBox="0 0 1068 512" data-reader-fit="intrinsic-height" role="img" lang="ko" aria-labelledby="duckdb-scales-aggregate-archify-diagram-title duckdb-scales-aggregate-archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream">
+<svg viewBox="-4 0 1068 512" data-reader-fit="intrinsic-height" role="img" lang="ko" aria-labelledby="duckdb-scales-aggregate-archify-diagram-title duckdb-scales-aggregate-archify-diagram-description" data-animation="trace" data-preset="classic" data-quality-profile="showcase" data-motion-choreography="stream">
         <title id="duckdb-scales-aggregate-archify-diagram-title">DuckDB Scales 집계 쿼리: 두 단계와 버킷 교환</title>
         <desc id="duckdb-scales-aggregate-archify-diagram-description">Archify로 생성한 데이터플로우 다이어그램입니다.</desc>
         <!-- Definitions -->
@@ -21,7 +21,7 @@
         </defs>
 
         <!-- Background Grid -->
-        <rect width="100%" height="100%" fill="url(#duckdb-scales-aggregate-grid)" />
+        <rect x="-4" width="100%" height="100%" fill="url(#duckdb-scales-aggregate-grid)" />
 
         <!-- Data Stages -->
         <rect data-graph-role="structural-frame" data-composition-frame-kind="stage" data-composition-frame-id="0" x="16" y="46" width="168" height="392" rx="10" class="c-lane" stroke-width="1"/>

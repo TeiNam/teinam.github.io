@@ -14,7 +14,10 @@
 
   src 는 _includes/diagrams/ 아래 파일명이다. 다시 렌더하면 덮이므로 SVG 를 손으로 고치지 않는다.
 {%- endcomment -%}
+{%- capture diagram_svg -%}{% include diagrams/{{ include.src }} %}{%- endcapture -%}
+{%- comment -%} viewBox 폭을 --vbw 로 넘겨 CSS 가 그 폭보다 키우지 않게 한다 (main.css `.diagram svg`) {%- endcomment -%}
+{%- assign diagram_vb = diagram_svg | split: 'viewBox="' | slice: 1 | first | split: '"' | first | split: ' ' -%}
 <figure class="diagram">
-  <div class="diagram-canvas">{% include diagrams/{{ include.src }} %}</div>
+  <div class="diagram-canvas" style="--vbw: {{ diagram_vb[2] | default: 820 }}px">{{ diagram_svg }}</div>
   {%- if include.caption %}<figcaption>{{ include.caption }}</figcaption>{% endif %}
 </figure>

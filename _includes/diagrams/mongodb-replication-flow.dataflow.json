@@ -3,7 +3,7 @@
   "diagram_type": "dataflow",
   "meta": {
     "title": "MongoDB 복제 아키텍처",
-    "viewBox": [1080, 520],
+    "viewBox": [980, 520],
     "animation": "trace",
     "visual_preset": "signal-flow",
     "quality_profile": "showcase",

@@ -14,7 +14,7 @@
         "external": { "label": "외부 서비스" }
       }
     },
-    "viewBox": [900, 530]
+    "viewBox": [980, 530]
   },
   "lanes": [
     { "id": "user", "label": "사용자" },

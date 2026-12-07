@@ -156,9 +156,11 @@ p { text-wrap: pretty; }
 .diagram-canvas { min-width: 0; overflow-x: auto; }
 /* 데스크톱에서는 칼럼 폭에 맞춰 줄인다 — 820px 고정이면 1280~1440 폭(칼럼 657~817px)에서 오른쪽이 잘린다.
    640px 아래로는 줄이지 않고 가로 스크롤을 준다(글자가 너무 작아진다). 좁은 화면은 아래 미디어 쿼리가 660px. */
-.diagram-canvas svg { min-width: min(820px, max(100%, 640px)); }
+.diagram-canvas svg { min-width: min(var(--vbw, 820px), 820px, max(100%, 640px)); }
 .diagram svg {
-  width: 100%; height: auto; font-family: var(--mono);
+  /* viewBox 폭(--vbw, diagram.html)보다 키우지 않고 가운데 둔다 — 작은 그림이 칼럼 폭까지 확대되지 않게 */
+  width: min(100%, var(--vbw, 100%)); display: block; margin-inline: auto;
+  height: auto; font-family: var(--mono);
   --mask: var(--surface);
   --grid: var(--line2);
   --text: var(--ink); --text-muted: var(--ink2); --text-dim: var(--ink3);
@@ -676,7 +678,7 @@ p { text-wrap: pretty; }
   .post-row > .row-thumb { grid-column: 2; grid-row: 1 / span 3; }
   .ad--leaderboard { padding: 0 24px 32px; }
   /* 좁은 화면에서는 최소 폭을 낮춰 스크롤 거리를 줄인다. */
-  .diagram-canvas svg { min-width: 660px; }
+  .diagram-canvas svg { min-width: min(var(--vbw, 660px), 660px); }
   /* 좁은 화면에서는 폭 제한을 풀고 최소 폭을 줘서 theme.js 가 감싼 .table-scroll 이 가로
      스크롤을 내준다. 안 그러면 칼럼마다 두세 글자만 남는다.
      선택자는 위의 `.prose .col-table` 과 같은 단계여야 min-width 가 덮인다.

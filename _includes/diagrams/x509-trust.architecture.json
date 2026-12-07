@@ -42,7 +42,7 @@
       "label": "멤버 인증서",
       "sublabel": "O · OU · DC 가 모두 같음",
       "pos": [
-        280,
+        381,
         60
       ],
       "size": [
@@ -56,7 +56,7 @@
       "label": "클라이언트 인증서",
       "sublabel": "subject 가 멤버와 다름",
       "pos": [
-        280,
+        381,
         310
       ],
       "size": [
@@ -71,7 +71,7 @@
       "label": "복제 셋",
       "sublabel": "mongod 멤버",
       "pos": [
-        560,
+        778,
         185
       ],
       "size": [

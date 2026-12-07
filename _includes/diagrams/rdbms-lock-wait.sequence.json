@@ -4,9 +4,9 @@
   "meta": {
     "title": "RDBMS 쓰기 경합 — Lock Wait",
     "viewBox": [
-      800,
+      980,
       480
-    ],
+    ], "column_fit": "spread",
     "animation": "trace",
     "visual_preset": "signal-flow",
     "quality_profile": "showcase",

@@ -3,7 +3,7 @@
   "diagram_type": "sequence",
   "meta": {
     "title": "MySQL 쿼리 실행 흐름",
-    "viewBox": [920, 580],
+    "viewBox": [980, 580], "column_fit": "spread",
     "animation": "trace",
     "visual_preset": "signal-flow",
     "quality_profile": "showcase",
