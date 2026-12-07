@@ -21,7 +21,12 @@
           "label": "응답"
         }
       }
-    }
+    },
+    "viewBox": [
+      820,
+      640
+    ],
+    "column_fit": "spread"
   },
   "participants": [
     {
