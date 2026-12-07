@@ -2,6 +2,8 @@
   목록 썸네일. front matter 의 thumbnail 이 있으면 그것을, 없으면 렌더된 본문의 첫 <img> 를 쓴다.
   OG 카드(image:)는 제목만 찍힌 카드라 썸네일로 쓰지 않는다. thumbnail: false 면 그리지 않는다.
   렌더된 HTML 에서 찾으므로 코드 블록 안의 ![...]() 는 잡히지 않는다.
+  썸네일 칸은 object-fit: cover 로 가운데를 잘라 쓴다. 세로로 긴 이미지처럼 얼굴이 위에 있으면
+  front matter 에 thumbnail_position: top 처럼 object-position 값을 준다.
   사용: {% include post-thumb.html post=post class="card-thumb" %}
 {%- endcomment -%}
 {%- assign thumb = include.post.thumbnail -%}
@@ -13,7 +15,8 @@
   {%- endif -%}
 {%- endif -%}
 {%- if thumb and thumb != false -%}
-<img class="{{ include.class }}" src="{{ thumb }}" alt="" loading="lazy" decoding="async">
+<img class="{{ include.class }}" src="{{ thumb }}" alt="" loading="lazy" decoding="async"
+  {%- if include.post.thumbnail_position %} style="object-position: {{ include.post.thumbnail_position | escape }}"{% endif %}>
 {%- elsif include.placeholder -%}
 <span class="{{ include.class }} is-empty" aria-hidden="true"></span>
 {%- endif -%}
