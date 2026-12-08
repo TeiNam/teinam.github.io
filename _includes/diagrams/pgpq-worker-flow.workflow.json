@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "병렬 쿼리 한 번이 워커를 얻고 돌려주는 흐름",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/pgpq-worker-flow.html",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "leader_lane",
+      "label": "리더(사용자 세션)"
+    },
+    {
+      "id": "pm_lane",
+      "label": "postmaster"
+    },
+    {
+      "id": "worker_lane",
+      "label": "병렬 워커"
+    },
+    {
+      "id": "short_lane",
+      "label": "워커가 모자랄 때",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "gather",
+    "fork",
+    "run",
+    "collect",
+    "reap"
+  ],
+  "nodes": [
+    {
+      "id": "gather",
+      "lane": "leader_lane",
+      "col": 0,
+      "type": "database",
+      "label": "Gather 노드 도달",
+      "sublabel": "계획한 수만큼 요청",
+      "width": 132,
+      "icon": "person"
+    },
+    {
+      "id": "fork",
+      "lane": "pm_lane",
+      "col": 1,
+      "type": "cloud",
+      "label": "워커 프로세스 생성",
+      "sublabel": "워커마다 fork()",
+      "width": 132
+    },
+    {
+      "id": "run",
+      "lane": "worker_lane",
+      "col": 2,
+      "type": "backend",
+      "label": "Gather 아래 실행",
+      "sublabel": "워커마다 work_mem",
+      "width": 132
+    },
+    {
+      "id": "collect",
+      "lane": "leader_lane",
+      "col": 3,
+      "type": "database",
+      "label": "행 모으기",
+      "sublabel": "공유 메모리 메시지 큐",
+      "width": 132,
+      "icon": "person"
+    },
+    {
+      "id": "reap",
+      "lane": "pm_lane",
+      "col": 4,
+      "type": "cloud",
+      "label": "워커 종료 처리",
+      "sublabel": "실행할 때마다 반복",
+      "width": 132
+    },
+    {
+      "id": "noslot",
+      "lane": "short_lane",
+      "col": 0,
+      "type": "external",
+      "label": "빈 자리 부족",
+      "sublabel": "오류·경고 없음",
+      "width": 132
+    },
+    {
+      "id": "alone",
+      "lane": "short_lane",
+      "col": 1,
+      "type": "external",
+      "label": "적은 워커로 실행",
+      "sublabel": "0개면 리더 혼자",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "from": "gather",
+      "to": "fork",
+      "variant": "emphasis"
+    },
+    {
+      "from": "fork",
+      "to": "run",
+      "variant": "emphasis"
+    },
+    {
+      "from": "run",
+      "to": "collect",
+      "variant": "emphasis"
+    },
+    {
+      "from": "collect",
+      "to": "reap",
+      "variant": "emphasis"
+    },
+    {
+      "from": "gather",
+      "to": "noslot",
+      "role": "branch"
+    },
+    {
+      "from": "noslot",
+      "to": "alone"
+    }
+  ]
+}
