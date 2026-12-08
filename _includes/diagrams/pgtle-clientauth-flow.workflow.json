@@ -1,0 +1,203 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "clientauth 훅이 들어가는 인증 흐름",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/pgtle-clientauth-flow.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "클라이언트",
+          "visible": true
+        },
+        "backend": {
+          "label": "PostgreSQL 인증",
+          "visible": true
+        },
+        "cloud": {
+          "label": "pg_tle clientauth",
+          "visible": true
+        },
+        "database": {
+          "label": "연결 성공",
+          "visible": true
+        },
+        "external": {
+          "label": "연결 거부",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "client_lane",
+      "label": "클라이언트"
+    },
+    {
+      "id": "server_lane",
+      "label": "PostgreSQL 서버"
+    },
+    {
+      "id": "deny_lane",
+      "label": "연결 거부",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "attempt",
+    "hba",
+    "method",
+    "hook",
+    "fn",
+    "verdict",
+    "connected"
+  ],
+  "nodes": [
+    {
+      "id": "attempt",
+      "lane": "client_lane",
+      "col": 0,
+      "type": "frontend",
+      "label": "접속 시도",
+      "sublabel": "사용자·DB·주소",
+      "width": 124
+    },
+    {
+      "id": "connected",
+      "lane": "client_lane",
+      "col": 5,
+      "type": "database",
+      "label": "연결 성공",
+      "sublabel": "인증 성공일 때",
+      "width": 124,
+      "icon": "success"
+    },
+    {
+      "id": "hba",
+      "lane": "server_lane",
+      "col": 1,
+      "type": "backend",
+      "label": "pg_hba.conf",
+      "sublabel": "처음 맞는 레코드",
+      "width": 124
+    },
+    {
+      "id": "method",
+      "lane": "server_lane",
+      "col": 2,
+      "type": "backend",
+      "label": "인증 방식 실행",
+      "sublabel": "결과를 값으로 넘김",
+      "width": 124
+    },
+    {
+      "id": "hook",
+      "lane": "server_lane",
+      "col": 3,
+      "type": "cloud",
+      "label": "clientauth 훅",
+      "sublabel": "건너뛰기 목록 확인",
+      "width": 124,
+      "icon": "security"
+    },
+    {
+      "id": "fn",
+      "lane": "server_lane",
+      "col": 4,
+      "type": "cloud",
+      "label": "clientauth 함수",
+      "sublabel": "워커가 실행",
+      "width": 124,
+      "icon": "security"
+    },
+    {
+      "id": "verdict",
+      "lane": "server_lane",
+      "col": 5,
+      "type": "backend",
+      "label": "최종 판정",
+      "sublabel": "인증 결과대로",
+      "width": 124
+    },
+    {
+      "id": "cut",
+      "lane": "deny_lane",
+      "col": 1,
+      "type": "external",
+      "label": "훅 전에 종료",
+      "sublabel": "reject·일치 없음",
+      "width": 124,
+      "icon": "failure"
+    },
+    {
+      "id": "denied",
+      "lane": "deny_lane",
+      "col": 4,
+      "type": "external",
+      "label": "함수가 거부",
+      "sublabel": "빈 문자열 아닌 값·예외",
+      "width": 124,
+      "icon": "failure"
+    },
+    {
+      "id": "failed",
+      "lane": "deny_lane",
+      "col": 5,
+      "type": "external",
+      "label": "인증 실패",
+      "sublabel": "훅이 통과시키지 못함",
+      "width": 124,
+      "icon": "failure"
+    }
+  ],
+  "edges": [
+    {
+      "from": "attempt",
+      "to": "hba",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hba",
+      "to": "method",
+      "variant": "emphasis"
+    },
+    {
+      "from": "method",
+      "to": "hook",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hook",
+      "to": "fn",
+      "variant": "emphasis"
+    },
+    {
+      "from": "fn",
+      "to": "verdict",
+      "variant": "emphasis"
+    },
+    {
+      "from": "verdict",
+      "to": "connected",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hba",
+      "to": "cut",
+      "role": "branch"
+    },
+    {
+      "from": "fn",
+      "to": "denied",
+      "role": "branch"
+    },
+    {
+      "from": "verdict",
+      "to": "failed",
+      "role": "branch"
+    }
+  ]
+}

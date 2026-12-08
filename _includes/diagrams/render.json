@@ -20,6 +20,8 @@
   "mongodb-write-conflict": {"archify": "2.17", "box": 86},
   "mysql-architecture": {"archify": "2.17"},
   "mysql-query-path": {"archify": "2.17", "box": 86},
+  "pgpq-worker-flow": {"pitch": 194},
+  "pgtle-clientauth-flow": {"pitch": 156.8},
   "php2shell-timeline": {"archify": "2.17"},
   "rag-chunk-record": {"pitch": 246.2},
   "rag-eval-split": {"pitch": 327.5},
