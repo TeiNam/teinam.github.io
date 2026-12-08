@@ -4,7 +4,7 @@ title: "테이블 정의서를 Excel·Markdown·SQL로 뽑는 ‘RDBMS Table Def
 category: products
 subcategory: 개발 도구
 excerpt: "MySQL·PostgreSQL에 접속해 테이블 정의서를 Excel·Markdown·SQL 파일로 내보내는 도구 RDBMS Table Definer를 소개합니다. 터미널·자동화용 CLI td-export와, 접속 목록을 저장해 두고 여러 DB의 정의서를 한 번에 만드는 데스크톱 앱 Table Definer(베타)를 다룹니다. SSH 터널, 그대로 실행되는 SQL 출력, 원본 Go 판과 달라진 점까지 0.1.54 기준으로 정리합니다."
-last_modified_at: 2026-12-07
+last_modified_at: 2026-12-08
 permalink: /products/:title/
 image: /assets/img/og/rdbms-table-definer.png
 ---
@@ -18,14 +18,14 @@ image: /assets/img/og/rdbms-table-definer.png
 <aside class="download-banner" aria-label="RDBMS Table Definer 내려받기">
   <p class="download-banner-title"><strong>RDBMS Table Definer 내려받기</strong></p>
   <div class="download-banner-group">
-    <p class="download-banner-label">데스크톱 앱 Table Definer · v0.1.56</p>
+    <p class="download-banner-label">데스크톱 앱 Table Definer · v0.1.58</p>
     <div class="download-banner-links">
-      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_aarch64.dmg">macOS · Apple Silicon (.dmg)</a>
-      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_x64_en-US.msi">Windows (.msi)</a>
-      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_x64-setup.exe">Windows (.exe)</a>
-      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_amd64.AppImage">Linux (.AppImage)</a>
-      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer_0.1.56_amd64.deb">Linux (.deb)</a>
-      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.56/Table.Definer-0.1.56-1.x86_64.rpm">Linux (.rpm)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.58/Table.Definer_0.1.58_aarch64.dmg">macOS · Apple Silicon (.dmg)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.58/Table.Definer_0.1.58_x64_en-US.msi">Windows (.msi)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.58/Table.Definer_0.1.58_x64-setup.exe">Windows (.exe)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.58/Table.Definer_0.1.58_amd64.AppImage">Linux (.AppImage)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.58/Table.Definer_0.1.58_amd64.deb">Linux (.deb)</a>
+      <a class="btn-ghost" href="https://github.com/TeiNam/rdbms-table-definer/releases/download/v0.1.58/Table.Definer-0.1.58-1.x86_64.rpm">Linux (.rpm)</a>
     </div>
   </div>
   <div class="download-banner-group">
