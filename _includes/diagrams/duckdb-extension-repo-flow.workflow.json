@@ -1,0 +1,178 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "호스트 이름으로 확장 저장소를 등록하고 확장을 설치하는 흐름",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/duckdb-extension-repo-flow.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "사용자 SQL",
+          "visible": true
+        },
+        "backend": {
+          "label": "배포자가 내보내는 파일",
+          "visible": true
+        },
+        "cloud": {
+          "label": "DuckDB가 키를 고정",
+          "visible": true
+        },
+        "database": {
+          "label": "설치·로드",
+          "visible": true
+        },
+        "external": {
+          "label": "거부",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "duck_lane",
+      "label": "DuckDB"
+    },
+    {
+      "id": "host_lane",
+      "label": "호스트 (https://<호스트>)"
+    },
+    {
+      "id": "repo_lane",
+      "label": "저장소 (repository_url)"
+    },
+    {
+      "id": "deny_lane",
+      "label": "거부",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "create",
+    "hostfile",
+    "repofile",
+    "pin",
+    "install",
+    "extfile",
+    "loaded"
+  ],
+  "nodes": [
+    {
+      "id": "create",
+      "lane": "duck_lane",
+      "col": 0,
+      "type": "frontend",
+      "label": "CREATE EXTENSION",
+      "sublabel": "REPOSITORY <호스트>",
+      "width": 124
+    },
+    {
+      "id": "hostfile",
+      "lane": "host_lane",
+      "col": 1,
+      "type": "backend",
+      "label": ".well-known 파일",
+      "sublabel": "repository_url",
+      "width": 124
+    },
+    {
+      "id": "repofile",
+      "lane": "repo_lane",
+      "col": 2,
+      "type": "backend",
+      "label": ".well-known 파일",
+      "sublabel": "signature_keys",
+      "width": 124
+    },
+    {
+      "id": "pin",
+      "lane": "duck_lane",
+      "col": 3,
+      "type": "cloud",
+      "label": "키 고정",
+      "sublabel": "지문을 돌려줌",
+      "width": 124,
+      "icon": "security"
+    },
+    {
+      "id": "install",
+      "lane": "duck_lane",
+      "col": 4,
+      "type": "frontend",
+      "label": "INSTALL·LOAD",
+      "sublabel": "FROM <호스트>",
+      "width": 124
+    },
+    {
+      "id": "extfile",
+      "lane": "repo_lane",
+      "col": 4,
+      "type": "backend",
+      "label": "확장 파일",
+      "sublabel": "배포자 키로 서명",
+      "width": 124
+    },
+    {
+      "id": "loaded",
+      "lane": "duck_lane",
+      "col": 5,
+      "type": "database",
+      "label": "설치·로드",
+      "sublabel": "로드할 때마다 재검사",
+      "width": 124,
+      "icon": "success"
+    },
+    {
+      "id": "rejected",
+      "lane": "deny_lane",
+      "col": 5,
+      "type": "external",
+      "label": "거부",
+      "sublabel": "고정한 키와 안 맞음",
+      "width": 124,
+      "icon": "failure"
+    }
+  ],
+  "edges": [
+    {
+      "from": "create",
+      "to": "hostfile",
+      "variant": "emphasis"
+    },
+    {
+      "from": "hostfile",
+      "to": "repofile",
+      "variant": "emphasis"
+    },
+    {
+      "from": "repofile",
+      "to": "pin",
+      "variant": "emphasis"
+    },
+    {
+      "from": "pin",
+      "to": "install",
+      "variant": "emphasis"
+    },
+    {
+      "from": "install",
+      "to": "extfile",
+      "variant": "emphasis"
+    },
+    {
+      "from": "extfile",
+      "to": "loaded",
+      "variant": "emphasis",
+      "label": "서명 맞음"
+    },
+    {
+      "from": "extfile",
+      "to": "rejected",
+      "role": "branch",
+      "label": "서명 다름"
+    }
+  ]
+}
