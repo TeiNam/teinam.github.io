@@ -1,6 +1,7 @@
 {
   "agent-graph-rag": {"pitch": 158.387},
   "aurora-bluegreen-old-blue": {"archify": "2.17"},
+  "aurora-database-branching": {"pitch": 156.8},
   "aurora-endpoints-basics": {"archify": "2.17"},
   "aurora-failover-recovery-paths": {"archify": "2.17"},
   "aurora-first-failover-timeline": {"archify": "2.17", "box": 103},

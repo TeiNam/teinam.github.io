@@ -1,0 +1,179 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Aurora 데이터베이스 브랜치를 만들어 시험하고 TTL로 지우는 흐름",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/aurora-database-branching.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "CI·개발자 작업",
+          "visible": true
+        },
+        "database": {
+          "label": "Aurora 저장소",
+          "visible": true
+        },
+        "cloud": {
+          "label": "서버리스 컴퓨팅",
+          "visible": true
+        },
+        "backend": {
+          "label": "브랜치 엔드포인트",
+          "visible": true
+        },
+        "external": {
+          "label": "자동 삭제",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "ci_lane",
+      "label": "CI/CD"
+    },
+    {
+      "id": "parent_lane",
+      "label": "부모 클러스터"
+    },
+    {
+      "id": "branch_lane",
+      "label": "브랜치"
+    },
+    {
+      "id": "sub_lane",
+      "label": "브랜치의 브랜치"
+    },
+    {
+      "id": "end_lane",
+      "label": "만료",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "pr",
+    "branch",
+    "compute",
+    "endpoint",
+    "test",
+    "ttl"
+  ],
+  "nodes": [
+    {
+      "id": "pr",
+      "lane": "ci_lane",
+      "col": 0,
+      "type": "frontend",
+      "label": "풀 리퀘스트",
+      "sublabel": "API·CLI·EventBridge",
+      "width": 124
+    },
+    {
+      "id": "parent",
+      "lane": "parent_lane",
+      "col": 0,
+      "type": "database",
+      "label": "Aurora 클러스터",
+      "sublabel": "데이터 페이지",
+      "width": 124
+    },
+    {
+      "id": "branch",
+      "lane": "branch_lane",
+      "col": 1,
+      "type": "database",
+      "label": "브랜치 저장소",
+      "sublabel": "바뀐 데이터만 저장",
+      "width": 124
+    },
+    {
+      "id": "compute",
+      "lane": "branch_lane",
+      "col": 2,
+      "type": "cloud",
+      "label": "서버리스 컴퓨팅",
+      "sublabel": "안 쓰면 0으로 줄어듦",
+      "width": 124
+    },
+    {
+      "id": "endpoint",
+      "lane": "branch_lane",
+      "col": 3,
+      "type": "backend",
+      "label": "읽기·쓰기",
+      "sublabel": "엔드포인트 따로",
+      "width": 124
+    },
+    {
+      "id": "test",
+      "lane": "ci_lane",
+      "col": 4,
+      "type": "frontend",
+      "label": "변경 시험",
+      "sublabel": "스키마·마이그레이션",
+      "width": 124
+    },
+    {
+      "id": "ttl",
+      "lane": "end_lane",
+      "col": 5,
+      "type": "external",
+      "label": "브랜치 삭제",
+      "sublabel": "TTL 1시간~90일",
+      "width": 124
+    },
+    {
+      "id": "sub",
+      "lane": "sub_lane",
+      "col": 2,
+      "type": "database",
+      "label": "하위 브랜치",
+      "sublabel": "한 단계까지",
+      "width": 124
+    }
+  ],
+  "edges": [
+    {
+      "from": "pr",
+      "to": "branch",
+      "variant": "emphasis",
+      "label": "자동 생성도 가능"
+    },
+    {
+      "from": "parent",
+      "to": "branch",
+      "label": "페이지 공유"
+    },
+    {
+      "from": "branch",
+      "to": "compute",
+      "variant": "emphasis"
+    },
+    {
+      "from": "compute",
+      "to": "endpoint",
+      "variant": "emphasis"
+    },
+    {
+      "from": "endpoint",
+      "to": "test",
+      "variant": "emphasis"
+    },
+    {
+      "from": "test",
+      "to": "ttl",
+      "variant": "emphasis",
+      "label": "TTL이 끝나면"
+    },
+    {
+      "from": "branch",
+      "to": "sub",
+      "role": "branch",
+      "label": "브랜치에서 한 번 더"
+    }
+  ]
+}
