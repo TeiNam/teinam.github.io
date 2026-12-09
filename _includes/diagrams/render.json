@@ -6,6 +6,7 @@
   "aurora-first-failover-timeline": {"archify": "2.17", "box": 103},
   "aws-bedrock-kb-types": {"pitch": 178.5},
   "aws-s3vectors-opensearch": {"archify": "2.17"},
+  "duckdb-extension-repo-flow": {"pitch": 156.8},
   "easy-rdbms-modeling": {"pitch": 199.8},
   "embed-or-reference": {"pitch": 193.8},
   "embedding-design-axes": {"archify": "2.17"},
