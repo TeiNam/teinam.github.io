@@ -56,5 +56,6 @@
   "x509-trust": {"archify": "2.17"},
   "xa-architecture": {"archify": "2.17"},
   "xa-states": {"archify": "2.17"},
-  "yt-summary-flow": {"pitch": 197.477}
+  "yt-summary-flow": {"pitch": 197.477},
+  "mongodb-9-gen2-comparison": {"pitch": 249.0}
 }

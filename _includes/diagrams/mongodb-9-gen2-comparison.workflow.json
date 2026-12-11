@@ -1,0 +1,41 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "MongoDB 벤치마크와 Kovai.co 사례가 바꾼 것",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/mongodb-9-gen2-comparison.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {"label": "MongoDB 8.0 쪽 구성", "visible": true},
+        "cloud": {"label": "바꾼 것", "visible": true},
+        "database": {"label": "MongoDB 9.0 쪽 구성", "visible": true},
+        "frontend": {"label": "결과가 보여 주는 것", "visible": true}
+      }
+    }
+  },
+  "lanes": [
+    {"id": "bench_lane", "label": "MongoDB 벤치마크"},
+    {"id": "kovai_lane", "label": "Kovai.co 사례"}
+  ],
+  "mainPath": ["b_old", "b_change", "b_new", "b_result"],
+  "nodes": [
+    {"id": "b_old", "lane": "bench_lane", "col": 0, "type": "backend", "label": "8.0 + Gen1", "sublabel": "provisioned IOPS", "width": 160},
+    {"id": "b_change", "lane": "bench_lane", "col": 1, "type": "cloud", "label": "세 가지를 함께", "sublabel": "버전·세대·IOPS 구성", "width": 160},
+    {"id": "b_new", "lane": "bench_lane", "col": 2, "type": "database", "label": "9.0 + Gen2", "sublabel": "standard provisioned IOPS", "width": 160},
+    {"id": "b_result", "lane": "bench_lane", "col": 3, "type": "frontend", "label": "합산 효과", "sublabel": "처리량 1.93~3.34배", "width": 160, "icon": "success"},
+    {"id": "k_old", "lane": "kovai_lane", "col": 0, "type": "backend", "label": "8.0.37", "sublabel": "Atlas M40 3노드", "width": 160},
+    {"id": "k_change", "lane": "kovai_lane", "col": 1, "type": "cloud", "label": "버전만", "sublabel": "같은 클러스터", "width": 160},
+    {"id": "k_new", "lane": "kovai_lane", "col": 2, "type": "database", "label": "9.0.7", "sublabel": "같은 M40", "width": 160},
+    {"id": "k_result", "lane": "kovai_lane", "col": 3, "type": "frontend", "label": "버전의 효과", "sublabel": "혼합 부하 처리량 +11%", "width": 160, "icon": "success"}
+  ],
+  "edges": [
+    {"from": "b_old", "to": "b_change", "variant": "emphasis"},
+    {"from": "b_change", "to": "b_new", "variant": "emphasis"},
+    {"from": "b_new", "to": "b_result", "variant": "emphasis"},
+    {"from": "k_old", "to": "k_change"},
+    {"from": "k_change", "to": "k_new"},
+    {"from": "k_new", "to": "k_result"}
+  ]
+}
