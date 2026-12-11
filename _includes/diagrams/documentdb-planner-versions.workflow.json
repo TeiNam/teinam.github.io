@@ -1,0 +1,196 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "엔진 버전과 명령에 따라 쿼리를 처리하는 플래너",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/documentdb-planner-versions.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "클러스터",
+          "visible": true
+        },
+        "backend": {
+          "label": "파라미터 설정",
+          "visible": true
+        },
+        "cloud": {
+          "label": "새 플래너가 처리",
+          "visible": true
+        },
+        "database": {
+          "label": "explain()으로 확인",
+          "visible": true
+        },
+        "external": {
+          "label": "v1이 처리",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "lane50",
+      "label": "DocumentDB 5.0"
+    },
+    {
+      "id": "lanev1",
+      "label": "v1으로 처리",
+      "variant": "exception"
+    },
+    {
+      "id": "lane80",
+      "label": "DocumentDB 8.0"
+    }
+  ],
+  "mainPath": [
+    "check",
+    "group",
+    "apply",
+    "v2",
+    "verify2"
+  ],
+  "nodes": [
+    {
+      "id": "check",
+      "lane": "lane50",
+      "col": 0,
+      "type": "frontend",
+      "label": "엔진 패치 확인",
+      "sublabel": "3.0.15902 이상",
+      "width": 132
+    },
+    {
+      "id": "group",
+      "lane": "lane50",
+      "col": 1,
+      "type": "backend",
+      "label": "커스텀 파라미터 그룹",
+      "sublabel": "planner_version 2.0",
+      "width": 132
+    },
+    {
+      "id": "apply",
+      "lane": "lane50",
+      "col": 2,
+      "type": "backend",
+      "label": "Apply immediately",
+      "sublabel": "재시작 필요 없음",
+      "width": 132
+    },
+    {
+      "id": "v2",
+      "lane": "lane50",
+      "col": 3,
+      "type": "cloud",
+      "label": "v2가 처리",
+      "sublabel": "find·update·delete 등",
+      "width": 132
+    },
+    {
+      "id": "verify2",
+      "lane": "lane50",
+      "col": 4,
+      "type": "database",
+      "label": "explain()",
+      "sublabel": "plannerVersion: 2",
+      "width": 132,
+      "icon": "success"
+    },
+    {
+      "id": "c80",
+      "lane": "lane80",
+      "col": 0,
+      "type": "frontend",
+      "label": "8.0 클러스터",
+      "sublabel": "기본값 3.0",
+      "width": 132
+    },
+    {
+      "id": "v3",
+      "lane": "lane80",
+      "col": 3,
+      "type": "cloud",
+      "label": "v3가 처리",
+      "sublabel": "aggregate·distinct 포함",
+      "width": 132
+    },
+    {
+      "id": "verify3",
+      "lane": "lane80",
+      "col": 4,
+      "type": "database",
+      "label": "explain()",
+      "sublabel": "plannerVersion: 3",
+      "width": 132,
+      "icon": "success"
+    },
+    {
+      "id": "v1",
+      "lane": "lanev1",
+      "col": 2,
+      "type": "external",
+      "label": "v1이 처리",
+      "sublabel": "플래너 버전 1.0",
+      "width": 132
+    },
+    {
+      "id": "elastic",
+      "lane": "lanev1",
+      "col": 0,
+      "type": "external",
+      "label": "Elastic Cluster",
+      "sublabel": "v2·v3 미지원",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "from": "check",
+      "to": "group",
+      "variant": "emphasis"
+    },
+    {
+      "from": "group",
+      "to": "apply",
+      "variant": "emphasis"
+    },
+    {
+      "from": "apply",
+      "to": "v2",
+      "variant": "emphasis",
+      "label": "find·update 계열"
+    },
+    {
+      "from": "v2",
+      "to": "verify2",
+      "variant": "emphasis"
+    },
+    {
+      "from": "apply",
+      "to": "v1",
+      "role": "branch",
+      "label": "aggregate·distinct"
+    },
+    {
+      "from": "c80",
+      "to": "v3",
+      "variant": "emphasis",
+      "label": "기본 플래너"
+    },
+    {
+      "from": "v3",
+      "to": "verify3",
+      "variant": "emphasis"
+    },
+    {
+      "from": "elastic",
+      "to": "v1",
+      "role": "branch",
+      "label": "v2·v3 대신"
+    }
+  ]
+}
