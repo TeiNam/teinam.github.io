@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "pandas와 DuckDB가 같은 Parquet 파일을 집계하는 두 경로",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/duckdb-vs-pandas-paths.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "database": {
+          "label": "Parquet 파일",
+          "visible": true
+        },
+        "backend": {
+          "label": "pandas 단계",
+          "visible": true
+        },
+        "cloud": {
+          "label": "DuckDB 단계",
+          "visible": true
+        },
+        "frontend": {
+          "label": "파이썬으로 받는 결과",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "file_lane",
+      "label": "Parquet 파일"
+    },
+    {
+      "id": "pd_lane",
+      "label": "pandas"
+    },
+    {
+      "id": "dk_lane",
+      "label": "DuckDB"
+    },
+    {
+      "id": "out_lane",
+      "label": "파이썬"
+    }
+  ],
+  "mainPath": [
+    "file",
+    "scan",
+    "agg",
+    "result"
+  ],
+  "nodes": [
+    {
+      "id": "file",
+      "lane": "file_lane",
+      "col": 0,
+      "type": "database",
+      "label": "events.parquet",
+      "sublabel": "열 6개",
+      "width": 124
+    },
+    {
+      "id": "pdread",
+      "lane": "pd_lane",
+      "col": 1,
+      "type": "backend",
+      "label": "read_parquet()",
+      "sublabel": "기본은 열 전부",
+      "width": 124
+    },
+    {
+      "id": "pddf",
+      "lane": "pd_lane",
+      "col": 2,
+      "type": "backend",
+      "label": "DataFrame",
+      "sublabel": "읽은 데이터 전부를 메모리에",
+      "width": 124
+    },
+    {
+      "id": "pdgb",
+      "lane": "pd_lane",
+      "col": 3,
+      "type": "backend",
+      "label": "groupby",
+      "sublabel": "DataFrame 위에서 집계",
+      "width": 124
+    },
+    {
+      "id": "scan",
+      "lane": "dk_lane",
+      "col": 1,
+      "type": "cloud",
+      "label": "Parquet 읽기",
+      "sublabel": "필요한 열만",
+      "width": 124
+    },
+    {
+      "id": "agg",
+      "lane": "dk_lane",
+      "col": 2,
+      "type": "cloud",
+      "label": "집계",
+      "sublabel": "기본은 코어 수만큼 스레드",
+      "width": 124
+    },
+    {
+      "id": "result",
+      "lane": "out_lane",
+      "col": 4,
+      "type": "frontend",
+      "label": "결과 10행",
+      "sublabel": "이벤트 종류별",
+      "width": 124
+    }
+  ],
+  "edges": [
+    {
+      "from": "file",
+      "to": "pdread",
+      "label": "6열 모두"
+    },
+    {
+      "from": "pdread",
+      "to": "pddf"
+    },
+    {
+      "from": "pddf",
+      "to": "pdgb"
+    },
+    {
+      "from": "pdgb",
+      "to": "result"
+    },
+    {
+      "from": "file",
+      "to": "scan",
+      "variant": "emphasis",
+      "label": "3열만"
+    },
+    {
+      "from": "scan",
+      "to": "agg",
+      "variant": "emphasis"
+    },
+    {
+      "from": "agg",
+      "to": "result",
+      "variant": "emphasis",
+      "label": ".df()"
+    }
+  ]
+}
