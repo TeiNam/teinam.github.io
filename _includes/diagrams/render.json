@@ -9,6 +9,7 @@
   "aws-s3vectors-opensearch": {"archify": "2.17"},
   "clickstack-dashboard-variables": {"pitch": 249.0},
   "duckdb-extension-repo-flow": {"pitch": 156.8},
+  "duckdb-vs-pandas-paths": {"pitch": 196.0},
   "easy-rdbms-modeling": {"pitch": 199.8},
   "embed-or-reference": {"pitch": 193.8},
   "embedding-design-axes": {"archify": "2.17"},
