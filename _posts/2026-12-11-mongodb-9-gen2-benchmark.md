@@ -1,10 +1,10 @@
 ---
-date: 2026-12-11 11:30:00 +0900
+date: 2026-12-11 12:01:00 +0900
 title: "MongoDB 9.0을 Atlas Gen2에서 잰 벤치마크, 처리량 최대 3.34배는 8.0·Gen1과 견준 합산 효과"
 category: news
 subcategory: new release
 excerpt: "MongoDB가 12월 10일 MongoDB 9.0을 Atlas Gen2 인프라에서 돌린 벤치마크를 공개했습니다. 8.0을 Gen1에서 돌린 구성과 비교해 여섯 워크로드에서 처리량이 1.93~3.34배, 가격 대비 성능이 1.69~2.94배였다고 밝혔습니다. 버전과 인프라를 함께 바꾼 비교라 두 효과가 섞여 있습니다. 시험 조건, Gen2가 무엇인지, 9.0으로 올리기 전에 확인할 것을 정리합니다."
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-11 12:01:00 +0900
 permalink: /news/:title/
 image: /assets/img/og/mongodb-9-gen2-benchmark.png
 ---
