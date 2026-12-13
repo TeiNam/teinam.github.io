@@ -3,7 +3,7 @@ date: 2026-12-11 10:00:00 +0900
 title: "DuckDB는 pandas를 어디까지 대체할 수 있을까: 직접 잰 수치로 나눠 보는 역할과 함께 쓰는 법"
 category: database
 excerpt: "DuckDB와 pandas가 Parquet 파일을 읽고 집계하는 방식이 어떻게 다른지, 그 차이가 시간과 메모리에서 어디서 나오는지를 Mac mini M4(RAM 16GB) 한 대에서 직접 잰 수치로 나눠 봅니다. 메모리 한도를 낮췄을 때 DuckDB가 디스크로 넘겨 처리하는 모습, DuckDB로 옮기기 좋은 일과 pandas에 남겨 둘 일, 둘을 함께 쓰는 코드와 DuckDB 2.0으로 옮기기 전에 확인할 것을 공식 문서에 근거해 정리합니다."
-last_modified_at: 2026-12-11
+last_modified_at: 2026-12-13
 image: /assets/img/og/duckdb-vs-pandas.png
 ---
 
@@ -257,7 +257,7 @@ DuckDB는 httpfs 확장으로 HTTP(S)와 S3의 파일을 읽습니다. 이 확�
 
 4절에서 본 것처럼 DuckDB는 집계·조인·정렬·윈도 연산을 디스크로 넘겨 처리합니다. 메모리가 작은 컨테이너에서 도는 배치 작업처럼 메모리 한도 안에서 끝까지 돌리는 것이 중요한 작업이 있습니다. 이런 작업은 DuckDB에 맡기고 한도를 명시해 두기 좋습니다. 이때 `memory_limit`은 buffer manager에만 적용되어 프로세스 전체 메모리가 이보다 클 수 있다는 점과 4절의 한계(블로킹 연산자 여럿, 디스크로 넘기지 못하는 집계)를 함께 확인해야 합니다.
 
-조인이 많은 작업이나 같은 데이터에 질의를 여러 번 돌리는 작업이라면 Parquet 파일을 그대로 읽기보다 DuckDB 테이블로 먼저 적재하는 편이 나을 수 있습니다. DuckDB 데이터베이스 형식에는 있는 HyperLogLog 통계가 Parquet 파일에는 없습니다. 이 통계는 중간 결과의 행 수를 추정하는 정확도를 높여서 조인이 많은 질의에서 특히 중요합니다. 그래서 DuckDB 문서는 저장 공간이 있다면 이런 작업은 Parquet 파일을 먼저 데이터베이스에 적재하라고 권합니다.[^perf-import]
+조인이 많은 작업이나 같은 데이터에 질의를 여러 번 돌리는 작업이라면 Parquet 파일을 그대로 읽기보다 DuckDB 테이블로 먼저 적재하는 편이 나을 수 있습니다. DuckDB 데이터베이스 파일에는 열마다 서로 다른 값이 대략 몇 개인지 HyperLogLog 알고리즘으로 추정해 둔 통계가 있지만, Parquet 파일에는 이 통계가 없습니다.[^hll] DuckDB는 이 값으로 조인 결과가 몇 행쯤 될지 어림해 조인 순서를 정하므로, 조인이 많은 질의일수록 이 통계가 중요합니다. 그래서 DuckDB 문서는 Parquet 파일에서 조인 순서가 좋지 않게 나오면 데이터베이스에 먼저 적재해 보라고 권합니다. 적재한 데이터베이스 파일은 원래 Parquet 파일과 비슷한 공간을 차지합니다.[^perf-import]
 
 ### 파일 쪽에서 미리 해 두면 좋은 것
 
@@ -449,6 +449,7 @@ DuckDB가 pandas를 대신할 수 있는 범위는 “파일에서 데이터를 
 [^parquet]: [Reading and Writing Parquet Files — DuckDB 2.0 Documentation](https://duckdb.org/docs/2.0/data/parquet/overview.html). projection·filter pushdown, zonemap, 글롭, `hive_partitioning` 기본값.
 [^parquet-tips]: [Parquet Tips — DuckDB 2.0 Documentation](https://duckdb.org/docs/2.0/data/parquet/tips.html). 행 그룹별 최솟값·최댓값 통계로 행 그룹 건너뛰기, 정렬, `ROW_GROUP_SIZE` 기본값.
 [^perf-import]: [File Formats — DuckDB 2.0 Performance Guide](https://duckdb.org/docs/2.0/guides/performance/file_formats.html). Parquet을 바로 질의할 때와 적재할 때의 장단점, 행 그룹 단위 병렬화와 권장 크기.
+[^hll]: [HyperLogLog: the analysis of a near-optimal cardinality estimation algorithm — Flajolet 외, AofA 2007](https://dmtcs.episciences.org/3545). HyperLogLog는 오타가 아니라 LogLog 알고리즘(Durand·Flajolet)을 개선한 알고리즘의 이름입니다. 해시값에서 처음 1이 나오는 비트 위치의 최댓값만 기억하므로, N개까지 세는 데 칸(레지스터) 하나에 log₂log₂N 비트 남짓이면 됩니다. LogLog가 기하평균을 쓰던 자리에 조화평균을 써서 같은 정확도를 메모리 64%로 냅니다.
 [^multiple-files]: [Reading Multiple Files — DuckDB 2.0 Documentation](https://duckdb.org/docs/2.0/data/multiple_files/overview.html). 여러 파일 읽기와 S3 글롭의 제약.
 [^combining]: [Combining Schemas — DuckDB 2.0 Documentation](https://duckdb.org/docs/2.0/data/multiple_files/combining_schemas.html). 첫 파일 스키마 기준 읽기와 `union_by_name`.
 [^hive]: [Hive Partitioning — DuckDB 2.0 Documentation](https://duckdb.org/docs/2.0/data/partitioning/hive_partitioning.html). 파티션 키 필터 pushdown과 `PARTITION_BY` 쓰기.
