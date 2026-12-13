@@ -1,0 +1,48 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "기본 RAG에 더해지는 검색 전후 처리와 조율",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/rag-paradigms-modules.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": { "label": "입력·출력", "visible": true },
+        "backend": { "label": "기본 RAG 단계", "visible": true },
+        "frontend": { "label": "Advanced RAG가 더하는 단계", "visible": true },
+        "cloud": { "label": "Modular RAG의 조율", "visible": true },
+        "database": { "label": "저장소", "visible": true }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "index", "label": "색인" },
+    { "id": "flow", "label": "검색과 생성" },
+    { "id": "orch", "label": "조율" }
+  ],
+  "mainPath": ["question", "pre", "retrieve", "post", "gen", "answer"],
+  "nodes": [
+    { "id": "db", "lane": "index", "col": 2, "type": "database", "label": "벡터 DB", "sublabel": "색인한 청크", "width": 124 },
+    { "id": "question", "lane": "flow", "col": 0, "type": "external", "label": "질문", "width": 124 },
+    { "id": "pre", "lane": "flow", "col": 1, "type": "frontend", "label": "검색 전 처리", "sublabel": "질의 재작성·확장", "width": 124 },
+    { "id": "retrieve", "lane": "flow", "col": 2, "type": "backend", "label": "검색", "sublabel": "비슷한 청크 K개", "width": 124 },
+    { "id": "post", "lane": "flow", "col": 3, "type": "frontend", "label": "검색 후 처리", "sublabel": "재순위화·압축", "width": 124 },
+    { "id": "gen", "lane": "flow", "col": 4, "type": "backend", "label": "생성(LLM)", "sublabel": "질문 + 청크", "width": 124 },
+    { "id": "answer", "lane": "flow", "col": 5, "type": "external", "label": "답", "width": 124 },
+    { "id": "router", "lane": "orch", "col": 1, "type": "cloud", "label": "라우팅", "sublabel": "경로 하나 고르기", "width": 124 },
+    { "id": "judge", "lane": "orch", "col": 4, "type": "cloud", "label": "판단", "sublabel": "다시 검색할지", "width": 124 }
+  ],
+  "edges": [
+    { "from": "question", "to": "pre" },
+    { "from": "pre", "to": "retrieve", "label": "다듬은 질의" },
+    { "from": "db", "to": "retrieve" },
+    { "from": "retrieve", "to": "post", "label": "후보 청크" },
+    { "from": "post", "to": "gen", "label": "넘길 청크" },
+    { "from": "gen", "to": "answer" },
+    { "from": "question", "to": "router", "label": "질문 종류" },
+    { "from": "router", "to": "pre", "label": "고른 경로" },
+    { "from": "gen", "to": "judge", "label": "임시 답" },
+    { "from": "judge", "to": "retrieve", "label": "다시 검색", "variant": "emphasis" }
+  ]
+}

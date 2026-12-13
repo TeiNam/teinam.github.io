@@ -5,11 +5,11 @@ category: ai/ml
 excerpt: "RAG 답변이 틀렸을 때 검색과 응답 중 어디가 문제인지 나누는 방법을 정리합니다. Hit·Precision@K·nDCG를 손으로 계산해 보고, 세 가지 장면으로 진단 순서를 따라가며, RAG의 7가지 실패 지점과 청크 크기·top-k를 고르는 실험까지 다룹니다."
 last_modified_at: 2026-12-02
 series: "벡터 DB"
-series_index: "8 / 8"
+series_index: "8 / 9"
 image: /assets/img/og/vector-database-rag-failure-diagnosis.png
 ---
 
-**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · **8. 검색·응답 검증**
+**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · **8. 검색·응답 검증** · [9. RAG 구조와 발전](/writing/vector-database-rag-architecture/)
 
 [7편](/writing/vector-database-relationship-design/)까지는 벡터 DB에 무엇을 어떻게 저장할지를 다뤘습니다. 컬렉션과 청크를 정하고 메타데이터와 관계를 붙였습니다. 이제 그 데이터로 만든 RAG(검색 증강 생성)가 제대로 답하는지 확인할 차례입니다.
 
