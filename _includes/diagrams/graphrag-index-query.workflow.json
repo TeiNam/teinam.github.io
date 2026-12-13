@@ -1,0 +1,155 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "GraphRAG의 색인과 전역 질문 답변",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/graphrag-index-query.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "입력·출력",
+          "visible": true
+        },
+        "backend": {
+          "label": "처리 단계",
+          "visible": true
+        },
+        "cloud": {
+          "label": "LLM이 하는 일",
+          "visible": true
+        },
+        "database": {
+          "label": "미리 만들어 두는 것",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "index",
+      "label": "색인(질문 전에 미리)"
+    },
+    {
+      "id": "query",
+      "label": "질문 시점"
+    }
+  ],
+  "mainPath": [
+    "docs",
+    "extract",
+    "graph",
+    "community",
+    "summary",
+    "map",
+    "reduce"
+  ],
+  "nodes": [
+    {
+      "id": "docs",
+      "lane": "index",
+      "col": 0,
+      "type": "external",
+      "label": "문서",
+      "sublabel": "텍스트 단위로 자름",
+      "width": 124
+    },
+    {
+      "id": "extract",
+      "lane": "index",
+      "col": 1,
+      "type": "cloud",
+      "label": "추출",
+      "sublabel": "엔티티·관계·주장",
+      "width": 124
+    },
+    {
+      "id": "graph",
+      "lane": "index",
+      "col": 2,
+      "type": "database",
+      "label": "지식 그래프",
+      "width": 124
+    },
+    {
+      "id": "community",
+      "lane": "index",
+      "col": 3,
+      "type": "backend",
+      "label": "커뮤니티 나누기",
+      "sublabel": "Leiden, 계층별",
+      "width": 124
+    },
+    {
+      "id": "summary",
+      "lane": "index",
+      "col": 4,
+      "type": "database",
+      "label": "커뮤니티 요약",
+      "sublabel": "아래 계층부터",
+      "width": 124
+    },
+    {
+      "id": "question",
+      "lane": "query",
+      "col": 3,
+      "type": "external",
+      "label": "전역 질문",
+      "sublabel": "주요 주제는?",
+      "width": 124
+    },
+    {
+      "id": "map",
+      "lane": "query",
+      "col": 4,
+      "type": "cloud",
+      "label": "map",
+      "sublabel": "요약마다 부분 답",
+      "width": 124
+    },
+    {
+      "id": "reduce",
+      "lane": "query",
+      "col": 5,
+      "type": "cloud",
+      "label": "reduce",
+      "sublabel": "합쳐서 최종 답",
+      "width": 124
+    }
+  ],
+  "edges": [
+    {
+      "from": "docs",
+      "to": "extract"
+    },
+    {
+      "from": "extract",
+      "to": "graph"
+    },
+    {
+      "from": "graph",
+      "to": "community"
+    },
+    {
+      "from": "community",
+      "to": "summary"
+    },
+    {
+      "from": "summary",
+      "to": "map",
+      "label": "커뮤니티 요약",
+      "variant": "emphasis"
+    },
+    {
+      "from": "question",
+      "to": "map"
+    },
+    {
+      "from": "map",
+      "to": "reduce",
+      "label": "부분 답"
+    }
+  ]
+}
