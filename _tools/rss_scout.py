@@ -36,6 +36,7 @@ FEEDS = {
     "ClickHouse": "https://clickhouse.com/rss.xml",
     "relate": "https://relatedb.ai/blog/rss.xml",
     "MongoDB": "https://www.mongodb.com/company/blog/rss",
+    "GeekNews": "https://feeds.feedburner.com/geeknews-feed",
 }
 WINDOW_DAYS = 14
 FETCH_TIMEOUT_SEC = 30
