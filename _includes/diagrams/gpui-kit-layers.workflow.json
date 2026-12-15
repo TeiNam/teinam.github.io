@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "GPUI Kit 크레이트가 GPUI 위에 쌓이는 구조",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/gpui-kit-layers.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "애플리케이션",
+          "visible": true
+        },
+        "cloud": {
+          "label": "gpui-kit에 묶인 Kit 크레이트",
+          "visible": true
+        },
+        "backend": {
+          "label": "직접 만들거나 따로 추가하는 층",
+          "visible": true
+        },
+        "database": {
+          "label": "GPUI와 그래픽 API",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "app_lane",
+      "label": "앱·진입점"
+    },
+    {
+      "id": "comp_lane",
+      "label": "base 위의 층"
+    },
+    {
+      "id": "base_lane",
+      "label": "동작·상태"
+    },
+    {
+      "id": "gpui_lane",
+      "label": "GPUI"
+    },
+    {
+      "id": "gfx_lane",
+      "label": "그래픽 API"
+    }
+  ],
+  "mainPath": [
+    "app",
+    "kit",
+    "comp",
+    "base",
+    "gpui",
+    "gfx"
+  ],
+  "nodes": [
+    {
+      "id": "app",
+      "lane": "app_lane",
+      "col": 0,
+      "type": "frontend",
+      "label": "애플리케이션",
+      "sublabel": "Cargo.toml",
+      "width": 160
+    },
+    {
+      "id": "kit",
+      "lane": "app_lane",
+      "col": 1,
+      "type": "cloud",
+      "label": "gpui-kit",
+      "sublabel": "파사드(다시 내보냄)",
+      "width": 160
+    },
+    {
+      "id": "custom",
+      "lane": "comp_lane",
+      "col": 0,
+      "type": "backend",
+      "label": "직접 만든 디자인 시스템",
+      "width": 160
+    },
+    {
+      "id": "comp",
+      "lane": "comp_lane",
+      "col": 1,
+      "type": "cloud",
+      "label": "gpui-component",
+      "sublabel": "스타일 입힌 컴포넌트",
+      "width": 160
+    },
+    {
+      "id": "shell",
+      "lane": "comp_lane",
+      "col": 2,
+      "type": "backend",
+      "label": "gpui-shell",
+      "sublabel": "Kit의 JS 확장 런타임",
+      "width": 160
+    },
+    {
+      "id": "base",
+      "lane": "base_lane",
+      "col": 1,
+      "type": "cloud",
+      "label": "gpui-base",
+      "sublabel": "동작·상태·인프라",
+      "width": 160
+    },
+    {
+      "id": "gpui",
+      "lane": "gpui_lane",
+      "col": 1,
+      "type": "database",
+      "label": "GPUI",
+      "sublabel": "요소·레이아웃·입력·그리기",
+      "width": 160
+    },
+    {
+      "id": "gfx",
+      "lane": "gfx_lane",
+      "col": 1,
+      "type": "database",
+      "label": "Metal · DirectX 11",
+      "sublabel": "wgpu · WebAssembly",
+      "width": 160
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "kit",
+      "variant": "emphasis",
+      "label": "의존성 하나"
+    },
+    {
+      "from": "kit",
+      "to": "comp",
+      "variant": "emphasis"
+    },
+    {
+      "from": "comp",
+      "to": "base",
+      "variant": "emphasis"
+    },
+    {
+      "from": "base",
+      "to": "gpui",
+      "variant": "emphasis"
+    },
+    {
+      "from": "gpui",
+      "to": "gfx",
+      "variant": "emphasis"
+    },
+    {
+      "from": "app",
+      "to": "custom",
+      "role": "branch",
+      "label": "직접 만들 때"
+    },
+    {
+      "from": "custom",
+      "to": "base"
+    },
+    {
+      "from": "shell",
+      "to": "base"
+    },
+    {
+      "from": "app",
+      "to": "shell",
+      "role": "branch",
+      "label": "JS 확장 앱만 추가"
+    }
+  ]
+}
