@@ -61,5 +61,7 @@
   "yt-summary-flow": {"pitch": 197.477},
   "mongodb-9-gen2-comparison": {"pitch": 249.0},
   "valkey-ft-hybrid-flow": {"pitch": 190.0},
-  "redis-incident-timeline": {"pitch": 120}
+  "redis-incident-timeline": {"pitch": 120},
+  "advanced-rag-technique-map": {"pitch": 120},
+  "hyqe-vs-hyde": {"pitch": 160}
 }

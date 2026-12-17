@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "가상 질문과 가상 문서가 LLM을 부르는 때",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/hyqe-vs-hyde.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "입력",
+          "visible": true
+        },
+        "cloud": {
+          "label": "LLM 호출",
+          "visible": true
+        },
+        "backend": {
+          "label": "임베딩",
+          "visible": true
+        },
+        "database": {
+          "label": "벡터 DB와 결과",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "hyqe_lane",
+      "label": "가상 질문 · 색인할 때"
+    },
+    {
+      "id": "main_lane",
+      "label": "검색"
+    },
+    {
+      "id": "hyde_lane",
+      "label": "HyDE · 질문할 때마다"
+    }
+  ],
+  "mainPath": [
+    "question",
+    "llm_d",
+    "embed",
+    "dvec",
+    "result"
+  ],
+  "nodes": [
+    {
+      "id": "chunk",
+      "lane": "hyqe_lane",
+      "col": 0,
+      "type": "frontend",
+      "label": "청크",
+      "width": 150
+    },
+    {
+      "id": "llm_q",
+      "lane": "hyqe_lane",
+      "col": 1,
+      "type": "cloud",
+      "label": "LLM",
+      "sublabel": "청크가 답할 질문 작성",
+      "width": 160
+    },
+    {
+      "id": "qvec",
+      "lane": "hyqe_lane",
+      "col": 2,
+      "type": "database",
+      "label": "가상 질문 벡터",
+      "sublabel": "청크를 가리킴",
+      "width": 160
+    },
+    {
+      "id": "question",
+      "lane": "main_lane",
+      "col": 0,
+      "type": "frontend",
+      "label": "사용자 질문",
+      "width": 150,
+      "icon": "person"
+    },
+    {
+      "id": "llm_d",
+      "lane": "hyde_lane",
+      "col": 1,
+      "type": "cloud",
+      "label": "LLM",
+      "sublabel": "답하는 가상 문서 N개",
+      "width": 160
+    },
+    {
+      "id": "embed",
+      "lane": "hyde_lane",
+      "col": 2,
+      "type": "backend",
+      "label": "임베딩 평균",
+      "sublabel": "논문 구현 · Contriever",
+      "width": 160
+    },
+    {
+      "id": "dvec",
+      "lane": "hyde_lane",
+      "col": 3,
+      "type": "database",
+      "label": "실제 문서 벡터",
+      "sublabel": "실제 청크",
+      "width": 160
+    },
+    {
+      "id": "result",
+      "lane": "main_lane",
+      "col": 4,
+      "type": "database",
+      "label": "찾은 원문",
+      "sublabel": "LLM에 넘김",
+      "width": 150,
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "from": "chunk",
+      "to": "llm_q"
+    },
+    {
+      "from": "llm_q",
+      "to": "qvec"
+    },
+    {
+      "from": "question",
+      "to": "qvec",
+      "variant": "emphasis",
+      "label": "질문↔질문"
+    },
+    {
+      "from": "qvec",
+      "to": "result",
+      "label": "가리킨 청크"
+    },
+    {
+      "from": "question",
+      "to": "llm_d",
+      "variant": "emphasis"
+    },
+    {
+      "from": "llm_d",
+      "to": "embed",
+      "variant": "emphasis"
+    },
+    {
+      "from": "embed",
+      "to": "dvec",
+      "variant": "emphasis",
+      "label": "문서↔문서"
+    },
+    {
+      "from": "dvec",
+      "to": "result",
+      "variant": "emphasis",
+      "label": "비슷한 문서"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Advanced RAG 기법이 들어가는 자리",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/advanced-rag-technique-map.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {
+          "label": "입력",
+          "visible": true
+        },
+        "backend": {
+          "label": "기법이 들어가는 단계",
+          "visible": true
+        },
+        "database": {
+          "label": "벡터 DB",
+          "visible": true
+        },
+        "cloud": {
+          "label": "답을 만드는 LLM",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "index_lane",
+      "label": "색인 쪽 · 한 번"
+    },
+    {
+      "id": "main_lane",
+      "label": "검색과 답변"
+    },
+    {
+      "id": "query_lane",
+      "label": "질문할 때마다"
+    }
+  ],
+  "mainPath": [
+    "question",
+    "rewrite",
+    "vdb",
+    "post",
+    "llm"
+  ],
+  "nodes": [
+    {
+      "id": "clean",
+      "lane": "index_lane",
+      "col": 0,
+      "type": "backend",
+      "label": "원천 데이터 정비",
+      "sublabel": "3절 · 거르기·중복 묶기",
+      "width": 160
+    },
+    {
+      "id": "units",
+      "lane": "index_lane",
+      "col": 1,
+      "type": "backend",
+      "label": "색인 단위 만들기",
+      "sublabel": "4·7·8절 · 질문·요약·명제",
+      "width": 160
+    },
+    {
+      "id": "question",
+      "lane": "query_lane",
+      "col": 0,
+      "type": "frontend",
+      "label": "사용자 질문",
+      "width": 150,
+      "icon": "person"
+    },
+    {
+      "id": "rewrite",
+      "lane": "query_lane",
+      "col": 1,
+      "type": "backend",
+      "label": "질의 최적화",
+      "sublabel": "5·6절 · HyDE·Step-Back·하위 질문",
+      "width": 160
+    },
+    {
+      "id": "vdb",
+      "lane": "main_lane",
+      "col": 2,
+      "type": "database",
+      "label": "벡터 DB",
+      "sublabel": "검색",
+      "width": 150
+    },
+    {
+      "id": "post",
+      "lane": "main_lane",
+      "col": 3,
+      "type": "backend",
+      "label": "검색 후 처리",
+      "sublabel": "9절 · 재순위화·압축 · 질문마다 모델 실행",
+      "width": 180
+    },
+    {
+      "id": "llm",
+      "lane": "main_lane",
+      "col": 4,
+      "type": "cloud",
+      "label": "LLM",
+      "sublabel": "답변 생성",
+      "width": 150,
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "from": "clean",
+      "to": "units"
+    },
+    {
+      "from": "units",
+      "to": "vdb",
+      "label": "임베딩 저장"
+    },
+    {
+      "from": "question",
+      "to": "rewrite",
+      "variant": "emphasis"
+    },
+    {
+      "from": "rewrite",
+      "to": "vdb",
+      "variant": "emphasis",
+      "label": "검색 질의"
+    },
+    {
+      "from": "vdb",
+      "to": "post",
+      "variant": "emphasis",
+      "label": "상위 k개"
+    },
+    {
+      "from": "post",
+      "to": "llm",
+      "variant": "emphasis",
+      "label": "프롬프트"
+    }
+  ]
+}
