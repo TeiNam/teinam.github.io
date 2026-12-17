@@ -433,6 +433,8 @@ Pinecone은 dense와 sparse 벡터를 한 인덱스에 두던 하이브리드 �
 
 ### Weaviate에서 샤딩과 복제는 이렇게 정합니다
 
+Advanced RAG 기법 가운데 가상 질문과 원자 단위 색인은 저장할 벡터 수를 늘립니다. 4절의 예처럼 청크마다 가상 질문을 5개 만들면 질문 벡터만 청크 벡터의 5배가 됩니다. 8절의 원자 단위 검색에서는 SQuAD의 청크 임베딩 2,067개가 비구조적 원자 16,793개가 됐고 원자마다 질문을 붙이면 더 늘어납니다.[^raina] 그래서 컬렉션을 샤드로 나누는 설정은 지금 문서 수가 아니라 기법을 넣은 뒤의 색인 크기를 보고 정합니다. 샤드 수를 컬렉션을 만든 뒤에 바꿀 수 없다면 이 판단을 처음에 해야 합니다. Weaviate의 단일 테넌트 컬렉션이 그런 예입니다.[^weaviate-cluster]
+
 Weaviate는 컬렉션 정의의 `shardingConfig`로 샤딩을 정합니다. 이 값들은 컬렉션을 만든 뒤에는 바꿀 수 없습니다.[^weaviate-collections]
 
 | 키 | 기본값 | 뜻 |
@@ -443,30 +445,30 @@ Weaviate는 컬렉션 정의의 `shardingConfig`로 샤딩을 정합니다. 이 
 | `key` | `_id` | 해시에 쓰는 값. 지금은 객체의 내부 UUID만 가능 |
 | `function` | `murmur3` | 지원하는 값은 `murmur3`(64비트 해시)뿐 |
 
-설정에는 샤드를 어느 노드에 둘지 정하는 키가 없습니다. 컬렉션을 만들 때 Weaviate가 디스크 여유가 가장 많은 노드를 고르려고 합니다. 기존 클러스터에 노드를 더해도 기존 샤드는 그대로이고 노드 사이에 샤드를 다시 분산하려면 v1.32부터 제공하는 복제본 이동(replica movement)으로 옮깁니다.[^weaviate-cluster] 해시 키도 `_id`만 쓸 수 있으니 `user_id` 같은 속성 값으로 샤드를 정할 수는 없습니다.
+설정에는 샤드를 어느 노드에 둘지 정하는 키가 없습니다. 컬렉션을 만들 때 Weaviate가 디스크 여유가 가장 많은 노드를 고르려고 합니다. 기존 클러스터에 노드를 더해도 기존 샤드는 그대로이고 노드 사이에 샤드를 다시 분산하려면 v1.32부터 제공하는 복제본 이동(replica movement)으로 옮깁니다.[^weaviate-cluster] 해시 키도 `_id`만 쓸 수 있으니 `doc_id` 같은 속성 값으로 샤드를 정할 수는 없습니다.
 
 복제는 `replicationConfig`의 `factor`로 정합니다. 샤드마다 둘 사본 수이고 기본값은 1입니다. 컬렉션 정의를 고쳐 바꿀 수는 없고 v1.32부터는 복제본 이동으로 샤드의 복제 수를 바꿀 수 있습니다.[^weaviate-collections] Weaviate 문서의 예로 복제본 3개에 샤드 3개면 샤드는 모두 9개이고 노드마다 서로 다른 샤드 3개를 맡습니다.[^weaviate-replication]
 
-Python 클라이언트 v4로는 다음과 같이 만듭니다. 공식 문서의 예제를 줄여 컬렉션 이름과 속성, 샤드 수, 복제 수만 남겼고 그 값은 이 글의 예에 맞게 바꿨습니다. 벡터 설정 같은 다른 항목은 뺐습니다.[^weaviate-collections] `client`는 미리 연결해 둔 Weaviate 클라이언트입니다. 공식 예제에도 연결 코드는 없습니다.
+RAG 청크를 담을 컬렉션을 Python 클라이언트 v4로[^weaviate-collections] 만들면 다음과 같습니다. 속성은 원문 문서 ID, 출처, 청크 본문이고 컬렉션 설정은 샤드 수와 복제 수만 정했습니다. `client`는 미리 연결해 둔 Weaviate 클라이언트입니다.
 
 ```python
 from weaviate.classes.config import Configure, DataType, Property
 
 client.collections.create(
-    "Users",
+    "DocChunks",
     properties=[
-        Property(name="user_id", data_type=DataType.TEXT),
-        Property(name="name", data_type=DataType.TEXT),
-        Property(name="email", data_type=DataType.TEXT),
+        Property(name="doc_id", data_type=DataType.TEXT),
+        Property(name="source", data_type=DataType.TEXT),
+        Property(name="text", data_type=DataType.TEXT),
     ],
     sharding_config=Configure.sharding(desired_count=4),  # 생성 후 변경 불가
     replication_config=Configure.replication(factor=3),   # 샤드마다 사본 3개
 )
 ```
 
-예제에서 문자열 속성은 `DataType.TEXT`로 둡니다. Weaviate의 `string` 타입은 v1.19부터 더 이상 권장하지 않으며 문서는 `text`를 쓰라고 안내합니다.[^weaviate-datatypes] 벡터는 속성의 데이터 타입이 아니라 벡터 설정으로 둡니다. 문서는 새 컬렉션에 이름 붙인 벡터(named vectors)를 `vectorConfig`로 설정하라고 권합니다.[^weaviate-collections] 이 예제에서는 벡터 설정을 생략했습니다.
+예제에서 문자열 속성은 `DataType.TEXT`로 둡니다. Weaviate의 `string` 타입은 v1.19부터 더 이상 권장하지 않으며 문서는 `text`를 쓰라고 안내합니다.[^weaviate-datatypes] 벡터는 속성의 데이터 타입이 아니라 벡터 설정으로 둡니다. 문서는 새 컬렉션에 이름 붙인 벡터(named vectors)를 `vectorConfig`로 설정하라고 권합니다.[^weaviate-collections] 이 예제에서는 벡터 설정을 생략했습니다. v1.40부터는 벡터 설정이 없는 정의가 벡터가 없는 컬렉션을 만듭니다. 청크를 벡터로 검색하려면 만들 때 `vectorConfig`를 넣거나 나중에 이름 붙인 벡터를 더합니다.[^weaviate-collections]
 
-사용자마다 데이터를 나눠야 한다면 샤딩보다 멀티테넌시가 맞습니다. 멀티테넌시를 켜면 테넌트마다 샤드 하나에 저장되고 한 테넌트의 데이터는 다른 테넌트에서 보이지 않습니다.[^weaviate-multitenancy] 테넌트마다 컬렉션을 만드는 것보다 오버헤드가 적어 테넌트 수가 많을 때 확장하기 쉽습니다.[^weaviate-collections] 켜는 설정 `Configure.multi_tenancy(enabled=True)`도 컬렉션을 만들 때 정해야 하고 나중에 바꿀 수 없습니다.[^weaviate-collections] 다른 제품의 멀티테넌시와 비교한 내용은 [2편 4절](/writing/vector-database-selection/)과 [4편 3절](/writing/vector-database-schema-design/)에 있습니다.
+사용자나 고객사마다 문서를 나눠야 한다면 샤딩보다 멀티테넌시가 맞습니다. 멀티테넌시를 켜면 테넌트마다 샤드 하나에 저장되고 한 테넌트의 데이터는 다른 테넌트에서 보이지 않습니다.[^weaviate-multitenancy] 테넌트마다 컬렉션을 만드는 것보다 오버헤드가 적어 테넌트 수가 많을 때 확장하기 쉽습니다.[^weaviate-collections] 켜는 설정 `Configure.multi_tenancy(enabled=True)`도 컬렉션을 만들 때 정해야 하고 나중에 바꿀 수 없습니다.[^weaviate-collections] 다른 제품의 멀티테넌시와 비교한 내용은 [2편 4절](/writing/vector-database-selection/)과 [4편 3절](/writing/vector-database-schema-design/)에 있습니다.
 
 ## 11. 무엇부터 해 볼까요
 
@@ -494,7 +496,7 @@ client.collections.create(
 - 계층 인덱스와 RAPTOR는 요약으로 범위를 좁히거나 요약과 세부를 함께 검색합니다. RAPTOR 실험에서는 모든 층을 펼쳐 검색하는 collapsed tree가 나았습니다.
 - 명제·원자 단위 검색은 여러 사실이 섞인 청크의 약점을 줄이지만 벡터 수가 크게 늘어납니다. Raina와 Gales의 설정에서는 청크 2,067개가 질문 최대 약 25만 개가 됩니다.
 - LLMLingua는 GSM8K에서 프롬프트를 20배 줄이고도 정답 일치율(EM)이 1.52포인트 떨어졌고 LongLLMLingua는 정답 문서가 가운데 있을 때의 하락을 줄였습니다.
-- Weaviate의 샤딩 설정은 생성 후 바꿀 수 없고 노드 배치는 Weaviate가 정합니다. 사용자별 분리는 멀티테넌시로 합니다.
+- 가상 질문과 원자 단위 색인은 벡터 수를 크게 늘리므로 샤드 수는 기법을 넣은 뒤의 색인 크기를 보고 정합니다. Weaviate의 샤딩 설정은 생성 후 바꿀 수 없고 노드 배치는 Weaviate가 정합니다. 사용자별 분리는 멀티테넌시로 합니다.
 
 운영하는 RAG에서 확인할 것도 남겨 둡니다.
 
@@ -503,7 +505,7 @@ client.collections.create(
 - 질문할 때 LLM을 부르는 기법을 넣었다면 그 호출이 응답 시간에서 얼마를 차지하나요?
 - 가상 질문이나 명제를 만들었다면 인덱스 크기가 몇 배가 됐고 원문 청크 검색도 함께 남겨 두었나요?
 - 프롬프트를 압축했다면 답의 근거 문장이 지워진 사례가 없는지 응답 평가로 확인했나요?
-- 샤드 수와 복제 수를 정하기 전에 나중에 바꿀 수 있는 값인지 제품 문서에서 확인했나요?
+- 샤드 수를 정할 때 가상 질문이나 원자 단위 색인으로 늘어날 벡터 수를 셈에 넣었나요? 샤드 수와 복제 수가 나중에 바꿀 수 있는 값인지 제품 문서에서 확인했나요?
 
 ## 참고 자료
 
