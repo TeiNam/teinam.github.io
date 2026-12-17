@@ -191,6 +191,15 @@ def worktree_path(branch: str) -> str | None:
     return next((w["path"] for w in items if w.get("branch") == f"refs/heads/{branch}"), None)
 
 
+def is_orca_running() -> bool:
+    """Orca 앱이 꺼져 있으면 워크트리를 못 만든다. 그때는 카드를 건드리지 않고 다음 주기를 기다린다."""
+    try:
+        result = run_cmd([ORCA, "status", "--json"])
+        return result.returncode == 0 and bool(json.loads(result.stdout)["result"]["app"]["running"])
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
+        return False
+
+
 def is_pr_merged(branch: str) -> bool:
     result = run_cmd(["gh", "pr", "list", "--repo", REPO, "--head", branch, "--state", "merged",
                       "--json", "number"])
@@ -235,6 +244,9 @@ def step_start(api: Planka, board: dict, lists: dict, state: dict, seen_by_card:
         if in_progress >= wip_limit:
             log.info("in Progress %d/%d — 다음 주기로 미룬다", in_progress, wip_limit)
             return
+        if not api.dry_run and not is_orca_running():
+            log.warning("Orca 앱이 꺼져 있어 작성 시작을 다음 주기로 미룬다")
+            return
         used = {s["port"] for s in state["started"].values() if not s.get("cleaned")}
         port = free_port(used)
         if port is None:
@@ -264,6 +276,9 @@ def step_cleanup(api: Planka, board: dict, lists: dict, state: dict) -> None:
     for card_id, entry in state["started"].items():
         if entry.get("cleaned") or card_id not in done or not is_pr_merged(entry["branch"]):
             continue
+        if not is_orca_running():
+            log.warning("Orca 앱이 꺼져 있어 워크트리 정리를 다음 주기로 미룬다")
+            return
         path = worktree_path(entry["branch"])
         if path is None:
             entry["cleaned"] = "already-gone"
