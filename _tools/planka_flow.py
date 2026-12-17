@@ -148,10 +148,10 @@ def card_description(row: dict) -> str:
         f"요약: {row.get('summary') or '-'}", "", f"rss_scout id: `{row['id']}`"])
 
 
-def build_prompt(card: dict, row: dict | None, issue: int, branch: str, port: int) -> str:
+def build_prompt(card: dict, row: dict | None, name: str, issue: int, branch: str, port: int) -> str:
     """rss_scout 카드(row 있음)는 news 지시서, 사용자가 직접 만든 카드는 카드 본문을 그대로 담은 card 지시서."""
     read = lambda name: (PROMPT_DIR / f"{name}.md").read_text(encoding="utf-8")  # noqa: E731
-    common = Template(read("common")).substitute(card_id=card["id"], issue=issue, branch=branch, port=port)
+    common = Template(read("common")).substitute(card_id=card["id"], name=name, issue=issue, branch=branch, port=port)
     if row is None:
         return Template(read("card")).substitute(
             card_name=card["name"], description=(card.get("description") or "(본문 없음)").strip(), common=common)
@@ -190,14 +190,16 @@ def run_cmd(args: list[str]) -> subprocess.CompletedProcess:
     return subprocess.run(args, capture_output=True, text=True, timeout=120, check=False)
 
 
-def worktree_path(branch: str) -> str | None:
+def worktree_path(branch: str, name: str) -> str | None:
+    """브랜치로 찾고, 머지 때 --delete-branch 로 브랜치가 바뀌었으면 워크트리 폴더 이름으로 찾는다."""
     result = run_cmd([ORCA, "worktree", "list", "--json"])
     if result.returncode != 0:
         raise RuntimeError(f"orca worktree list 실패: {result.stderr.strip()[:300]}")
     data = json.loads(result.stdout)
     items = data.get("result", data) if isinstance(data, dict) else data
     items = items.get("worktrees", items) if isinstance(items, dict) else items
-    return next((w["path"] for w in items if w.get("branch") == f"refs/heads/{branch}"), None)
+    return next((w["path"] for w in items
+                 if w.get("branch") == f"refs/heads/{branch}" or Path(w["path"]).name == name), None)
 
 
 def is_orca_running() -> bool:
@@ -268,7 +270,7 @@ def step_start(api: Planka, board: dict, lists: dict, state: dict, seen_by_card:
         result = (subprocess.CompletedProcess([], 0, "{}", "") if api.dry_run else run_cmd([
             ORCA, "worktree", "create", "--repo", f"path:{ROOT}", "--name", name,
             "--branch", branch, "--no-parent", "--agent", AGENT, "--issue", str(issue),
-            "--prompt", build_prompt(card, row, issue, branch, port), "--json"]))
+            "--prompt", build_prompt(card, row, name, issue, branch, port), "--json"]))
         if result.returncode != 0:  # 에이전트 없이 in Progress 에 남지 않게 되돌린다
             api.move_card(card["id"], lists["todo"]["id"], card["position"])
             api.comment(card["id"], f"자동 작성 시작 실패: {result.stderr.strip()[:500]}")
@@ -292,7 +294,7 @@ def step_cleanup(api: Planka, board: dict, lists: dict, state: dict) -> None:
         if not is_orca_running():
             log.warning("Orca 앱이 꺼져 있어 워크트리 정리를 다음 주기로 미룬다")
             return
-        path = worktree_path(entry["branch"])
+        path = worktree_path(entry["branch"], entry.get("name", f"news-{entry['issue']}"))
         if path is None:
             entry["cleaned"] = "already-gone"
             continue
@@ -358,12 +360,12 @@ def self_test() -> None:
     assert {k: v["id"] for k, v in find_lists(board).items()} == {
         "backlog": 1, "todo": 2, "progress": 3, "done": 4, "discard": 5}
     card = {"id": "C1", "name": "카드", "description": "제 앱 소개 글 부탁합니다. 가격 $5"}
-    news = build_prompt(card, {"title": "T", "score": 5, "kind": "보안", "source": "S", "link": "L"}, 7, "docs/news-7", 4131)
-    manual = build_prompt(card, None, 8, "docs/post-8", 4132)
+    news = build_prompt(card, {"title": "T", "score": 5, "kind": "보안", "source": "S", "link": "L"}, "news-7", 7, "docs/news-7", 4131)
+    manual = build_prompt(card, None, "post-8", 8, "docs/post-8", 4132)
     for prompt, issue in ((news, 7), (manual, 8)):
         assert f"Closes TeiNam/teinam.github.io#{issue}" in prompt and "--comment C1" in prompt
         assert "$common" not in prompt and "$port" not in prompt and "$issue" not in prompt
-    assert "news 글" in news and "가격 $5" in manual and "카테고리 고르기" in manual and "127.0.0.1:4132" in manual
+    assert "_workspace/post-8/" in manual and "news 글" in news and "가격 $5" in manual and "카테고리 고르기" in manual and "127.0.0.1:4132" in manual
     print("self-test ok")
 
 
