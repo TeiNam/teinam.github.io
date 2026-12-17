@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "FT.HYBRID가 두 검색의 순위를 합치는 흐름",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/valkey-ft-hybrid-flow.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {"label": "애플리케이션 명령", "visible": true},
+        "database": {"label": "인덱스와 결과", "visible": true},
+        "backend": {"label": "각각 순위를 매기는 검색", "visible": true},
+        "cloud": {"label": "순위 융합", "visible": true}
+      }
+    }
+  },
+  "lanes": [
+    {"id": "search_lane", "label": "텍스트 검색 갈래"},
+    {"id": "main_lane", "label": "명령과 융합"},
+    {"id": "vsim_lane", "label": "벡터 검색 갈래"}
+  ],
+  "mainPath": ["cmd", "index", "search", "combine", "result"],
+  "nodes": [
+    {"id": "cmd", "lane": "main_lane", "col": 0, "type": "frontend", "label": "FT.HYBRID", "sublabel": "명령 하나", "width": 150, "icon": "person"},
+    {"id": "index", "lane": "main_lane", "col": 1, "type": "database", "label": "검색 인덱스", "sublabel": "한 인덱스에서", "width": 150},
+    {"id": "search", "lane": "search_lane", "col": 2, "type": "backend", "label": "SEARCH", "sublabel": "텍스트·태그·숫자", "width": 150},
+    {"id": "vsim", "lane": "vsim_lane", "col": 2, "type": "backend", "label": "VSIM", "sublabel": "벡터 유사도", "width": 150},
+    {"id": "combine", "lane": "main_lane", "col": 3, "type": "cloud", "label": "COMBINE", "sublabel": "기본 RRF", "width": 150},
+    {"id": "result", "lane": "main_lane", "col": 4, "type": "database", "label": "결과 목록", "sublabel": "LIMIT 없으면 최대 10개", "width": 150, "icon": "success"}
+  ],
+  "edges": [
+    {"from": "cmd", "to": "index", "variant": "emphasis"},
+    {"from": "index", "to": "search", "variant": "emphasis"},
+    {"from": "index", "to": "vsim", "variant": "emphasis"},
+    {"from": "search", "to": "combine", "variant": "emphasis", "label": "텍스트 순위"},
+    {"from": "vsim", "to": "combine", "variant": "emphasis", "label": "벡터 순위"},
+    {"from": "combine", "to": "result", "variant": "emphasis"}
+  ]
+}
