@@ -58,5 +58,6 @@
   "xa-architecture": {"archify": "2.17"},
   "xa-states": {"archify": "2.17"},
   "yt-summary-flow": {"pitch": 197.477},
-  "mongodb-9-gen2-comparison": {"pitch": 249.0}
+  "mongodb-9-gen2-comparison": {"pitch": 249.0},
+  "valkey-ft-hybrid-flow": {"pitch": 190.0}
 }
