@@ -21,13 +21,19 @@ accuracy-first-then-readability, posts-written-for-junior-developers, published-
 
 ## 검수와 머지
 - 글이 끝나면 로컬 URL(`http://127.0.0.1:$port/<news|writing|products>/<slug>/`), 근거 자료와 카드 내용이 다르게 말한 점, 남은 확인 사항을 한국어로 보고하고 검수를 요청한다.
-- 커밋·푸시·PR·머지는 사용자가 말한 단계까지만 한다. 브랜치는 이미 `$branch` 다. PR 전에 최신 main 으로 rebase 한다.
+- 검수 요청 뒤 사용자가 **"PR 머지"(또는 "머지")라고 하면 검수가 끝났다는 뜻이다.** 다시 묻지 않고 아래를 한 번에 끝낸다. 그 말이 있기 전에는 커밋하지 않는다(수정 요청이면 고치고 다시 검수를 요청한다).
+  1. 커밋 → 최신 main 으로 rebase → 푸시(브랜치는 이미 `$branch` 다)
+  2. PR 생성 — 본문에 `Closes TeiNam/teinam.github.io#$issue`, 그리고 아래 링크드인 소개글 댓글
+  3. squash 머지(`gh pr merge --squash --delete-branch`)
+  4. 로컬 Jekyll 서버 종료
+  5. `python3 /Users/teinam/orca/projects/teinam.github.io/_tools/planka_flow.py --done $card_id` 로 카드 완료 처리
+  6. 사용자에게 PR 번호·머지 커밋·카드 완료를 한 줄로 보고
 - **PR 본문에 `Closes TeiNam/teinam.github.io#$issue` 를 반드시 넣는다.** 머지되면 이슈가 닫히고 Planka 카드가 Done 으로 간다.
 - **PR 을 올릴 때 링크드인 공유용 소개글을 써서 Planka 카드에 댓글로 남긴다.** 글을 파일(`_workspace/<run>/linkedin.txt`)에 쓰고 `python3 /Users/teinam/orca/projects/teinam.github.io/_tools/planka_flow.py --comment $card_id --text-file <그 파일>` 로 올린다. 소개글 규칙:
   - 합니다체, 3,000자 이내. 첫 두 줄에 무엇에 관한 글인지, 이어서 글에서 다룬 것 3~6개 불릿, 짧은 맺음 한두 문장, 글 주소 `https://rastalion.dev/<news|writing|products>/<slug>/`, 해시태그 3~5개.
   - 본문에서 사실 감사를 통과한 사실만 쓴다. 한정어("최대", "프리뷰", 벤치마크 조건)와 귀속("○○는 …라고 밝혔습니다")을 유지하고, 본문에 없는 평가·과장·이모지를 넣지 않는다.
   - 올린 뒤 같은 문구를 사용자에게도 보여 준다.
-- 머지 뒤 로컬 Jekyll 서버를 끈다. 워크트리 `_workspace/` 복사와 워크트리 제거는 `_tools/planka_flow.py` 가 카드가 Done 으로 간 뒤 한다. 직접 지우지 않는다.
+- 워크트리 `_workspace/` 복사와 워크트리 제거는 `_tools/planka_flow.py` 가 카드가 Done 으로 간 뒤 한다. 직접 지우지 않는다.
 
 ## 하지 말 것
 - 다른 글·다이어그램, `.archify/`, `.github/workflows/linkedin.yml`, `_tools/linkedin_post.py` 는 건드리지 않는다.

@@ -3,6 +3,7 @@
 
   python3 _tools/planka_flow.py [--dry-run] [--self-test]
   python3 _tools/planka_flow.py --comment <카드 id> --text-file <파일>   (워크트리 에이전트가 카드에 댓글을 단다)
+  python3 _tools/planka_flow.py --done <카드 id>   (머지 뒤 워크트리 에이전트가 카드를 Done 으로 옮긴다)
 
 launchd(dev.rastalion.planka-flow)가 10분마다 부른다. 한 번 돌 때 네 단계를 차례로 한다.
   1. backlog : seen.jsonl 에서 최근 STALE_DAYS 안에 채점된 3~5점 후보(창밖·제외 빼고)를 Backlog 카드로 만든다.
@@ -285,6 +286,9 @@ def step_cleanup(api: Planka, board: dict, lists: dict, state: dict) -> None:
     for card_id, entry in state["started"].items():
         if entry.get("cleaned") or card_id not in done or not is_pr_merged(entry["branch"]):
             continue
+        if not entry.get("done_seen"):  # 에이전트가 --done 직후 보고를 마칠 수 있게 한 주기 쉬고 지운다
+            entry["done_seen"] = datetime.now(UTC).isoformat()
+            continue
         if not is_orca_running():
             log.warning("Orca 앱이 꺼져 있어 워크트리 정리를 다음 주기로 미룬다")
             return
@@ -369,6 +373,7 @@ def main() -> None:
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--comment", metavar="CARD_ID", help="카드에 --text-file 내용을 댓글로 단다")
     parser.add_argument("--text-file", type=Path)
+    parser.add_argument("--done", metavar="CARD_ID", help="카드를 완료 리스트로 옮긴다(동기화 5분을 기다리지 않게)")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.self_test:
@@ -382,6 +387,13 @@ def main() -> None:
             parser.error(f"{args.text_file} 이 비어 있다")
         Planka(*load_env(ENV_PATH), dry_run=args.dry_run).comment(args.comment, text)
         log.info("댓글 완료: 카드 %s (%d자)", args.comment, len(text))
+        return
+    if args.done:
+        api = Planka(*load_env(ENV_PATH), dry_run=args.dry_run)
+        board = api.board()
+        lists = find_lists(board)
+        api.move_card(args.done, lists["done"]["id"], top_position(board["included"]["cards"], lists["done"]["id"]))
+        log.info("완료 처리: 카드 %s → %s", args.done, lists["done"].get("name"))
         return
     run(args.dry_run)
 
