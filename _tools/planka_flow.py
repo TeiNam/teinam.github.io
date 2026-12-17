@@ -46,7 +46,9 @@ STALE_DAYS = 3
 POSITION_GAP = 65536  # Planka 화면·MCP 와 같은 간격
 PORTS = range(4131, 4141)  # 워크트리마다 로컬 Jekyll 포트 하나
 REQUEST_TIMEOUT_SEC = 15
-AGENT = "claude-agent-teams"
+# shortcut: Orca 1.4.312 CLI 가 시작 때 ORCA_PANE_KEY 를 지워 claude-agent-teams 가 "must be run inside an Orca terminal" 로
+# 못 뜬다. Orca 가 고치면 claude-agent-teams 로 되돌린다.
+AGENT = "claude"
 
 log = logging.getLogger("planka_flow")
 
@@ -269,7 +271,7 @@ def step_start(api: Planka, board: dict, lists: dict, state: dict, seen_by_card:
         api.move_card(card["id"], lists["progress"]["id"], top_position(cards, lists["progress"]["id"]))
         result = (subprocess.CompletedProcess([], 0, "{}", "") if api.dry_run else run_cmd([
             ORCA, "worktree", "create", "--repo", f"path:{ROOT}", "--name", name,
-            "--branch", branch, "--no-parent", "--agent", AGENT, "--issue", str(issue),
+            "--branch", branch, "--no-parent", "--agent", AGENT, "--surface", "terminal", "--issue", str(issue),
             "--prompt", build_prompt(card, row, name, issue, branch, port), "--json"]))
         if result.returncode != 0:  # 에이전트 없이 in Progress 에 남지 않게 되돌린다
             api.move_card(card["id"], lists["todo"]["id"], card["position"])
