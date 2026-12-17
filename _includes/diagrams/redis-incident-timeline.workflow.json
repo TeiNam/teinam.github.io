@@ -1,0 +1,162 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Redis가 밝힌 사고 경과와 대응",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/redis-incident-timeline.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": {
+          "label": "공격자가 접근한 곳",
+          "visible": true
+        },
+        "cloud": {
+          "label": "GitHub 저장소",
+          "visible": true
+        },
+        "backend": {
+          "label": "노출과 대응",
+          "visible": true
+        },
+        "database": {
+          "label": "고객 백업 데이터",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "attack_lane",
+      "label": "공격자 활동"
+    },
+    {
+      "id": "response_lane",
+      "label": "Redis 대응"
+    }
+  ],
+  "mainPath": [
+    "repos",
+    "exposed"
+  ],
+  "nodes": [
+    {
+      "id": "svc",
+      "lane": "attack_lane",
+      "col": 0,
+      "type": "external",
+      "label": "테스트 결과 서비스",
+      "sublabel": "12/13 접근",
+      "width": 124
+    },
+    {
+      "id": "creds",
+      "lane": "attack_lane",
+      "col": 1,
+      "type": "external",
+      "label": "저장된 자격 증명",
+      "sublabel": "12/13 접근 키로 읽음",
+      "width": 124,
+      "icon": "security"
+    },
+    {
+      "id": "repos",
+      "lane": "attack_lane",
+      "col": 2,
+      "type": "cloud",
+      "label": "GitHub 저장소",
+      "sublabel": "12/14 악성 워크플로",
+      "width": 124
+    },
+    {
+      "id": "exposed",
+      "lane": "attack_lane",
+      "col": 3,
+      "type": "backend",
+      "label": "자격 증명 노출",
+      "sublabel": "내부 저장소 작업 출력",
+      "width": 124,
+      "icon": "failure"
+    },
+    {
+      "id": "backup",
+      "lane": "attack_lane",
+      "col": 4,
+      "type": "database",
+      "label": "고객 백업 데이터",
+      "sublabel": "DB 26개·8.4MB·날짜 미공개",
+      "width": 124
+    },
+    {
+      "id": "revoke",
+      "lane": "response_lane",
+      "col": 2,
+      "type": "backend",
+      "label": "GitHub 토큰 폐기",
+      "sublabel": "12/14",
+      "width": 124
+    },
+    {
+      "id": "actions_off",
+      "lane": "response_lane",
+      "col": 3,
+      "type": "backend",
+      "label": "GitHub Actions 끔",
+      "sublabel": "12/15까지 208개 저장소",
+      "width": 124
+    },
+    {
+      "id": "key_off",
+      "lane": "response_lane",
+      "col": 4,
+      "type": "backend",
+      "label": "접근 키 비활성화",
+      "sublabel": "백업 스토리지용·날짜 미공개",
+      "width": 124
+    },
+    {
+      "id": "signing",
+      "lane": "response_lane",
+      "col": 5,
+      "type": "backend",
+      "label": "서명 키 교체",
+      "sublabel": "12/16 APT·RPM 새 키",
+      "width": 124,
+      "icon": "success"
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc",
+      "to": "creds",
+      "variant": "emphasis",
+      "label": "그날 늦게"
+    },
+    {
+      "from": "creds",
+      "to": "repos",
+      "label": "다음 날",
+      "variant": "dashed"
+    },
+    {
+      "from": "repos",
+      "to": "exposed",
+      "variant": "emphasis",
+      "label": "실행"
+    },
+    {
+      "from": "repos",
+      "to": "revoke"
+    },
+    {
+      "from": "repos",
+      "to": "actions_off"
+    },
+    {
+      "from": "backup",
+      "to": "key_off"
+    }
+  ]
+}
