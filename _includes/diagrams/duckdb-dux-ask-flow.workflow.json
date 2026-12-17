@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Ask 모드에서 질문이 쿼리와 답이 되는 경로",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/duckdb-dux-ask-flow.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {"label": "사용자 입력", "visible": true},
+        "cloud": {"label": "로컬 모델", "visible": true},
+        "backend": {"label": "앱이 실행", "visible": true},
+        "database": {"label": "읽기 전용 실행·답", "visible": true},
+        "external": {"label": "제안만 함", "visible": true}
+      }
+    }
+  },
+  "lanes": [
+    {"id": "user_lane", "label": "사용자"},
+    {"id": "helper_lane", "label": "도우미 프로세스 (127.0.0.1)"},
+    {"id": "app_lane", "label": "dux 앱 · DuckDB"},
+    {"id": "change_lane", "label": "데이터를 바꾸는 요청", "variant": "exception"}
+  ],
+  "mainPath": ["ask", "model", "run", "readonly", "answer"],
+  "nodes": [
+    {"id": "ask", "lane": "user_lane", "col": 0, "type": "frontend", "label": "질문", "sublabel": "파일 + 자연어", "width": 124, "icon": "person"},
+    {"id": "model", "lane": "helper_lane", "col": 1, "type": "cloud", "label": "로컬 모델", "sublabel": "llama.cpp", "width": 124, "icon": "backend"},
+    {"id": "run", "lane": "app_lane", "col": 2, "type": "backend", "label": "쿼리 실행", "sublabel": "모델이 쓴 SQL", "width": 124},
+    {"id": "readonly", "lane": "app_lane", "col": 3, "type": "database", "label": "읽기 전용", "sublabel": "행 수·시간 한도", "width": 124},
+    {"id": "answer", "lane": "user_lane", "col": 5, "type": "database", "label": "답", "sublabel": "결과 테이블·SQL", "width": 124, "icon": "success"},
+    {"id": "propose", "lane": "change_lane", "col": 2, "type": "external", "label": "변경 제안", "sublabel": "아직 실행 안 함", "width": 124},
+    {"id": "runthis", "lane": "change_lane", "col": 3, "type": "frontend", "label": "Run This", "sublabel": "사용자가 누름", "width": 124, "icon": "person"},
+    {"id": "execute", "lane": "change_lane", "col": 4, "type": "backend", "label": "문장 실행", "sublabel": "누를 때만", "width": 124}
+  ],
+  "edges": [
+    {"from": "ask", "to": "model", "variant": "emphasis"},
+    {"from": "model", "to": "run", "variant": "emphasis", "label": "DuckDB 쿼리"},
+    {"from": "run", "to": "readonly", "variant": "emphasis"},
+    {"from": "readonly", "to": "answer", "variant": "emphasis", "label": "결과"},
+    {"from": "model", "to": "propose", "role": "branch", "label": "바꾸는 문장"},
+    {"from": "propose", "to": "runthis"},
+    {"from": "runthis", "to": "execute"}
+  ]
+}
