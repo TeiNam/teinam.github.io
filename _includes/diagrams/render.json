@@ -8,6 +8,7 @@
   "aws-bedrock-kb-types": {"pitch": 178.5},
   "aws-s3vectors-opensearch": {"archify": "2.17"},
   "clickstack-dashboard-variables": {"pitch": 249.0},
+  "duckdb-dux-ask-flow": {"pitch": 156.8},
   "duckdb-extension-repo-flow": {"pitch": 156.8},
   "documentdb-planner-versions": {"pitch": 193},
   "duckdb-vs-pandas-paths": {"pitch": 196.0},
