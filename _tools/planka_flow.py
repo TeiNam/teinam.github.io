@@ -9,7 +9,9 @@ launchd(dev.rastalion.planka-flow)가 10분마다 부른다. 한 번 돌 때 네
   2. discard : 이 스크립트가 만든 Backlog 카드 중 STALE_DAYS 가 지난 것을 discard 리스트로 옮긴다.
                작업(task) 리스트를 거친 적 없는 카드라 GitHub 이슈가 생기지 않는다.
   3. start   : To-Do 카드 중 GitHub 이슈 번호가 붙은 것을 in Progress 로 옮기고 Orca 워크트리 에이전트에게
-               news 글 작성을 맡긴다. in Progress 카드 수가 보드의 systemWipLimit 에 닿으면 다음 주기로 미룬다.
+               글 작성을 맡긴다. rss_scout 카드는 planka_prompts/news.md, 사용자가 직접 만든 카드는 카드 본문을
+               담은 planka_prompts/card.md(writing·products·news 중 에이전트가 고름). in Progress 가 그 리스트의
+               WIP 한도(없으면 보드 systemWipLimit)에 차면 남은 카드는 To-Do 에서 기다린다.
   4. cleanup : 맡긴 카드가 Done 에 있고 그 브랜치 PR 이 머지됐으면 워크트리 _workspace 를 메인으로 복사하고
                워크트리를 지운다(--force 없이 — 커밋 안 한 파일이 있으면 Orca 가 거부한다).
 Done 이동 자체는 Planka 의 GitHub 동기화가 한다: PR 의 `Closes 저장소#N` 이 이슈를 닫으면 카드가 완료 리스트로 간다.
@@ -31,7 +33,7 @@ from string import Template
 ROOT = Path(__file__).resolve().parent.parent
 SEEN_PATH = ROOT / "_external_rss" / "seen.jsonl"
 STATE_PATH = ROOT / "_external_rss" / "planka_state.json"
-PROMPT_PATH = Path(__file__).resolve().parent / "planka_news_prompt.md"
+PROMPT_DIR = Path(__file__).resolve().parent / "planka_prompts"  # news·card 지시서 + common
 ENV_PATH = Path.home() / ".config" / "planka" / "mcp.env"
 ORCA = "/Applications/Orca.app/Contents/Resources/bin/orca"
 REPO = "TeiNam/teinam.github.io"
@@ -145,12 +147,18 @@ def card_description(row: dict) -> str:
         f"요약: {row.get('summary') or '-'}", "", f"rss_scout id: `{row['id']}`"])
 
 
-def fill_prompt(template: str, row: dict, card_id: str, issue: int, branch: str, port: int) -> str:
-    return Template(template).substitute(
-        card_id=card_id, card_name=row.get("title", ""), title=row.get("title", ""), score=row.get("score", "?"),
+def build_prompt(card: dict, row: dict | None, issue: int, branch: str, port: int) -> str:
+    """rss_scout 카드(row 있음)는 news 지시서, 사용자가 직접 만든 카드는 카드 본문을 그대로 담은 card 지시서."""
+    read = lambda name: (PROMPT_DIR / f"{name}.md").read_text(encoding="utf-8")  # noqa: E731
+    common = Template(read("common")).substitute(card_id=card["id"], issue=issue, branch=branch, port=port)
+    if row is None:
+        return Template(read("card")).substitute(
+            card_name=card["name"], description=(card.get("description") or "(본문 없음)").strip(), common=common)
+    return Template(read("news")).substitute(
+        card_name=card["name"], title=row.get("title", ""), score=row.get("score", "?"),
         kind=row.get("kind", "?"), source=row.get("source", "?"),
         published=(row.get("published") or "")[:10], link=row.get("link", ""),
-        reason=row.get("reason") or "", issue=issue, branch=branch, port=port)
+        reason=row.get("reason") or "", common=common)
 
 
 # ── 상태·외부 명령 ────────────────────────────────────────────────────────────
@@ -231,9 +239,9 @@ def step_discard(api: Planka, board: dict, lists: dict, state: dict, now: dateti
 
 def step_start(api: Planka, board: dict, lists: dict, state: dict, seen_by_card: dict) -> None:
     cards = board["included"]["cards"]
-    wip_limit = board["item"].get("systemWipLimit") or 1
+    # in Progress 리스트의 WIP 한도가 우선, 없으면 보드 전체 한도. 차 있으면 카드는 To-Do 에서 기다린다
+    wip_limit = lists["progress"].get("wipLimit") or board["item"].get("systemWipLimit") or 1
     in_progress = sum(c["listId"] == lists["progress"]["id"] for c in cards)
-    template = PROMPT_PATH.read_text(encoding="utf-8")
     for card in sorted((c for c in cards if c["listId"] == lists["todo"]["id"]), key=lambda c: c["position"]):
         if card["id"] in state["started"]:
             continue
@@ -242,7 +250,7 @@ def step_start(api: Planka, board: dict, lists: dict, state: dict, seen_by_card:
             log.info("이슈 번호 대기: %s", card["name"][:60])  # To-Do 로 옮긴 뒤 5분 동기화를 기다린다
             continue
         if in_progress >= wip_limit:
-            log.info("in Progress %d/%d — 다음 주기로 미룬다", in_progress, wip_limit)
+            log.info("in Progress %d/%d — 남은 카드는 To-Do 에서 기다린다", in_progress, wip_limit)
             return
         if not api.dry_run and not is_orca_running():
             log.warning("Orca 앱이 꺼져 있어 작성 시작을 다음 주기로 미룬다")
@@ -252,21 +260,22 @@ def step_start(api: Planka, board: dict, lists: dict, state: dict, seen_by_card:
         if port is None:
             log.warning("빈 Jekyll 포트가 없다 — 다음 주기로 미룬다")
             return
-        row = seen_by_card.get(card["id"]) or {"title": card["name"], "link": card.get("description") or ""}
-        branch = f"docs/news-{issue}"
+        row = seen_by_card.get(card["id"])  # None 이면 사용자가 직접 만든 카드
+        name = f"{'news' if row else 'post'}-{issue}"
+        branch = f"docs/{name}"
         api.move_card(card["id"], lists["progress"]["id"], top_position(cards, lists["progress"]["id"]))
         result = (subprocess.CompletedProcess([], 0, "{}", "") if api.dry_run else run_cmd([
-            ORCA, "worktree", "create", "--repo", f"path:{ROOT}", "--name", f"news-{issue}",
+            ORCA, "worktree", "create", "--repo", f"path:{ROOT}", "--name", name,
             "--branch", branch, "--no-parent", "--agent", AGENT, "--issue", str(issue),
-            "--prompt", fill_prompt(template, row, card["id"], issue, branch, port), "--json"]))
+            "--prompt", build_prompt(card, row, issue, branch, port), "--json"]))
         if result.returncode != 0:  # 에이전트 없이 in Progress 에 남지 않게 되돌린다
             api.move_card(card["id"], lists["todo"]["id"], card["position"])
             api.comment(card["id"], f"자동 작성 시작 실패: {result.stderr.strip()[:500]}")
             log.error("worktree 생성 실패 #%s: %s", issue, result.stderr.strip()[:300])
             continue
-        api.comment(card["id"], f"news 글 작성을 시작했습니다. 워크트리 news-{issue}, 브랜치 `{branch}`, "
+        api.comment(card["id"], f"글 작성을 시작했습니다. 워크트리 {name}, 브랜치 `{branch}`, "
                                 f"로컬 검수 주소 http://127.0.0.1:{port}/")
-        state["started"][card["id"]] = {"issue": issue, "branch": branch, "port": port}
+        state["started"][card["id"]] = {"name": name, "issue": issue, "branch": branch, "port": port}
         in_progress += 1
         log.info("작성 시작 #%s → %s (포트 %d)", issue, branch, port)
 
@@ -285,7 +294,7 @@ def step_cleanup(api: Planka, board: dict, lists: dict, state: dict) -> None:
             continue
         source = Path(path) / "_workspace"
         if source.is_dir() and not api.dry_run:
-            target = ROOT / "_workspace" / f"news-{entry['issue']}"
+            target = ROOT / "_workspace" / entry.get("name", f"news-{entry['issue']}")
             shutil.copytree(source, target, dirs_exist_ok=True)
         if api.dry_run:
             log.info("[dry-run] worktree rm %s", path)
@@ -344,10 +353,13 @@ def self_test() -> None:
                                     {"type": "discard", "name": "Cancle", "id": 5}]}}
     assert {k: v["id"] for k, v in find_lists(board).items()} == {
         "backlog": 1, "todo": 2, "progress": 3, "done": 4, "discard": 5}
-    prompt = fill_prompt(PROMPT_PATH.read_text(encoding="utf-8"),
-                         {"title": "T", "score": 5, "kind": "보안", "source": "S", "link": "L"}, "C1", 7, "docs/news-7", 4131)
-    assert "Closes TeiNam/teinam.github.io#7" in prompt and "127.0.0.1:4131" in prompt and "$" not in prompt
-    assert "--comment C1" in prompt
+    card = {"id": "C1", "name": "카드", "description": "제 앱 소개 글 부탁합니다. 가격 $5"}
+    news = build_prompt(card, {"title": "T", "score": 5, "kind": "보안", "source": "S", "link": "L"}, 7, "docs/news-7", 4131)
+    manual = build_prompt(card, None, 8, "docs/post-8", 4132)
+    for prompt, issue in ((news, 7), (manual, 8)):
+        assert f"Closes TeiNam/teinam.github.io#{issue}" in prompt and "--comment C1" in prompt
+        assert "$common" not in prompt and "$port" not in prompt and "$issue" not in prompt
+    assert "news 글" in news and "가격 $5" in manual and "카테고리 고르기" in manual and "127.0.0.1:4132" in manual
     print("self-test ok")
 
 
