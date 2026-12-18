@@ -1,0 +1,40 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "예제 그래프의 라우팅과 재검색 루프",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/modular-rag-langgraph-flow.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {"label": "입력", "visible": true},
+        "backend": {"label": "조건부 간선 함수", "visible": true},
+        "database": {"label": "문서 검색", "visible": true},
+        "cloud": {"label": "실제로는 LLM 자리", "visible": true}
+      }
+    }
+  },
+  "lanes": [
+    {"id": "main_lane", "label": "검색 흐름"},
+    {"id": "loop_lane", "label": "다시 쓰기"}
+  ],
+  "mainPath": ["question", "route", "retrieve", "judge", "generate"],
+  "nodes": [
+    {"id": "question", "lane": "main_lane", "col": 0, "type": "frontend", "label": "질문", "sublabel": "state.question", "width": 134, "icon": "person"},
+    {"id": "route", "lane": "main_lane", "col": 1, "type": "backend", "label": "route", "sublabel": "START의 조건부 간선", "width": 134},
+    {"id": "retrieve", "lane": "main_lane", "col": 2, "type": "database", "label": "retrieve", "sublabel": "DOCS에서 단어 찾기", "width": 134},
+    {"id": "judge", "lane": "main_lane", "col": 3, "type": "backend", "label": "judge", "sublabel": "retrieve 뒤 조건부 간선", "width": 134},
+    {"id": "generate", "lane": "main_lane", "col": 4, "type": "cloud", "label": "generate", "sublabel": "답을 만들고 END", "width": 134},
+    {"id": "rewrite", "lane": "loop_lane", "col": 2, "type": "cloud", "label": "rewrite", "sublabel": "ABBR로 약어 풀기", "width": 134}
+  ],
+  "edges": [
+    {"from": "question", "to": "route"},
+    {"from": "route", "to": "retrieve", "label": "인사 아님"},
+    {"from": "route", "to": "generate", "label": "인사"},
+    {"from": "retrieve", "to": "judge"},
+    {"from": "judge", "to": "generate", "label": "문서 있음 또는 2회째"},
+    {"from": "judge", "to": "rewrite", "variant": "emphasis", "label": "0건 · 1회째"},
+    {"from": "rewrite", "to": "retrieve", "variant": "emphasis", "label": "다시 검색"}
+  ]
+}

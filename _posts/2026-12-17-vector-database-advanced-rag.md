@@ -5,11 +5,11 @@ category: ai/ml
 excerpt: "Advanced RAG의 기법을 하나씩 따라가며 무엇을 바꾸고 비용이 언제 드는지 정리합니다. 색인 전 데이터 정비와 의미 중복 제거, 청크마다 만든 가상 질문(HyQE)과 질문으로 만든 가상 문서(HyDE), Step-Back과 하위 질문, 계층 인덱스와 RAPTOR, 명제·원자 단위 검색, 프롬프트 압축을 논문과 공식 문서에 근거해 작은 예제와 함께 다룹니다."
 last_modified_at: 2026-12-17
 series: "벡터 DB"
-series_index: "10 / 10"
+series_index: "10 / 11"
 image: /assets/img/og/vector-database-advanced-rag.png
 ---
 
-**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/) · [9. RAG 구조와 발전](/writing/vector-database-rag-architecture/) · **10. Advanced RAG 기법**
+**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/) · [9. RAG 구조와 발전](/writing/vector-database-rag-architecture/) · **10. Advanced RAG 기법** · [11. Modular RAG 조립](/writing/vector-database-modular-rag/)
 
 [9편](/writing/vector-database-rag-architecture/)에서는 Advanced RAG가 기본 RAG의 흐름은 그대로 두고 검색의 앞과 뒤를 다듬는다는 것을 봤습니다. 이 글에서는 기법마다 무엇을 바꾸는지, LLM 호출 비용이 색인할 때 드는지 질문할 때 드는지, 논문에서 어떤 조건으로 효과를 쟀는지를 함께 봅니다.
 
