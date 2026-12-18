@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "사내 운영 문서 예제의 속성 그래프",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/ops-property-graph.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {"label": "Person 노드", "visible": true},
+        "backend": {"label": "Team 노드", "visible": true},
+        "cloud": {"label": "Service 노드", "visible": true},
+        "database": {"label": "Database 노드", "visible": true}
+      }
+    }
+  },
+  "lanes": [
+    {"id": "pay_lane", "label": "결제"},
+    {"id": "settle_lane", "label": "정산"}
+  ],
+  "mainPath": ["kim", "payTeam", "pay", "db"],
+  "nodes": [
+    {"id": "kim", "lane": "pay_lane", "col": 0, "type": "frontend", "label": "김하늘", "sublabel": ":Person", "width": 134, "icon": "person"},
+    {"id": "payTeam", "lane": "pay_lane", "col": 1, "type": "backend", "label": "결제팀", "sublabel": ":Team", "width": 134},
+    {"id": "pay", "lane": "pay_lane", "col": 2, "type": "cloud", "label": "결제 API", "sublabel": ":Service", "width": 134},
+    {"id": "db", "lane": "pay_lane", "col": 3, "type": "database", "label": "payments-db", "sublabel": ":Database", "width": 134},
+    {"id": "settleTeam", "lane": "settle_lane", "col": 1, "type": "backend", "label": "정산팀", "sublabel": ":Team", "width": 134},
+    {"id": "settle", "lane": "settle_lane", "col": 2, "type": "cloud", "label": "정산 API", "sublabel": ":Service", "width": 134}
+  ],
+  "edges": [
+    {"from": "kim", "to": "payTeam", "label": "MEMBER_OF {since}"},
+    {"from": "payTeam", "to": "pay", "label": "OWNS"},
+    {"from": "settleTeam", "to": "settle", "label": "OWNS "},
+    {"from": "pay", "to": "db", "variant": "emphasis", "label": "DEPENDS_ON"},
+    {"from": "settle", "to": "db", "variant": "emphasis", "label": "DEPENDS_ON "}
+  ]
+}

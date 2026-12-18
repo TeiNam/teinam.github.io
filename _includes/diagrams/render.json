@@ -67,5 +67,8 @@
   "hyqe-vs-hyde": {"pitch": 160},
   "pgbouncer-md5-null-password": {"pitch": 190},
   "modular-rag-langgraph-flow": {"pitch": 120},
-  "aurora-cluster-groups-routing": {"pitch": 190}
+  "aurora-cluster-groups-routing": {"pitch": 190},
+  "ops-property-graph": {"pitch": 258},
+  "graphrag-indexing-pipeline": {"pitch": 145},
+  "vector-graph-retrieval": {"pitch": 152}
 }

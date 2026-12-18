@@ -1,0 +1,144 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "벡터로 입구를 찾고 관계로 넓히는 검색",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/vector-graph-retrieval.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "모델 자리(임베딩·LLM)",
+          "visible": true
+        },
+        "database": {
+          "label": "인덱스·Database 노드",
+          "visible": true
+        },
+        "backend": {
+          "label": "그래프 노드",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "vec_lane",
+      "label": "벡터 검색·답 생성"
+    },
+    {
+      "id": "graph_lane",
+      "label": "그래프 순회"
+    }
+  ],
+  "mainPath": [
+    "emb",
+    "idx",
+    "chunk",
+    "db",
+    "svc",
+    "team",
+    "llm"
+  ],
+  "nodes": [
+    {
+      "id": "emb",
+      "lane": "vec_lane",
+      "col": 0,
+      "type": "cloud",
+      "label": "질문 벡터",
+      "sublabel": "질문을 임베딩한 값",
+      "width": 134
+    },
+    {
+      "id": "idx",
+      "lane": "vec_lane",
+      "col": 1,
+      "type": "database",
+      "label": "chunkEmbedding",
+      "sublabel": "벡터 인덱스",
+      "width": 134
+    },
+    {
+      "id": "chunk",
+      "lane": "vec_lane",
+      "col": 2,
+      "type": "backend",
+      "label": "Chunk",
+      "sublabel": "1위 청크",
+      "width": 134
+    },
+    {
+      "id": "llm",
+      "lane": "vec_lane",
+      "col": 4,
+      "type": "cloud",
+      "label": "LLM",
+      "sublabel": "답 만들기",
+      "width": 134
+    },
+    {
+      "id": "db",
+      "lane": "graph_lane",
+      "col": 2,
+      "type": "database",
+      "label": "payments-db",
+      "sublabel": ":Database",
+      "width": 134
+    },
+    {
+      "id": "svc",
+      "lane": "graph_lane",
+      "col": 3,
+      "type": "backend",
+      "label": "결제·정산 API",
+      "sublabel": ":Service",
+      "width": 134
+    },
+    {
+      "id": "team",
+      "lane": "graph_lane",
+      "col": 4,
+      "type": "backend",
+      "label": "결제팀·정산팀",
+      "sublabel": ":Team",
+      "width": 134
+    }
+  ],
+  "edges": [
+    {
+      "from": "emb",
+      "to": "idx",
+      "label": "SEARCH"
+    },
+    {
+      "from": "idx",
+      "to": "chunk",
+      "label": "LIMIT 1"
+    },
+    {
+      "from": "chunk",
+      "to": "db",
+      "label": "MENTIONS"
+    },
+    {
+      "from": "db",
+      "to": "svc",
+      "variant": "emphasis",
+      "label": "<-DEPENDS_ON-"
+    },
+    {
+      "from": "svc",
+      "to": "team",
+      "variant": "emphasis",
+      "label": "<-OWNS-"
+    },
+    {
+      "from": "team",
+      "to": "llm",
+      "label": "컨텍스트"
+    }
+  ]
+}
