@@ -1,0 +1,140 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "사이트 인식 모드에서 자동 페일오버 후보를 고르는 순서",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/patroni-site-aware-failover.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "5.0.0에서 추가된 사이트 비교",
+          "visible": true
+        },
+        "backend": {
+          "label": "후보 비교",
+          "visible": true
+        },
+        "database": {
+          "label": "승격",
+          "visible": true
+        },
+        "external": {
+          "label": "장애·후순위",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "patroni_lane",
+      "label": "Patroni 판단"
+    },
+    {
+      "id": "dc1_lane",
+      "label": "dc1 (이전 리더 사이트)"
+    },
+    {
+      "id": "dc2_lane",
+      "label": "dc2 (다른 사이트)",
+      "variant": "exception"
+    }
+  ],
+  "mainPath": [
+    "leader_down",
+    "uptodate",
+    "site",
+    "priority",
+    "promote"
+  ],
+  "nodes": [
+    {
+      "id": "leader_down",
+      "lane": "dc1_lane",
+      "col": 0,
+      "type": "external",
+      "label": "리더 장애",
+      "sublabel": "dc1의 리더",
+      "width": 150,
+      "icon": "failure"
+    },
+    {
+      "id": "uptodate",
+      "lane": "patroni_lane",
+      "col": 1,
+      "type": "backend",
+      "label": "최신 정도 비교",
+      "sublabel": "똑같이 최신인 후보",
+      "width": 150
+    },
+    {
+      "id": "site",
+      "lane": "patroni_lane",
+      "col": 2,
+      "type": "cloud",
+      "label": "사이트 비교",
+      "sublabel": "이전 리더 사이트 우선",
+      "width": 150,
+      "icon": "decision"
+    },
+    {
+      "id": "priority",
+      "lane": "patroni_lane",
+      "col": 3,
+      "type": "backend",
+      "label": "failover_priority",
+      "sublabel": "그다음 비교",
+      "width": 150
+    },
+    {
+      "id": "promote",
+      "lane": "dc1_lane",
+      "col": 4,
+      "type": "database",
+      "label": "dc1 복제본 승격",
+      "sublabel": "새 리더",
+      "width": 150,
+      "icon": "success"
+    },
+    {
+      "id": "remote",
+      "lane": "dc2_lane",
+      "col": 3,
+      "type": "external",
+      "label": "dc2 복제본",
+      "sublabel": "같은 조건이면 후순위",
+      "width": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "leader_down",
+      "to": "uptodate",
+      "variant": "emphasis"
+    },
+    {
+      "from": "uptodate",
+      "to": "site",
+      "variant": "emphasis"
+    },
+    {
+      "from": "site",
+      "to": "priority",
+      "variant": "emphasis",
+      "label": "dc1 후보"
+    },
+    {
+      "from": "priority",
+      "to": "promote",
+      "variant": "emphasis"
+    },
+    {
+      "from": "site",
+      "to": "remote",
+      "role": "branch",
+      "label": "다른 사이트"
+    }
+  ]
+}
