@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "GraphRAG 기본 색인의 여섯 단계",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/graphrag-indexing-pipeline.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "backend": {"label": "LLM 없이 처리", "visible": true},
+        "cloud": {"label": "LLM·임베딩 모델 호출", "visible": true},
+        "database": {"label": "결과 저장", "visible": true}
+      }
+    }
+  },
+  "lanes": [
+    {"id": "step_lane", "label": "색인 단계"},
+    {"id": "out_lane", "label": "결과"}
+  ],
+  "mainPath": ["s1", "s2", "s3", "s4", "s5", "s6"],
+  "nodes": [
+    {"id": "s1", "lane": "step_lane", "col": 0, "type": "backend", "label": "1. TextUnit", "sublabel": "1,200토큰씩 자르기", "width": 125},
+    {"id": "s2", "lane": "step_lane", "col": 1, "type": "backend", "label": "2. 문서 처리", "sublabel": "문서와 TextUnit 잇기", "width": 125},
+    {"id": "s3", "lane": "step_lane", "col": 2, "type": "cloud", "label": "3. 그래프 추출", "sublabel": "엔티티·관계 뽑기", "width": 125},
+    {"id": "s4", "lane": "step_lane", "col": 3, "type": "backend", "label": "4. 그래프 보강", "sublabel": "계층형 Leiden", "width": 125},
+    {"id": "s5", "lane": "step_lane", "col": 4, "type": "cloud", "label": "5. 리포트 쓰기", "sublabel": "커뮤니티 요약", "width": 125},
+    {"id": "s6", "lane": "step_lane", "col": 5, "type": "cloud", "label": "6. 임베딩", "sublabel": "설명·본문·리포트", "width": 125},
+    {"id": "o3", "lane": "out_lane", "col": 2, "type": "database", "label": "엔티티·관계", "sublabel": "Parquet", "width": 125},
+    {"id": "o4", "lane": "out_lane", "col": 3, "type": "database", "label": "커뮤니티", "sublabel": "Parquet", "width": 125},
+    {"id": "o5", "lane": "out_lane", "col": 4, "type": "database", "label": "커뮤니티 리포트", "sublabel": "Parquet", "width": 125},
+    {"id": "o6", "lane": "out_lane", "col": 5, "type": "database", "label": "벡터", "sublabel": "벡터 저장소", "width": 125}
+  ],
+  "edges": [
+    {"from": "s1", "to": "s2"},
+    {"from": "s2", "to": "s3", "variant": "emphasis"},
+    {"from": "s3", "to": "s4"},
+    {"from": "s4", "to": "s5", "variant": "emphasis"},
+    {"from": "s5", "to": "s6"},
+    {"from": "s3", "to": "o3"},
+    {"from": "s4", "to": "o4"},
+    {"from": "s5", "to": "o5"},
+    {"from": "s6", "to": "o6"}
+  ]
+}

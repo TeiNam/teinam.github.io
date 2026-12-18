@@ -5,11 +5,11 @@ category: ai/ml
 excerpt: "Modular RAG를 실제로 조립하는 관점에서 정리합니다. 여섯 모듈에 들어가는 연산자, 질문을 흐름에 배정하는 라우팅, 검색을 더 할지 정하는 스케줄링, 여러 갈래의 결과를 합치는 융합을 RRR·REPLUG·FLARE·Self-RAG·Adaptive-RAG·CRAG 논문에 근거해 손으로 계산하는 작은 예제와 함께 다루고, LangGraph로 라우팅과 반복 검색을 짜 봅니다."
 last_modified_at: 2026-12-18
 series: "벡터 DB"
-series_index: "11 / 11"
+series_index: "11 / 13"
 image: /assets/img/og/vector-database-modular-rag.png
 ---
 
-**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/) · [9. RAG 구조와 발전](/writing/vector-database-rag-architecture/) · [10. Advanced RAG 기법](/writing/vector-database-advanced-rag/) · **11. Modular RAG 조립**
+**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/) · [9. RAG 구조와 발전](/writing/vector-database-rag-architecture/) · [10. Advanced RAG 기법](/writing/vector-database-advanced-rag/) · **11. Modular RAG 조립** · [12. 그래프 DB 모델링과 온톨로지](/writing/vector-database-graph-modeling/) · [13. Graph RAG 구축](/writing/vector-database-graph-rag/)
 
 [9편](/writing/vector-database-rag-architecture/)에서는 Modular RAG가 RAG를 모듈·하위 모듈·연산자로 나누고 선형·조건·분기·반복 패턴으로 엮는다는 것을 개요로 봤습니다. [10편](/writing/vector-database-advanced-rag/)에서는 그 모듈 안에 들어가는 연산자 가운데 검색 전후 처리 기법을 하나씩 봤습니다. 이 글은 그 부품을 이어 붙이는 쪽을 다룹니다. 질문을 어느 흐름으로 보낼지, 검색을 한 번 더 할지, 여러 갈래에서 나온 결과를 어떻게 합칠지가 대상입니다. 중심은 이를 누가 어떤 기준으로 정하느냐입니다.
 
