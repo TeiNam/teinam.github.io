@@ -33,6 +33,7 @@ FEEDS = {
     "AWS Database": "https://aws.amazon.com/blogs/database/feed/",
     "DuckDB": "https://duckdb.org/feed.xml",
     "PostgreSQL": "https://www.postgresql.org/versions.rss",
+    "PostgreSQL News": "https://www.postgresql.org/news.rss",
     "ClickHouse": "https://clickhouse.com/rss.xml",
     "relate": "https://relatedb.ai/blog/rss.xml",
     "MongoDB": "https://www.mongodb.com/company/blog/rss",
