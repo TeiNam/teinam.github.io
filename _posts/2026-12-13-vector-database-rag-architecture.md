@@ -5,11 +5,11 @@ category: ai/ml
 excerpt: "RAG가 LLM의 무엇을 보완하는지, 기본 RAG가 색인·검색·생성을 어떻게 잇는지, 그 구조가 어디서 한계에 부딪히는지를 정리합니다. 검색 앞뒤를 다듬는 Advanced RAG, 흐름을 모듈로 나눠 분기·반복하는 Modular RAG, 코퍼스 전체를 묻는 질문을 위한 GraphRAG를 논문과 공식 문서에 근거해 작은 예제와 함께 다룹니다."
 last_modified_at: 2026-12-13
 series: "벡터 DB"
-series_index: "9 / 10"
+series_index: "9 / 11"
 image: /assets/img/og/vector-database-rag-architecture.png
 ---
 
-**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/) · [9. RAG 구조와 발전](/writing/vector-database-rag-architecture/) · [10. Advanced RAG 기법](/writing/vector-database-advanced-rag/)
+**시리즈** · [1. 개념과 제품·사용 지표](/writing/vector-database-overview/) · [2. 선택 기준과 기능 비교](/writing/vector-database-selection/) · [3. AWS 전용 벡터 검색](/writing/aws-vector-search/) · [4. 스키마와 컬렉션 설계](/writing/vector-database-schema-design/) · [5. 벡터 구조와 청킹 전략](/writing/vector-database-vector-design/) · [6. 메타데이터 설계](/writing/vector-database-metadata-design/) · [7. 관계 설계](/writing/vector-database-relationship-design/) · [8. 검색·응답 검증](/writing/vector-database-rag-failure-diagnosis/) · [9. RAG 구조와 발전](/writing/vector-database-rag-architecture/) · [10. Advanced RAG 기법](/writing/vector-database-advanced-rag/) · [11. Modular RAG 조립](/writing/vector-database-modular-rag/)
 
 [8편](/writing/vector-database-rag-failure-diagnosis/)에서는 RAG(검색 증강 생성)의 답이 틀렸을 때 검색과 응답 가운데 어디가 문제인지 나누는 방법을 다뤘습니다. 원인을 찾고 나면 고칠 방법을 골라야 합니다. 질문을 고쳐 쓰거나 검색 결과의 순서를 다시 매길 수 있습니다. 질문 종류에 따라 다른 경로로 보낼 수도 있습니다. 이 글은 이 방법들이 RAG 구조의 어디에 들어가는지 정리합니다.
 
