@@ -65,5 +65,6 @@
   "advanced-rag-technique-map": {"pitch": 120},
   "hyqe-vs-hyde": {"pitch": 160},
   "pgbouncer-md5-null-password": {"pitch": 190},
-  "modular-rag-langgraph-flow": {"pitch": 120}
+  "modular-rag-langgraph-flow": {"pitch": 120},
+  "aurora-cluster-groups-routing": {"pitch": 190}
 }

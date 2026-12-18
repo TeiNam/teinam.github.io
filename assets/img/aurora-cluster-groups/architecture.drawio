@@ -1,0 +1,90 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="overview" name="Overview">
+    <mxGraphModel dx="2800" dy="1600" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="780" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1200" height="780" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="&lt;b&gt;Aurora 데이터베이스 클러스터 그룹 (프리뷰) 구조&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=22;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="14" width="700" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="두 서브넷의 VPC 구성(같은 VPC인지 여부)은 이 그림에서 다루지 않습니다" style="text;html=1;align=right;verticalAlign=top;whiteSpace=wrap;fontSize=15;fontColor=#5A6C86;" vertex="1" parent="1">
+          <mxGeometry x="640" y="22" width="540" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud" value="AWS Cloud" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=18;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="170" y="64" width="1010" height="696" as="geometry" />
+        </mxCell>
+        <mxCell id="region" value="리전 — 그룹과 멤버 클러스터는 같은 AWS 계정 · 같은 리전" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=18;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="190" y="104" width="970" height="636" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="라우팅 엔드포인트용 VPC 서브넷" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=18;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_private_subnet;strokeColor=#147EBA;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="212" y="150" width="236" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc2" value="데이터베이스 클러스터 그룹" style="whiteSpace=wrap;html=1;fillColor=none;dashed=1;dashPattern=8 8;strokeColor=#5A6C86;fontColor=#5A6C86;verticalAlign=top;align=left;spacingLeft=10;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="676" y="128" width="478" height="456" as="geometry" />
+        </mxCell>
+        <mxCell id="cg" value="멤버 클러스터별 DB 서브넷 그룹" style="points=[];outlineConnect=0;gradientColor=none;html=1;whiteSpace=wrap;fontSize=18;fontStyle=0;container=0;pointerEvents=0;collapsible=0;recursiveResize=0;shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_private_subnet;strokeColor=#147EBA;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="748" y="166" width="396" height="408" as="geometry" />
+        </mxCell>
+        <mxCell id="app" value="애플리케이션" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3D;strokeColor=none;dashed=0;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontSize=18;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.client;" vertex="1" parent="1">
+          <mxGeometry x="40" y="296" width="78" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="endpoint" value="라우팅 엔드포인트 (선택)&lt;br&gt;고른 VPC 서브넷에 생성&lt;br&gt;공개 접근 불가&lt;br&gt;TLS 1.2 또는 1.3 필수" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=17;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.endpoints;" vertex="1" parent="1">
+          <mxGeometry x="276" y="295" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="router" value="라우팅 계층 (선택)&lt;br&gt;AWS 관리 · 자동 확장&lt;br&gt;데이터 매핑·라우팅 함수로&lt;br&gt;대상 클러스터 결정" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3D;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=17;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.gear;" vertex="1" parent="1">
+          <mxGeometry x="521" y="295" width="78" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="ca" value="&lt;b&gt;멤버 클러스터 A&lt;/b&gt;&lt;br&gt;표준 Aurora DB 클러스터&lt;br&gt;라이터·리더 · 자체 엔드포인트" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=17;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;" vertex="1" parent="1">
+          <mxGeometry x="770" y="205" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cb" value="&lt;b&gt;멤버 클러스터 B&lt;/b&gt;&lt;br&gt;표준 Aurora DB 클러스터&lt;br&gt;라이터·리더 · 자체 엔드포인트" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=17;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;" vertex="1" parent="1">
+          <mxGeometry x="770" y="345" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="cc" value="&lt;b&gt;멤버 클러스터 C&lt;/b&gt;&lt;br&gt;표준 Aurora DB 클러스터&lt;br&gt;라이터·리더 · 자체 엔드포인트" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=17;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.aurora;" vertex="1" parent="1">
+          <mxGeometry x="770" y="485" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="ops" value="&lt;b&gt;그룹 공동 운영&lt;/b&gt; (라우팅을 켜지 않아도 적용)&lt;br&gt;· 웨이브 업그레이드(마이너 버전·패치·OS): 최대 10개 웨이브를 번호 순서대로&lt;br&gt;· 그룹 백업 · 같은 시점 복구: 새 그룹으로 복구" style="whiteSpace=wrap;html=1;fillColor=#FFFFFF;dashed=1;dashPattern=8 8;strokeColor=#5A6C86;fontColor=#232F3E;verticalAlign=middle;align=left;spacingLeft=12;fontSize=17;" vertex="1" parent="1">
+          <mxGeometry x="210" y="620" width="560" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="cw" value="&lt;b&gt;Amazon CloudWatch&lt;/b&gt;&lt;br&gt;클러스터별 지표 그대로&lt;br&gt;+ 그룹 합산 · 라우터 지표" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#E7157B;strokeColor=#ffffff;dashed=0;verticalLabelPosition=middle;verticalAlign=middle;labelPosition=right;align=left;spacingLeft=6;html=1;fontSize=17;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch_2;" vertex="1" parent="1">
+          <mxGeometry x="810" y="632" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="① 연결 문자열을&lt;br&gt;라우팅 엔드포인트로" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelBackgroundColor=#F5F5F5;fontSize=16;" edge="1" parent="1" source="app" target="endpoint">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="②" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelBackgroundColor=#F5F5F5;fontSize=17;fontStyle=1;" edge="1" parent="1" source="endpoint" target="router">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;verticalAlign=bottom;labelBackgroundColor=#F5F5F5;fontSize=16;" edge="1" parent="1" source="router" target="ca">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="router" target="cb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="router" target="cc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;strokeColor=#C925D1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;align=right;labelBackgroundColor=#F5F5F5;fontSize=16;fontColor=#C925D1;" edge="1" parent="1" source="ca" target="cb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="mvlabel" value="데이터 이동 (선택)&lt;br&gt;콜로케이션 단위" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontColor=#C925D1;" vertex="1" parent="1">
+          <mxGeometry x="815" y="281" width="190" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="e3label" value="③ 문장·트랜잭션&lt;br&gt;하나는 클러스터&lt;br&gt;하나의 라이터로" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="500" y="186" width="160" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="각 멤버 클러스터에 직접 접속도 그대로 가능 (리더 엔드포인트 포함)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeWidth=2;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;verticalAlign=bottom;labelBackgroundColor=#F5F5F5;fontSize=16;" edge="1" parent="1" source="app" target="cc">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="79" y="600" />
+              <mxPoint x="805" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
