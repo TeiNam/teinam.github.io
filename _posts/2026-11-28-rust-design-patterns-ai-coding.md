@@ -1,5 +1,5 @@
 ---
-date: 2026-11-28 00:00:00 +0900
+date: 2026-11-28 14:00:22 +0900
 title: "Rust 디자인 패턴 다시 읽기: AI 코딩에서 타입과 컴파일러에 맡길 것, 사람이 챙길 것"
 category: rust
 excerpt: "GoF 패턴이 Rust에서 어떻게 달라지는지 newtype·enum·typestate·채널 예제로 정리하고, AI가 만든 Rust 코드에서 컴파일러가 잡는 것과 사람이 챙길 것, Rust와 Python을 나눠 쓰는 기준을 다룹니다."

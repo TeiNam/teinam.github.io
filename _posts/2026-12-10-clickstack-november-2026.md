@@ -1,5 +1,5 @@
 ---
-date: 2026-12-10 00:20:00 +0900
+date: 2026-12-10 01:05:04 +0900
 title: "ClickStack 11월 업데이트, 애드혹 대시보드 필터 정식 출시와 MCP 서버 도구 확대"
 category: news
 subcategory: new release

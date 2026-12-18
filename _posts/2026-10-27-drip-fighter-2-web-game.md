@@ -1,5 +1,5 @@
 ---
-date: 2026-10-27 00:00:00 +0900
+date: 2026-10-27 00:44:47 +0900
 title: "말빨로 싸우는 도트 랩배틀, 웹게임 ‘DRIP FIGHTER II’를 공개합니다"
 category: products
 subcategory: 게임

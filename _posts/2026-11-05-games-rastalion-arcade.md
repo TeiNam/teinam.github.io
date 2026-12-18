@@ -1,10 +1,10 @@
 ---
-date: 2026-11-05 00:00:00 +0900
+date: 2026-11-06 00:19:19 +0900
 title: "설치 없이 링크 하나로 한 판, 웹게임 모음 ‘rastalion 오락실’을 열었습니다"
 category: products
 subcategory: 게임
 excerpt: "직접 만든 웹게임 여섯 개를 한곳에 모은 대문 페이지 ‘rastalion 오락실’을 games.rastalion.dev에 열었습니다. 커피 러시안 룰렛·다트 룰렛·스톱워치 범인 같은 복불복 게임과 각자 폰으로 들어오는 온라인 보드게임, 도트 랩배틀까지 설치나 회원가입 없이 링크만 열면 바로 할 수 있습니다."
-last_modified_at: 2026-11-05
+last_modified_at: 2026-11-06
 permalink: /products/:title/
 image: /assets/img/og/games-rastalion-arcade.png
 ---

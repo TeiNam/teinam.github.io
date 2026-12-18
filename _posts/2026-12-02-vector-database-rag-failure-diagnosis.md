@@ -1,9 +1,9 @@
 ---
-date: 2026-12-02 00:00:00 +0900
+date: 2026-12-03 00:20:07 +0900
 title: "RAG 답이 틀렸을 때: 검색 평가와 응답 평가로 원인 찾기"
 category: ai/ml
 excerpt: "RAG 답변이 틀렸을 때 검색과 응답 중 어디가 문제인지 나누는 방법을 정리합니다. Hit·Precision@K·nDCG를 손으로 계산해 보고, 세 가지 장면으로 진단 순서를 따라가며, RAG의 7가지 실패 지점과 청크 크기·top-k를 고르는 실험까지 다룹니다."
-last_modified_at: 2026-12-02
+last_modified_at: 2026-12-03
 series: "벡터 DB"
 series_index: "8 / 13"
 image: /assets/img/og/vector-database-rag-failure-diagnosis.png

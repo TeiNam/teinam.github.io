@@ -1,10 +1,10 @@
 ---
-date: 2026-12-09 23:30:00 +0900
+date: 2026-12-10 00:28:34 +0900
 title: "DuckDB 2.0.1, 직접 운영하는 확장(플러그인) 저장소를 도메인 이름 하나로 등록하는 CREATE EXTENSION REPOSITORY"
 category: news
 subcategory: new release
 excerpt: "DuckDB 팀이 12월 8일 블로그에서 서드파티 확장 저장소를 소개했습니다. DuckDB 확장(플러그인)을 내려받는 저장소를 회사나 개인이 직접 운영하고, 사용자는 `CREATE EXTENSION REPOSITORY extensions.example.org`처럼 도메인 이름 하나로 등록해 설치합니다. 등록이 어떻게 이뤄지는지, DuckDB가 무엇을 확인하고 무엇을 확인하지 않는지, 운영하는 쪽이 준비할 것과 관리자가 이 기능을 제한하는 설정을 정리합니다."
-last_modified_at: 2026-12-09
+last_modified_at: 2026-12-10
 permalink: /news/:title/
 image: /assets/img/og/duckdb-extension-repositories.png
 ---

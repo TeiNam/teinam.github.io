@@ -1,10 +1,10 @@
 ---
-date: 2026-12-08 21:10:00 +0900
+date: 2026-12-09 08:52:01 +0900
 title: "AWS, Aurora·RDS PostgreSQL 병렬 쿼리는 OLTP에서 끄고 분석 쿼리에만 켜라고 권고"
 category: news
 subcategory: practice
 excerpt: "AWS Database Blog가 Aurora PostgreSQL과 RDS for PostgreSQL의 병렬 쿼리 2부작에서, 대부분의 운영 환경에서는 자동 병렬 실행을 끄고 시험을 거친 분석 쿼리에만 골라 켜라고 권했습니다. 같은 쿼리가 입력값에 따라 병렬 계획으로 바뀌는 문제, 워커가 모자랄 때 오류 없이 느려지는 문제, 끄고 켜는 방법과 병렬 실행을 찾는 모니터링을 정리합니다."
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-09
 permalink: /news/:title/
 image: /assets/img/og/aurora-rds-postgresql-parallel-query.png
 ---

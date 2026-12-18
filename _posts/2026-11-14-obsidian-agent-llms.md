@@ -1,5 +1,5 @@
 ---
-date: 2026-11-14 00:00:00 +0900
+date: 2026-11-14 17:41:48 +0900
 title: "볼트를 검색하고 노트를 고치는 옵시디언 AI 사이드바 ‘Agent LLMs’"
 category: products
 subcategory: 옵시디언 플러그인

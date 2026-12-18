@@ -1,5 +1,5 @@
 ---
-date: 2026-12-04 23:00:00 +0900
+date: 2026-12-04 23:33:30 +0900
 title: "테이블 정의서를 Excel·Markdown·SQL로 뽑는 ‘RDBMS Table Definer’: CLI와 데스크톱 앱"
 category: products
 subcategory: 개발 도구

@@ -1,5 +1,5 @@
 ---
-date: 2026-12-10 00:10:00 +0900
+date: 2026-12-10 01:04:04 +0900
 title: "AWS가 정리한 2026년 Aurora·RDS 신기능, 브랜칭·데이터 그룹·클러스터 그룹은 아직 프리뷰"
 category: news
 subcategory: new release

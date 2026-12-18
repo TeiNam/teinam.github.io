@@ -1,10 +1,10 @@
 ---
-date: 2026-12-17 20:30:00 +0900
+date: 2026-12-17 21:23:28 +0900
 title: "Redis, 개발 시스템 침해 확인…고객 데이터베이스 26개의 백업 데이터 8.4MB 유출"
 category: news
 subcategory: security
 excerpt: "Redis가 12월 16일, 공격자가 탈취된 GitHub 토큰으로 Redis 저장소에 악성 워크플로를 넣었다고 밝혔습니다. 공격자는 서드파티 서비스로 구매한 엔트리 레벨 데이터베이스 26개의 백업 데이터 8.4MB도 가져갔습니다. 패키지와 컨테이너 이미지 변조는 Redis가 검토한 기록에서 지금까지 확인되지 않았고, packages.redis.io의 서명 키는 APT용과 RPM용으로 새로 바뀌었습니다. 무슨 일이 있었는지, 무엇이 확인됐고 무엇이 아직 검증 중인지, 지금 해야 할 일을 정리합니다."
-last_modified_at: 2026-12-17 20:30:00 +0900
+last_modified_at: 2026-12-17 21:23:28 +0900
 permalink: /news/:title/
 image: /assets/img/og/redis-security-incident-development-systems.png
 ---

@@ -1,10 +1,10 @@
 ---
-date: 2026-12-08 21:00:00 +0900
+date: 2026-12-09 08:51:01 +0900
 title: "AWS, RDS·Aurora PostgreSQL에서 DB 사용자마다 접속할 수 있는 네트워크를 정하는 pg_tle 예제 소개"
 category: news
 subcategory: security
 excerpt: "보안 그룹은 어느 네트워크가 DB에 닿을 수 있는지를 정하지만, 그 네트워크에서 어느 DB 사용자로 로그인하는지는 보지 않습니다. AWS Database Blog가 pg_tle의 clientauth 훅으로 같은 네트워크 안에서도 사용자마다 접속을 허용하거나 거부하는 예제를 소개했습니다. 보안 그룹과 무엇이 다른지, AWS 예제가 전제하는 pg_tle 버전과 켜는 법, 규칙 때문에 접속이 막히는 경우와 대비책을 정리합니다."
-last_modified_at: 2026-12-08
+last_modified_at: 2026-12-09
 permalink: /news/:title/
 image: /assets/img/og/pg-tle-clientauth-access-control.png
 ---

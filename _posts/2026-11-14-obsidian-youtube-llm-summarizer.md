@@ -1,5 +1,5 @@
 ---
-date: 2026-11-14 00:00:00 +0900
+date: 2026-11-14 17:41:18 +0900
 title: "유튜브 자막을 공부 노트로 바꾸는 옵시디언 플러그인 ‘YouTube LLM Summarizer’"
 category: products
 subcategory: 옵시디언 플러그인
