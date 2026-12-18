@@ -1,5 +1,5 @@
 ---
-date: 2026-12-18 13:00:00 +0900
+date: 2026-12-18 22:50:16 +0900
 title: "Graph RAG의 지식은 어떻게 저장할까: 그래프 DB 모델링, Cypher, 온톨로지"
 category: ai/ml
 excerpt: "Graph RAG가 쓰는 지식 그래프를 저장하는 쪽을 정리합니다. 벡터 검색만으로 관계를 묻는 질문이 어려운 이유, 노드·관계·속성으로 이루어진 속성 그래프와 Cypher, 무엇을 노드로 둘지 정하는 모델링 절차, RDF·OWL·SHACL로 개념을 정의하는 온톨로지, Neo4j·Amazon Neptune·ArangoDB의 특징을 각 제품과 W3C의 공식 문서에 근거해 다룹니다. Cypher·RDF·AQL은 직접 실행한 작은 예제로 보여 줍니다."

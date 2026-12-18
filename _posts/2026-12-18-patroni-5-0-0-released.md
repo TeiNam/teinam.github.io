@@ -1,10 +1,10 @@
 ---
-date: 2026-12-18 18:00:00 +0900
+date: 2026-12-18 22:11:34 +0900
 title: "Patroni 5.0.0, 여러 사이트에 걸친 PostgreSQL 클러스터를 위한 사이트 인식 모드 추가하고 strict 동기 모드 바꿔"
 category: news
 subcategory: new release
 excerpt: "PostgreSQL 고가용성 도구 Patroni가 12월 16일 메이저 버전 5.0.0을 냈습니다. 멤버마다 사이트를 정해 두면 복제본 생성·자동 페일오버·스위치오버·동기 스탠바이 선택에 사이트를 반영하는 사이트 인식 모드가 들어왔습니다. strict 동기 모드는 더 이상 '*'로 물러서지 않아 pg_receivewal --synchronous 같은 외부 수신자가 커밋을 풀어 주지 못합니다. 무엇이 새로 됐고 업그레이드 전에 무엇을 봐야 하는지 정리합니다."
-last_modified_at: 2026-12-18 18:00:00 +0900
+last_modified_at: 2026-12-18 22:11:34 +0900
 permalink: /news/:title/
 image: /assets/img/og/patroni-5-0-0-released.png
 ---

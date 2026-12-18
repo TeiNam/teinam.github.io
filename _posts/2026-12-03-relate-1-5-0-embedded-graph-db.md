@@ -1,5 +1,5 @@
 ---
-date: 2026-12-03 00:30:00 +0900
+date: 2026-12-03 00:56:36 +0900
 title: "Neo4j의 임베디드 그래프 DB ‘relate’ 1.5.0, 서버 없이 에이전트가 Cypher로 질의"
 category: news
 subcategory: new release

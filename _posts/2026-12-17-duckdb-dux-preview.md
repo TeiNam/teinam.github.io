@@ -1,10 +1,10 @@
 ---
-date: 2026-12-17 09:40:00 +0900
+date: 2026-12-17 11:05:31 +0900
 title: "DuckDB, 로컬 AI와 SQL 편집기를 한 창에 묶은 데스크톱 앱 dux 프리뷰 공개"
 category: news
 subcategory: new release
 excerpt: "DuckDB가 12월 16일 macOS·Windows용 데스크톱 앱 dux를 프리뷰로 공개했습니다. 노트북에서 도는 언어 모델에 자연어로 묻고 답을 DuckDB 쿼리로 받는 Ask, 입력하는 동안 결과를 보여 주는 SQL 편집기, DuckDB 명령줄 클라이언트가 한 창의 세 모드입니다. 모델이 쓰는 쿼리는 읽기 전용 트랜잭션에서 돌고 데이터를 바꾸는 문장은 제안만 합니다. 무엇이 들어 있고 무엇이 필요한지, 블로그 글과 README가 다르게 적은 메모리 조건까지 정리합니다."
-last_modified_at: 2026-12-17 09:40:00 +0900
+last_modified_at: 2026-12-17 11:05:31 +0900
 permalink: /news/:title/
 image: /assets/img/og/duckdb-dux-preview.png
 ---

@@ -1,5 +1,5 @@
 ---
-date: 2026-12-18 11:40:00 +0900
+date: 2026-12-18 13:36:51 +0900
 title: "Modular RAG는 어떻게 조립할까: 모듈과 연산자, 라우팅·스케줄링·융합, 흐름 패턴"
 category: ai/ml
 excerpt: "Modular RAG를 실제로 조립하는 관점에서 정리합니다. 여섯 모듈에 들어가는 연산자, 질문을 흐름에 배정하는 라우팅, 검색을 더 할지 정하는 스케줄링, 여러 갈래의 결과를 합치는 융합을 RRR·REPLUG·FLARE·Self-RAG·Adaptive-RAG·CRAG 논문에 근거해 손으로 계산하는 작은 예제와 함께 다루고, LangGraph로 라우팅과 반복 검색을 짜 봅니다."

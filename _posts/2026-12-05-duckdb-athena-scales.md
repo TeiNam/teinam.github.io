@@ -1,5 +1,5 @@
 ---
-date: 2026-12-05 02:15:00 +0900
+date: 2026-12-05 02:42:24 +0900
 title: "Amazon Athena에 DuckDB 엔진 프리뷰, 한 쿼리를 여러 대에 나누는 DuckDB Scales 첫 공개"
 category: news
 subcategory: new release

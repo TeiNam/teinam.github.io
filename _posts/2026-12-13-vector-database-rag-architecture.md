@@ -1,5 +1,5 @@
 ---
-date: 2026-12-13 00:00:00 +0900
+date: 2026-12-13 15:52:02 +0900
 title: "RAG는 어떻게 발전했을까: 기본 RAG에서 Advanced·Modular RAG, GraphRAG까지"
 category: ai/ml
 excerpt: "RAG가 LLM의 무엇을 보완하는지, 기본 RAG가 색인·검색·생성을 어떻게 잇는지, 그 구조가 어디서 한계에 부딪히는지를 정리합니다. 검색 앞뒤를 다듬는 Advanced RAG, 흐름을 모듈로 나눠 분기·반복하는 Modular RAG, 코퍼스 전체를 묻는 질문을 위한 GraphRAG를 논문과 공식 문서에 근거해 작은 예제와 함께 다룹니다."

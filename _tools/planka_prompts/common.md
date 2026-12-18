@@ -1,5 +1,5 @@
 ## 공통 형식
-- `date` 는 지금 시각보다 앞선 시각으로 정하고(미래 시각이면 Jekyll 이 빌드에서 뺀다), `_posts/` 에 같은 날·같은 시각 글이 있으면 피한다.
+- `date` 는 지금 시각보다 앞선 시각으로 정한다(미래 시각이면 Jekyll 이 빌드에서 뺀다). 블로그 목록은 `date` 순이라, 머지할 때 1단계에서 올리는 시각으로 다시 맞춘다.
 - 합니다체. 독자는 전공 대학생·주니어 개발자. 첫 등장 용어는 짧게 푼다. 각주 `[^id]`, 참고 자료 절에 URL·게시일/조회일.
 
 ## 반드시 먼저 읽을 것 (이 프로젝트의 메모리 — 워크트리 경로가 달라 자동으로 안 뜬다)
@@ -22,7 +22,7 @@ accuracy-first-then-readability, posts-written-for-junior-developers, published-
 ## 검수와 머지
 - 글이 끝나면 로컬 URL(`http://127.0.0.1:$port/<news|writing|products>/<slug>/`), 근거 자료와 카드 내용이 다르게 말한 점, 남은 확인 사항을 한국어로 보고하고 검수를 요청한다.
 - 검수 요청 뒤 사용자가 **"PR 머지"(또는 "머지")라고 하면 검수가 끝났다는 뜻이다.** 다시 묻지 않고 아래를 한 번에 끝낸다. 그 말이 있기 전에는 커밋하지 않는다(수정 요청이면 고치고 다시 검수를 요청한다).
-  1. 커밋 → 최신 main 으로 rebase → 푸시(브랜치는 이미 `$branch` 다)
+  1. front matter `date` 를 지금 시각으로 바꾼다(`date '+%Y-%m-%d %H:%M:%S +0900'` 값). `last_modified_at` 이 그보다 이르면 같은 값으로 맞춘다. 글이 두 편 이상이면 앞 편을 1분씩 이르게 둔다. 그다음 커밋 → 최신 main 으로 rebase → 푸시(브랜치는 이미 `$branch` 다)
   2. PR 생성 — 본문에 `Closes TeiNam/teinam.github.io#$issue`, 그리고 아래 링크드인 소개글 댓글
   3. squash 머지(`gh pr merge --squash --delete-branch`)
   4. 이 워크트리의 `_workspace/` 를 메인 체크아웃으로 복사: `mkdir -p /Users/teinam/orca/projects/teinam.github.io/_workspace/$name && cp -R _workspace/. /Users/teinam/orca/projects/teinam.github.io/_workspace/$name/` (gitignore 라 워크트리와 함께 사라진다 — 감사 기록·근거 사본 보존)

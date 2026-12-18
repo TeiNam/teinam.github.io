@@ -1,10 +1,10 @@
 ---
-date: 2026-12-18 11:00:00 +0900
+date: 2026-12-18 13:56:36 +0900
 title: "Amazon Aurora, 여러 DB 클러스터를 한 묶음으로 운영하는 데이터베이스 클러스터 그룹 PostgreSQL 프리뷰 공개"
 category: news
 subcategory: new release
 excerpt: "AWS가 12월 17일 Aurora PostgreSQL용 데이터베이스 클러스터 그룹을 프리뷰로 공개했습니다. Aurora MySQL 프리뷰는 12월 2일에 먼저 나왔습니다. 여러 Aurora DB 클러스터를 그룹으로 묶어 웨이브 업그레이드와 같은 시점 복구를 함께 하고, 원하면 엔드포인트 하나로 요청을 데이터가 있는 클러스터에 보내고, 함께 있어야 할 데이터 묶음을 다른 클러스터로 온라인 이동합니다. 무엇이 되고 무엇이 아직 안 되는지, 블로그 글과 사용자 가이드가 다르게 적은 조건까지 정리합니다."
-last_modified_at: 2026-12-18 11:00:00 +0900
+last_modified_at: 2026-12-18 13:56:36 +0900
 permalink: /news/:title/
 image: /assets/img/og/aurora-database-cluster-groups-preview.png
 ---

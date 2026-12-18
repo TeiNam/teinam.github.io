@@ -1,5 +1,5 @@
 ---
-date: 2026-12-05 01:00:00 +0900
+date: 2026-12-05 02:12:28 +0900
 title: "ClickHouse 26.11, 리눅스 바이너리 정적 링크와 비용 기반 JOIN 순서 최적화 기본 적용"
 category: news
 subcategory: new release

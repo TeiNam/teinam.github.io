@@ -1,10 +1,10 @@
 ---
-date: 2026-12-18 12:00:00 +0900
+date: 2026-12-18 12:59:00 +0900
 title: "PgBouncer 1.26.2, 비밀번호 'md5'로 로그인되는 인증 우회 등 CVE 10건 수정"
 category: news
 subcategory: security
 excerpt: "PostgreSQL 커넥션 풀러 PgBouncer가 12월 15일 1.26.2를 내고 CVE 10건을 고쳤습니다. auth_query가 비밀번호로 NULL을 돌려주는 롤에 문자열 md5로 로그인할 수 있던 버그는 1.6.0부터 1.26.1까지 영향을 줍니다. 인증 우회 세 건, 다른 사용자 권한으로 SQL이 실행될 수 있는 두 건, 메모리 오류·서비스 거부 다섯 건이 들어 있습니다. 무엇이 고쳐졌고 누가 영향을 받는지, 지금 확인할 것을 정리합니다."
-last_modified_at: 2026-12-18 12:00:00 +0900
+last_modified_at: 2026-12-18 12:59:00 +0900
 permalink: /news/:title/
 image: /assets/img/og/pgbouncer-1-26-2-security.png
 ---

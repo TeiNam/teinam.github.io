@@ -1,5 +1,5 @@
 ---
-date: 2026-11-06 00:00:00 +0900
+date: 2026-11-06 00:19:46 +0900
 title: "AI가 마음대로 정하던 DB 설계를 붙잡는 Claude Code·Codex 플러그인 ‘easy-rdbms’"
 category: products
 subcategory: 개발 도구

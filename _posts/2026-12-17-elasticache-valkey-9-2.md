@@ -1,10 +1,10 @@
 ---
-date: 2026-12-17 09:30:00 +0900
+date: 2026-12-17 11:04:55 +0900
 title: "Amazon ElastiCache가 Valkey 9.2 지원, 핫 키 탐지와 FT.HYBRID를 엔진 명령으로"
 category: news
 subcategory: new release
 excerpt: "AWS가 12월 16일 Amazon ElastiCache에서 Valkey 9.2를 쓸 수 있다고 밝혔습니다. 서버가 직접 핫 키를 찾는 HOTKEYS 명령, 경로의 가장 긴 접두어를 찾는 Path Hash 자료형, 텍스트 검색과 벡터 검색 순위를 합치는 Valkey Search 1.3의 FT.HYBRID, 조건부 명령이 들어왔고 큰 정렬 집합은 B+ 트리로 바뀌어 메모리를 덜 씁니다. 바뀐 내용과 올리기 전에 확인할 것을 정리합니다."
-last_modified_at: 2026-12-17 09:30:00 +0900
+last_modified_at: 2026-12-17 11:04:55 +0900
 permalink: /news/:title/
 image: /assets/img/og/elasticache-valkey-9-2.png
 ---
