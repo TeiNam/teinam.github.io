@@ -1,0 +1,39 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "라우팅 엔드포인트와 데이터 이동이 멤버 클러스터를 잇는 방식",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/aurora-cluster-groups-routing.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "frontend": {"label": "애플리케이션", "visible": true},
+        "cloud": {"label": "AWS가 관리하는 라우팅", "visible": true},
+        "database": {"label": "멤버 클러스터", "visible": true},
+        "backend": {"label": "데이터 이동 작업", "visible": true}
+      }
+    }
+  },
+  "lanes": [
+    {"id": "route_lane", "label": "라우팅 경로"},
+    {"id": "member_lane", "label": "멤버 클러스터"},
+    {"id": "move_lane", "label": "데이터 이동"}
+  ],
+  "mainPath": ["app", "endpoint", "router", "cluster_a"],
+  "nodes": [
+    {"id": "app", "lane": "route_lane", "col": 0, "type": "frontend", "label": "애플리케이션", "sublabel": "라우팅 엔드포인트로 접속", "width": 150, "icon": "person"},
+    {"id": "endpoint", "lane": "route_lane", "col": 1, "type": "cloud", "label": "라우팅 엔드포인트", "sublabel": "라이터 엔드포인트", "width": 150},
+    {"id": "router", "lane": "route_lane", "col": 2, "type": "cloud", "label": "라우팅 계층", "sublabel": "매핑·라우팅 함수로 대상 결정", "width": 150},
+    {"id": "cluster_a", "lane": "member_lane", "col": 3, "type": "database", "label": "멤버 클러스터 A", "sublabel": "라이터에서 실행", "width": 150},
+    {"id": "mover", "lane": "move_lane", "col": 3, "type": "backend", "label": "데이터 이동 작업", "sublabel": "콜로케이션 하나씩", "width": 150},
+    {"id": "cluster_b", "lane": "member_lane", "col": 4, "type": "database", "label": "멤버 클러스터 B", "sublabel": "이동 대상", "width": 150}
+  ],
+  "edges": [
+    {"from": "app", "to": "endpoint", "variant": "emphasis"},
+    {"from": "endpoint", "to": "router", "variant": "emphasis"},
+    {"from": "router", "to": "cluster_a", "variant": "emphasis", "label": "문장·트랜잭션 하나는 한 클러스터로"},
+    {"from": "cluster_a", "to": "mover", "label": "시딩·CDC 복제"},
+    {"from": "mover", "to": "cluster_b", "label": "컷오버로 소유권 이전"}
+  ]
+}
