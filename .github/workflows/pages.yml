@@ -1,6 +1,6 @@
 # GitHub Pages 배포. 빌드 직전에 공유 카드가 없는 포스트만 카드를 만들어 함께 올린다.
 # 카드와 image: 줄은 러너 안에서만 생기고 저장소에는 커밋되지 않는다 — 머지 순서와
-# 상관없이 배포본에는 항상 카드가 붙는다. 빌드는 legacy 와 같은 github-pages gem 이다.
+# 상관없이 배포본에는 항상 카드가 붙는다. 빌드는 Gemfile 의 github-pages gem 으로 한다.
 name: Pages
 
 on:
@@ -43,10 +43,21 @@ jobs:
           fi
           OG_BROWSER="$browser" node _tools/og-cards.mjs
 
-      - uses: actions/jekyll-build-pages@44a6e6beabd48582f863aeeb6cb2151cc1716697 # v1.0.13
+      # actions/jekyll-build-pages(v1.0.13)는 github-pages 232 에 고정돼 보안 수정이 든 233 을 못 쓴다.
+      # 그래서 Gemfile 의 github-pages 로 액션과 같은 명령·환경 변수를 써서 직접 빌드한다
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
-          source: ./
-          destination: ./_site
+          ruby-version: "3.3"
+          bundler-cache: true
+
+      - name: Build with github-pages
+        env:
+          JEKYLL_ENV: production
+          JEKYLL_GITHUB_TOKEN: ${{ github.token }}
+          PAGES_REPO_NWO: ${{ github.repository }}
+          JEKYLL_BUILD_REVISION: ${{ github.sha }}
+          PAGES_API_URL: ${{ github.api_url }}
+        run: bundle exec github-pages build --source ./ --destination ./_site
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
 
