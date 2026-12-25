@@ -37,5 +37,5 @@ accuracy-first-then-readability, posts-written-for-junior-developers, published-
 - 워크트리 제거는 `_tools/planka_flow.py` 가 카드가 Done 으로 간 뒤 한다. 직접 지우지 않는다(`orca worktree rm` 을 부르지 않는다).
 
 ## 하지 말 것
-- 다른 글·다이어그램, `.archify/`, `.github/workflows/linkedin.yml`, `_tools/linkedin_post.py` 는 건드리지 않는다.
+- 다른 글·다이어그램, `.archify/` 는 건드리지 않는다.
 - 비밀값은 출력하지 않는다.
