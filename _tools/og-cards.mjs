@@ -1,5 +1,5 @@
 // 포스트별 공유 카드(1200x630 PNG)를 만들고 프런트매터에 image: 를 넣는다.
-// image: 가 없는 글만 처리한다(--force 면 전부 다시).
+// image: 가 없거나, image: 가 가리키는 카드 파일이 없는 글만 처리한다(--force 면 전부 다시).
 // 배포 워크플로(.github/workflows/pages.yml)가 Jekyll 빌드 직전에 돌리므로 새 글은
 // 따로 돌리지 않아도 카드가 붙는다. CI 에서 만든 카드와 image: 줄은 러너 안에서만
 // 쓰이고 커밋되지 않는다. 로컬에서 미리 보거나 카드를 커밋해 두려면 직접 돌린다.
@@ -49,9 +49,13 @@ function parsePost(file) {
     return v ? v[1].trim().replace(/^["']|["']$/g, '') : '';
   };
   const category = get('category') || 'writing';
-  return { src, fm: m[1], title: get('title'), category, date: get('date').slice(0, 10), hasImage: /^image:/m.test(m[1]),
+  return { src, fm: m[1], title: get('title'), category, date: get('date').slice(0, 10), hasImage: /^image:/m.test(m[1]), image: get('image'),
     photo: photoOf(category, get('thumbnail'), src.slice(m[0].length)) };
 }
+
+// image: 줄만 커밋되고 카드 PNG 가 빠지면 공유 이미지가 404 가 되므로 파일까지 확인한다
+const needsCard = ({ hasImage, image }) =>
+  !hasImage || (image.startsWith('/assets/img/og/') && !existsSync(join(ROOT, image)));
 
 // 목록 썸네일(post-thumb.html)과 같은 규칙: thumbnail, 없으면 본문 첫 이미지(코드 블록 밖). thumbnail: false 면 없음
 function photoOf(category, thumbnail, body) {
@@ -101,6 +105,9 @@ if (args.includes('--self-test')) {
   assert.equal(photoOf('products', 'false', '![x](/b.png)'), '');
   assert.equal(photoOf('mysql', '', '![x](/b.png)'), '');
   assert.ok(!cardHtml({ title: 't', category: 'mysql', date: '2026-01-01', photo: '' }).includes('class="photo"'));
+  assert.ok(needsCard({ hasImage: false, image: '' }));
+  assert.ok(needsCard({ hasImage: true, image: '/assets/img/og/__missing__.png' }));
+  assert.ok(!needsCard({ hasImage: true, image: '/assets/img/custom.png' }));
   console.log('self-test ok');
   process.exit(0);
 }
@@ -145,7 +152,7 @@ async function render(browser, post, outFile) {
 }
 
 const files = readdirSync(join(ROOT, '_posts')).filter((f) => f.endsWith('.md') && (!only.length || only.includes(f)));
-const todo = files.map((f) => ({ f, path: join(ROOT, '_posts', f), ...parsePost(join(ROOT, '_posts', f)) })).filter((p) => force || !p.hasImage);
+const todo = files.map((f) => ({ f, path: join(ROOT, '_posts', f), ...parsePost(join(ROOT, '_posts', f)) })).filter((p) => force || needsCard(p));
 if (!todo.length) { console.log('새로 만들 카드가 없습니다'); process.exit(0); }
 
 mkdirSync(OUT_DIR, { recursive: true });
