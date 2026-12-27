@@ -1,0 +1,135 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "노래에서 벨소리까지",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": "_workspace/diagrams/ringmabell-flow.html"
+  },
+  "lanes": [
+    {
+      "id": "app",
+      "label": "맥의 RingMaBell"
+    },
+    {
+      "id": "phone",
+      "label": "저장한 뒤"
+    }
+  ],
+  "mainPath": [
+    "open",
+    "pick",
+    "prev",
+    "make",
+    "save"
+  ],
+  "nodes": [
+    {
+      "id": "open",
+      "lane": "app",
+      "col": 0,
+      "type": "external",
+      "icon": "none",
+      "label": "노래 넣기",
+      "sublabel": "mp3, m4a, wav …"
+    },
+    {
+      "id": "pick",
+      "lane": "app",
+      "col": 1,
+      "type": "frontend",
+      "icon": "none",
+      "label": "구간 고르기",
+      "sublabel": "최대 40초"
+    },
+    {
+      "id": "prev",
+      "lane": "app",
+      "col": 2,
+      "type": "frontend",
+      "icon": "decision",
+      "label": "미리듣기",
+      "sublabel": "페이드까지 적용"
+    },
+    {
+      "id": "make",
+      "lane": "app",
+      "col": 3,
+      "type": "backend",
+      "icon": "none",
+      "label": "벨소리 만들기",
+      "sublabel": ".m4r 파일 생성"
+    },
+    {
+      "id": "save",
+      "lane": "phone",
+      "col": 3,
+      "type": "external",
+      "icon": "none",
+      "label": "파일 저장",
+      "sublabel": "끌기 또는 ⌘S"
+    },
+    {
+      "id": "sync",
+      "lane": "phone",
+      "col": 2,
+      "type": "external",
+      "icon": "none",
+      "label": "아이폰에 놓기",
+      "sublabel": "Finder 창에서"
+    },
+    {
+      "id": "set",
+      "lane": "phone",
+      "col": 1,
+      "type": "backend",
+      "icon": "success",
+      "label": "벨소리로 선택",
+      "sublabel": "사운드 및 햅틱"
+    }
+  ],
+  "edges": [
+    {
+      "id": "open_pick",
+      "from": "open",
+      "to": "pick"
+    },
+    {
+      "id": "pick_prev",
+      "from": "pick",
+      "to": "prev"
+    },
+    {
+      "id": "prev_make",
+      "from": "prev",
+      "to": "make",
+      "label": "마음에 듦"
+    },
+    {
+      "id": "prev_pick",
+      "from": "prev",
+      "to": "pick",
+      "label": "다시 고르기",
+      "role": "return",
+      "variant": "dashed"
+    },
+    {
+      "id": "make_save",
+      "from": "make",
+      "to": "save"
+    },
+    {
+      "id": "save_sync",
+      "from": "save",
+      "to": "sync"
+    },
+    {
+      "id": "sync_set",
+      "from": "sync",
+      "to": "set"
+    }
+  ]
+}

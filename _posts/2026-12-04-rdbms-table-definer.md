@@ -11,7 +11,7 @@ image: /assets/img/og/rdbms-table-definer.png
 
 운영 중인 DB의 테이블 정의서를 만들어 달라는 요청은 잊을 만하면 옵니다. 감사 대응, 신규 입사자 온보딩, 다른 팀과의 연동 협의, 마이그레이션 전 현황 파악 때마다 테이블·컬럼·인덱스·제약 조건을 정리한 문서가 필요합니다. 손으로 옮긴 문서는 다음 스키마 변경 때 다시 실제 DB와 어긋납니다. RDBMS Table Definer는 MySQL·PostgreSQL에 접속해 이 정의서를 Excel(.xlsx), Markdown(.md), SQL(.sql) 파일로 뽑아 주는 도구입니다.
 
-도구는 두 가지 모양으로 씁니다. 터미널과 자동화에는 CLI `td-export`를, 여러 DB의 정의서를 자주 만드는 사람에게는 접속 목록을 저장해 두고 버튼으로 실행하는 데스크톱 앱 Table Definer(베타)를 씁니다. 코드는 [GitHub](https://github.com/TeiNam/rdbms-table-definer)에 MIT 라이선스로 공개했고, 이 글은 0.1.65(2026년 12월 27일 릴리스) 기준입니다. 저장소 이름은 예전 `table-define-exporter`에서 `rdbms-table-definer`로 바뀌었습니다.
+도구는 CLI와 데스크톱 앱 두 가지입니다. 터미널과 자동화에는 CLI `td-export`를 씁니다. 여러 DB의 정의서를 자주 만드는 사람은 데스크톱 앱 Table Definer(베타)에 접속 목록을 저장해 두고 버튼으로 실행하면 됩니다. 코드는 [GitHub](https://github.com/TeiNam/rdbms-table-definer)에 MIT 라이선스로 공개했고, 이 글은 0.1.65(2026년 12월 27일 릴리스) 기준입니다. 저장소 이름은 예전 `table-define-exporter`에서 `rdbms-table-definer`로 바뀌었습니다.
 
 이 프로젝트는 [sizzlei/TD-EXPORT](https://github.com/sizzlei/TD-EXPORT)(Go)를 원작자의 허락을 받아 Rust로 다시 구현하고 기능을 더한 포트입니다. 원본의 출력 형식은 가능한 한 바이트 단위로 맞췄습니다.
 
@@ -134,7 +134,7 @@ TLS 기본값 `prefer`는 서버가 지원하면 TLS로 접속하되 인증서�
 
 ## 실제로 뽑아 보면
 
-MySQL 8.4 컨테이너에 고객·주문 테이블 두 개를 만들고 0.1.65 CLI로 뽑아 봤습니다. `--target-db shop`으로 스키마를 고르고, 출력 형식만 바꿔 세 번 실행했습니다. 아래 로그는 끝부분입니다.
+MySQL 8.4 컨테이너에 고객·주문 테이블 두 개를 만들고 0.1.65 CLI로 뽑아 봤습니다. `--target-db shop`으로 스키마를 고르고, 출력 형식만 바꿔 세 번 실행했습니다. 아래는 실행 로그의 끝부분입니다.
 
 ```bash
 TD_EXPORT_PASSWORD=*** ./td-export --db-type mysql --output markdown \
@@ -259,4 +259,4 @@ sizzlei님의 TD-EXPORT는 테이블 정의서를 명령 하나로 뽑아 주는
 
 그런데 CLI만으로 쓰다 보니 제약이 많았습니다. 접속할 DB가 늘어날수록 매번 플래그를 다시 채워야 했고, bastion을 거치는 환경에서는 터널을 따로 열어 두고 실행해야 해서 번거로웠습니다. 그래서 접속 목록을 저장해 두고 계속 관리할 수 있도록 GUI를 붙였습니다. 그렇게 나온 것이 데스크톱 앱 Table Definer이고, SSH 터널도 앱이 실행할 때마다 알아서 열고 닫게 했습니다.
 
-이렇게 뽑은 스키마 정의를 버전으로 관리하고 비교하는 도구도 따로 만들었습니다. 두 버전의 차이와 그 변경을 적용하고 되돌리는 DDL을 만드는 [Database Diff](/products/database-diff/)입니다.
+이렇게 뽑은 스키마 정의를 버전으로 관리하고 비교하는 도구 [Database Diff](/products/database-diff/)도 따로 만들었습니다. 두 버전의 차이와 그 변경을 적용하고 되돌리는 DDL을 만들어 줍니다.
