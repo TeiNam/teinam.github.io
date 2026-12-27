@@ -5,7 +5,7 @@
 #
 # body 의 숫자는 손으로 갱신한다. Liquid 로 세면 docs 는 가이드 하위 쪽까지,
 # career 는 AWS LP 16쪽까지 같이 잡혀 실제 문서 수와 어긋난다.
-# 기준 (2026-09-20): docs 문서 8편 · career 27쪽 · work 저장소 9개
+# 기준: docs 문서 8편 · career 27쪽 (2026-09-20) · work 저장소 20개 (2026-12-28)
 
 - label: Docs
   title: 기준 문서
@@ -19,5 +19,5 @@
 
 - label: Work
   title: 만든 것
-  body: 데이터베이스 설계·모니터링·비용 산정을 다루는 오픈소스 도구 9개와 다뤄 온 것.
+  body: 데이터베이스 도구부터 AI 앱까지, GitHub에 공개한 프로젝트 20개와 다뤄 온 것.
   url: /work/

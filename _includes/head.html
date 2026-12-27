@@ -14,7 +14,8 @@
 <meta name="naver-site-verification" content="8457f92d7bb3988689e333b45d430ef6d8ab42c4">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{%- comment %} 빌드 시각을 붙여, 배포 직후에 브라우저가 저장해 둔 예전 CSS 를 쓰지 않게 한다 {% endcomment %}
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {%- comment %} 파비콘 번들. .ico 는 sizes="any" 폴백, 나머지는 브라우저가 크기별로 고른다.
      번들이 루트 경로를 전제로 만들어져서 site.webmanifest 와 함께 루트에 둔다 {% endcomment %}
 <link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="any">
