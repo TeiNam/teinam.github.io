@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Claude Code 하네스로 일하는 순서",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": "_workspace/diagrams/claude-harness-flow.html"
+  },
+  "lanes": [
+    {
+      "id": "me",
+      "label": "나"
+    },
+    {
+      "id": "claude",
+      "label": "Claude Code"
+    },
+    {
+      "id": "check",
+      "label": "점검"
+    }
+  ],
+  "mainPath": [
+    "ask",
+    "plan",
+    "approve",
+    "build",
+    "review",
+    "guard",
+    "ship",
+    "learn"
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "lane": "me",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "작업 요청",
+      "sublabel": "/plan"
+    },
+    {
+      "id": "plan",
+      "lane": "claude",
+      "col": 0,
+      "type": "backend",
+      "icon": "calendar",
+      "label": "계획",
+      "sublabel": "단계와 위험 정리"
+    },
+    {
+      "id": "approve",
+      "lane": "me",
+      "col": 1,
+      "type": "external",
+      "icon": "decision",
+      "label": "계획 승인",
+      "sublabel": "승인 전엔 수정 없음"
+    },
+    {
+      "id": "build",
+      "lane": "claude",
+      "col": 1,
+      "type": "backend",
+      "icon": "active",
+      "label": "구현",
+      "sublabel": "맞는 스킬과 규칙 적용"
+    },
+    {
+      "id": "review",
+      "lane": "check",
+      "col": 1,
+      "type": "security",
+      "icon": "security",
+      "label": "교차 리뷰",
+      "sublabel": "Claude와 Codex가 따로"
+    },
+    {
+      "id": "guard",
+      "lane": "check",
+      "col": 2,
+      "type": "security",
+      "icon": "stop",
+      "label": "git 검사",
+      "sublabel": "우회 차단, main은 확인"
+    },
+    {
+      "id": "ship",
+      "lane": "claude",
+      "col": 2,
+      "type": "backend",
+      "icon": "success",
+      "label": "PR과 머지",
+      "sublabel": "브랜치에서 시작"
+    },
+    {
+      "id": "learn",
+      "lane": "me",
+      "col": 2,
+      "type": "database",
+      "icon": "flag",
+      "label": "교훈 저장",
+      "sublabel": "/lessons, 확인 후 기록"
+    },
+    {
+      "id": "fix",
+      "lane": "check",
+      "col": 0,
+      "type": "security",
+      "icon": "waiting",
+      "label": "지적 수정",
+      "sublabel": "고친 뒤 다시 검토"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "ask",
+      "to": "plan",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "plan",
+      "to": "approve",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "approve",
+      "to": "build",
+      "label": "승인",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "build",
+      "to": "review",
+      "label": "변경 검토",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e5",
+      "from": "review",
+      "to": "fix",
+      "label": "지적",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "e6",
+      "from": "review",
+      "to": "guard",
+      "label": "통과",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e7",
+      "from": "guard",
+      "to": "ship",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e8",
+      "from": "ship",
+      "to": "learn",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e9",
+      "from": "fix",
+      "to": "build",
+      "variant": "security",
+      "role": "branch"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "PDF에서 Guitar Pro 파일까지",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    },
+    "output": "_workspace/diagrams/pdf-to-gp-flow.html"
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "기본 변환"
+    },
+    {
+      "id": "ai",
+      "label": "--ai를 붙였을 때"
+    }
+  ],
+  "mainPath": [
+    "pdf",
+    "extract",
+    "build",
+    "check"
+  ],
+  "nodes": [
+    {
+      "id": "pdf",
+      "lane": "main",
+      "col": 0,
+      "type": "external",
+      "icon": "person",
+      "label": "악보 PDF",
+      "sublabel": "글자와 벡터 선"
+    },
+    {
+      "id": "extract",
+      "lane": "main",
+      "col": 1,
+      "type": "backend",
+      "icon": "active",
+      "label": "추출",
+      "sublabel": "음·리듬·코드·가사"
+    },
+    {
+      "id": "build",
+      "lane": "main",
+      "col": 2,
+      "type": "backend",
+      "icon": "active",
+      "label": "GP5 조립",
+      "sublabel": "트랙과 마디"
+    },
+    {
+      "id": "check",
+      "lane": "main",
+      "col": 3,
+      "type": "external",
+      "icon": "person",
+      "label": "사람이 확인",
+      "sublabel": "경고 난 마디"
+    },
+    {
+      "id": "suggest",
+      "lane": "ai",
+      "col": 1,
+      "type": "cloud",
+      "icon": "cloud",
+      "label": "AI 제안",
+      "sublabel": "연주법·가사·코드"
+    },
+    {
+      "id": "verify",
+      "lane": "ai",
+      "col": 2,
+      "type": "security",
+      "icon": "success",
+      "label": "검증",
+      "sublabel": "통과한 것만 반영"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "pdf",
+      "to": "extract",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "extract",
+      "to": "build",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "build",
+      "to": "check",
+      "label": ".gp5",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "extract",
+      "to": "suggest",
+      "label": "텍스트만",
+      "role": "branch"
+    },
+    {
+      "id": "e5",
+      "from": "suggest",
+      "to": "verify"
+    },
+    {
+      "id": "e6",
+      "from": "verify",
+      "to": "build",
+      "role": "branch"
+    }
+  ]
+}

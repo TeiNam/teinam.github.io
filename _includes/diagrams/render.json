@@ -72,5 +72,9 @@
   "aurora-cluster-groups-routing": {"pitch": 190},
   "ops-property-graph": {"pitch": 258},
   "graphrag-indexing-pipeline": {"pitch": 145},
-  "vector-graph-retrieval": {"pitch": 152}
+  "vector-graph-retrieval": {"pitch": 152},
+  "ringmabell-flow": {"pitch": 272},
+  "kiro-harness-flow": {"pitch": 185.5},
+  "claude-harness-flow": {"pitch": 408},
+  "pdf-to-gp-flow": {"pitch": 272}
 }
