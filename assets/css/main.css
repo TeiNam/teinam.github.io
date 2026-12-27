@@ -557,6 +557,16 @@ p { text-wrap: pretty; }
 .page-body > * { max-width: 52rem; min-width: 0; }
 .page-body > table, .page-body > .table-scroll, .page-body > figure,
 .page-body > .highlighter-rouge, .page-body > [class*="language-"] { max-width: 100%; }
+/* front matter 에 side_ad: true 를 적은 페이지(work)는 오른쪽 빈 공간에 300×600 광고를 둔다.
+   1280px 보다 좁으면 표가 짓눌리므로 레일을 숨기고 표를 원래 폭으로 둔다. */
+.page-grid > .side-rail { display: none; }
+@media (min-width: 1280px) {
+  .page-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px; padding-right: 48px; }
+  .page-grid > .page-body { padding-right: 0; }
+  /* work 의 첫 h3(데이터베이스)와 라벨을 같은 줄에 둔다. 그 위의 문단이 늘거나 줄면 다시 잰다 */
+  .page-grid > .side-rail { display: flex; margin-top: 325px; }
+  .page-grid .col-table { width: 100%; }
+}
 
 /* archive */
 .archive-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; padding: 44px 48px 22px; border-bottom: 1px solid var(--line); }

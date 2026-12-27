@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
+{%- if page.side_ad %}
+<div class="page-grid">
+{%- endif %}
 <div class="page-body prose">
   <h1>{{ page.title }}</h1>
   {%- if page.subtitle %}<p class="lede">{{ page.subtitle }}</p>{% endif %}
@@ -8,3 +11,9 @@ layout: default
 
   {% include ad.html slot=site.adsense.docs variant="page" format="horizontal" %}
 </div>
+{%- if page.side_ad %}
+  <aside class="side-rail">
+    {% include ad.html slot=site.adsense.sidebar variant="sidebar" width=300 height=600 %}
+  </aside>
+</div>
+{%- endif %}
