@@ -69,7 +69,7 @@ layout: default
     <a class="post-card feed-item" href="{{ post.url | relative_url }}" data-category="{{ post[cat_key] }}">
       <span class="accent feed-label">{{ post[cat_key] }}</span>
       <strong>{{ post.title }}</strong>
-      <span class="card-excerpt">{{ post.excerpt | strip_html | truncate: 200 }}</span>
+      <span class="card-excerpt">{{ post.excerpt | strip_html }}</span>
       <span class="mono dim card-read">{{ post.content | number_of_words | divided_by: 500 | plus: 1 }} MIN</span>
     </a>
   {%- if forloop.last %}
