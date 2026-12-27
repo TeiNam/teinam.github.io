@@ -197,6 +197,4 @@ gh attestation verify main.js --repo TeiNam/obsidian-youtube-llm-summarizer
 
 ## 생각: 유튜브를 저장해 두고 다시 보려고 만들었습니다
 
-여기서부터는 플러그인을 만든 사람으로서 하는 개인적인 이야기입니다.
-
 YouTube LLM Summarizer는 유튜브를 저장해서 다시 보고, 내용을 알기 쉽게 정리해 두기 위해서 만들었습니다. 만들어진 노트에는 영상이 함께 들어 있어서 요약을 읽다가 그 자리에서 영상을 다시 볼 수 있습니다.

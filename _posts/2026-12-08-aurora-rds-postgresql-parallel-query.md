@@ -190,8 +190,6 @@ AWS는 연결 풀을 쓸 때 `total_auth_attempts`를 가능한 한 0에 가깝�
 
 ## 생각: Aurora PostgreSQL 18에서는 꺼 두는 쪽이 기본값이 됐다
 
-여기서부터는 개인적인 생각입니다.
-
 가장 눈여겨볼 변화로는 Aurora PostgreSQL 18이 `max_parallel_workers_per_gather` 기본값을 0으로 둔 점을 꼽습니다.[^aws-aurora-pq] PostgreSQL 자체와 RDS for PostgreSQL, Aurora PostgreSQL 17 이하는 기본값이 2입니다.[^pg-resource][^aws-rds-pq][^aws-aurora-pq] 기본 파라미터를 쓰면 같은 쿼리라도 서비스와 메이저 버전에 따라 병렬 실행 여부가 달라질 수 있습니다. OLTP에는 반가운 기본값이지만 Aurora PostgreSQL 17에서 18로 올리거나 RDS에서 Aurora PostgreSQL 18로 옮기는 팀은 병렬 실행 덕을 보던 리포트·배치 쿼리가 있는지 먼저 찾아 두는 편이 좋다고 봅니다. 그런 쿼리는 옮긴 뒤 역할이나 세션 단위로 다시 켜면 됩니다.
 
 운영에서는 워커가 모자랄 때가 더 까다롭습니다. 병렬 계획은 워커를 얻지 못해도 오류 없이 리더 혼자 돌고[^pg-when][^aws-p2], 그 결과가 플래너가 버린 직렬 계획보다 느릴 수 있습니다.[^aws-p2] 주로 피크 때 생기고 나중에 EXPLAIN ANALYZE로는 재현되지 않으니 원인을 짚기 어렵습니다. PostgreSQL 18의 `parallel_workers_to_launch`와 `parallel_workers_launched`는 이 차이를 누적값으로 남깁니다.[^pg-monitoring][^pg-pgss] 병렬 실행을 켜 둔 인스턴스라면 두 값의 차이를 대시보드에 올려 두는 것만으로도 진단이 한결 쉬워진다고 생각합니다. 이 열은 PostgreSQL 18에서 추가됐으므로[^pg-rel18], 17 이하에서는 auto_explain으로 느린 문장의 계획을 EXPLAIN ANALYZE 형식으로 남기는 방법을 생각해 볼 수 있습니다. 이때도 `auto_explain.log_min_duration`을 정해야 기록이 남고, `auto_explain.log_analyze`를 켜면 모든 문장에서 노드별 시간을 재 성능이 크게 나빠질 수 있다는 점도 따져야 합니다.[^pg17-autoexplain]
