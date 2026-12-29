@@ -76,5 +76,6 @@
   "ringmabell-flow": {"pitch": 272},
   "kiro-harness-flow": {"pitch": 185.5},
   "claude-harness-flow": {"pitch": 408},
-  "pdf-to-gp-flow": {"pitch": 272}
+  "pdf-to-gp-flow": {"pitch": 272},
+  "aurora-io-optimized-decision": {"pitch": 149}
 }

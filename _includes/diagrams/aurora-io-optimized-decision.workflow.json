@@ -1,0 +1,187 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Aurora I/O-Optimized 전환을 검토하는 순서",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/aurora-io-optimized-decision.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "점검·신호",
+          "visible": true
+        },
+        "database": {
+          "label": "I/O-Optimized 검토",
+          "visible": true
+        },
+        "external": {
+          "label": "먼저 할 일·다른 원인",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "check",
+      "label": "점검 순서"
+    },
+    {
+      "id": "stop",
+      "label": "판단"
+    }
+  ],
+  "mainPath": [
+    "bill",
+    "cpu",
+    "binlog",
+    "wait",
+    "latency",
+    "go"
+  ],
+  "nodes": [
+    {
+      "id": "bill",
+      "lane": "check",
+      "type": "cloud",
+      "label": "I/O 비용 25% 이상?",
+      "sublabel": "Aurora 청구액 기준",
+      "width": 124,
+      "col": 0
+    },
+    {
+      "id": "cpu",
+      "lane": "check",
+      "col": 1,
+      "type": "cloud",
+      "label": "CPU 여유 있음?",
+      "sublabel": "라이터 CPU",
+      "width": 124
+    },
+    {
+      "id": "binlog",
+      "lane": "check",
+      "col": 2,
+      "type": "cloud",
+      "label": "바이너리 로그",
+      "sublabel": "커밋 대기 원인 아님?",
+      "width": 124
+    },
+    {
+      "id": "wait",
+      "lane": "check",
+      "col": 3,
+      "type": "cloud",
+      "label": "대기 이벤트 1위",
+      "sublabel": "redo_log_flush",
+      "width": 124
+    },
+    {
+      "id": "latency",
+      "lane": "check",
+      "col": 4,
+      "type": "cloud",
+      "label": "커밋 지연 증가",
+      "sublabel": "처리량과 거의 같은 속도",
+      "width": 124
+    },
+    {
+      "id": "go",
+      "lane": "check",
+      "col": 5,
+      "type": "database",
+      "label": "전환 검토",
+      "sublabel": "두 구성 비용 비교",
+      "width": 124
+    },
+    {
+      "id": "costup",
+      "lane": "stop",
+      "type": "external",
+      "label": "비용 늘 가능성",
+      "sublabel": "성능 이유 없으면 멈춤",
+      "width": 124,
+      "col": 0
+    },
+    {
+      "id": "resize",
+      "lane": "stop",
+      "col": 1,
+      "type": "external",
+      "label": "인스턴스 조정",
+      "sublabel": "크기부터 바꾼다",
+      "width": 124
+    },
+    {
+      "id": "off",
+      "lane": "stop",
+      "col": 2,
+      "type": "external",
+      "label": "쓰는지 확인",
+      "sublabel": "안 쓰면 끈다",
+      "width": 124
+    },
+    {
+      "id": "row",
+      "lane": "stop",
+      "col": 4,
+      "type": "external",
+      "label": "행 경합 가능성",
+      "sublabel": "BlockedTransactions",
+      "width": 124
+    }
+  ],
+  "edges": [
+    {
+      "from": "bill",
+      "to": "cpu",
+      "variant": "emphasis"
+    },
+    {
+      "from": "cpu",
+      "to": "binlog",
+      "variant": "emphasis"
+    },
+    {
+      "from": "binlog",
+      "to": "wait",
+      "variant": "emphasis"
+    },
+    {
+      "from": "wait",
+      "to": "latency",
+      "variant": "emphasis"
+    },
+    {
+      "from": "latency",
+      "to": "go",
+      "variant": "emphasis"
+    },
+    {
+      "from": "bill",
+      "to": "costup",
+      "variant": "dashed",
+      "label": "25% 미만"
+    },
+    {
+      "from": "cpu",
+      "to": "resize",
+      "variant": "dashed",
+      "label": "CPU 포화"
+    },
+    {
+      "from": "binlog",
+      "to": "off",
+      "variant": "dashed",
+      "label": "대기 추가"
+    },
+    {
+      "from": "latency",
+      "to": "row",
+      "variant": "dashed",
+      "label": "차단 많고 지연 평평"
+    }
+  ]
+}
