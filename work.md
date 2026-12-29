@@ -43,7 +43,7 @@ GitHub 에 공개한 프로젝트입니다.
 | 이름 | 한 일 | 스택 |
 | --- | --- | --- |
 | [holiday-kr](https://github.com/TeiNam/holiday-kr) | API 키와 네트워크 없이 대한민국 공휴일을 확인하는 Rust 크레이트. 대체·임시공휴일과 선거일까지 담았다 | Rust |
-| [pdf-to-gp-converter](https://github.com/TeiNam/pdf-to-gp-converter) | 조판된 악보 PDF 에서 음·리듬·코드·한글 가사를 읽어 Guitar Pro 파일로 바꾸는 CLI | Python · Guitar Pro (.gp5) |
+| [pdf-to-gp-converter](https://github.com/TeiNam/pdf-to-gp-converter) | 악보 PDF 와 스캔한 멜로디 악보에서 음·리듬·코드·한글 가사를 읽어 Guitar Pro 파일로 바꾸는 CLI | Python · Guitar Pro (.gp5) |
 | [RingMaBell](https://github.com/TeiNam/RingMaBell) | 노래에서 원하는 구간을 잘라 아이폰 벨소리로 저장하는 macOS 앱 | Swift · SwiftUI · macOS 15+ |
 | [AirComix-Server-Python](https://github.com/TeiNam/AirComix-Server-Python) | NAS 나 PC 에 있는 만화를 AirComix iOS 앱에서 바로 읽게 하는 서버. PHP 판을 Python 으로 옮겼다 | Python · FastAPI · Docker |
 {: .col-table}
