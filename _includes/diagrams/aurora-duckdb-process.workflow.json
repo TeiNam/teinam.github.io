@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Aurora 안에서 DuckDB가 도는 자리",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/aurora-duckdb-process.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "같은 프로세스 안의 DuckDB",
+          "visible": true
+        },
+        "database": {
+          "label": "함께 쓰는 데이터",
+          "visible": true
+        },
+        "backend": {
+          "label": "PostgreSQL 백엔드",
+          "visible": true
+        },
+        "external": {
+          "label": "애플리케이션",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "a",
+      "label": "세션 A"
+    },
+    {
+      "id": "s",
+      "label": "모든 세션이 함께 쓰는 곳"
+    },
+    {
+      "id": "b",
+      "label": "세션 B"
+    }
+  ],
+  "mainPath": [
+    "appa",
+    "pga",
+    "ducka",
+    "cache",
+    "lake"
+  ],
+  "nodes": [
+    {
+      "id": "appa",
+      "lane": "a",
+      "col": 0,
+      "type": "external",
+      "label": "연결 A",
+      "sublabel": "SQL 쿼리",
+      "width": 142
+    },
+    {
+      "id": "pga",
+      "lane": "a",
+      "col": 1,
+      "type": "backend",
+      "label": "PostgreSQL",
+      "sublabel": "백엔드 프로세스",
+      "width": 142
+    },
+    {
+      "id": "ducka",
+      "lane": "a",
+      "col": 2,
+      "type": "cloud",
+      "label": "DuckDB",
+      "sublabel": "같은 프로세스, 여러 스레드",
+      "width": 142
+    },
+    {
+      "id": "cache",
+      "lane": "s",
+      "col": 3,
+      "type": "database",
+      "label": "S3 읽기 캐시",
+      "sublabel": "인스턴스 로컬 스토리지",
+      "width": 142
+    },
+    {
+      "id": "lake",
+      "lane": "s",
+      "col": 4,
+      "type": "database",
+      "label": "S3",
+      "sublabel": "Iceberg·Parquet",
+      "width": 142
+    },
+    {
+      "id": "appb",
+      "lane": "b",
+      "col": 0,
+      "type": "external",
+      "label": "연결 B",
+      "sublabel": "SQL 쿼리",
+      "width": 142
+    },
+    {
+      "id": "pgb",
+      "lane": "b",
+      "col": 1,
+      "type": "backend",
+      "label": "PostgreSQL",
+      "sublabel": "백엔드 프로세스",
+      "width": 142
+    },
+    {
+      "id": "duckb",
+      "lane": "b",
+      "col": 2,
+      "type": "cloud",
+      "label": "DuckDB",
+      "sublabel": "같은 프로세스, 여러 스레드",
+      "width": 142
+    }
+  ],
+  "edges": [
+    {
+      "from": "appa",
+      "to": "pga",
+      "variant": "emphasis"
+    },
+    {
+      "from": "pga",
+      "to": "ducka",
+      "variant": "emphasis",
+      "label": "실행을 넘김"
+    },
+    {
+      "from": "ducka",
+      "to": "cache",
+      "variant": "emphasis"
+    },
+    {
+      "from": "cache",
+      "to": "lake",
+      "variant": "dashed",
+      "label": "없으면"
+    },
+    {
+      "from": "appb",
+      "to": "pgb",
+      "variant": "emphasis"
+    },
+    {
+      "from": "pgb",
+      "to": "duckb",
+      "variant": "emphasis"
+    },
+    {
+      "from": "duckb",
+      "to": "cache",
+      "variant": "emphasis"
+    }
+  ]
+}

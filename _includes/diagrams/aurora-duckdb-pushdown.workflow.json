@@ -1,0 +1,142 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "쿼리가 넘어가는 두 가지 방식",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/aurora-duckdb-pushdown.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": {
+          "label": "DuckDB가 하는 일",
+          "visible": true
+        },
+        "database": {
+          "label": "PostgreSQL로 올라오는 행",
+          "visible": true
+        },
+        "backend": {
+          "label": "PostgreSQL이 하는 일",
+          "visible": true
+        },
+        "external": {
+          "label": "쿼리",
+          "visible": true
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "full",
+      "label": "전체 쿼리 푸시다운"
+    },
+    {
+      "id": "scan",
+      "label": "테이블 스캔 푸시다운"
+    }
+  ],
+  "mainPath": [
+    "sql",
+    "check",
+    "fduck",
+    "frow"
+  ],
+  "nodes": [
+    {
+      "id": "sql",
+      "lane": "full",
+      "col": 0,
+      "type": "external",
+      "label": "월별 집계 쿼리",
+      "sublabel": "약 6천만 행, 84개 월",
+      "width": 142
+    },
+    {
+      "id": "check",
+      "lane": "full",
+      "col": 1,
+      "type": "backend",
+      "label": "지원 여부 확인",
+      "sublabel": "함수·타입·정렬 규칙 등",
+      "width": 142
+    },
+    {
+      "id": "fduck",
+      "lane": "full",
+      "col": 2,
+      "type": "cloud",
+      "label": "DuckDB",
+      "sublabel": "스캔 + 집계",
+      "width": 142
+    },
+    {
+      "id": "frow",
+      "lane": "full",
+      "col": 3,
+      "type": "database",
+      "label": "84행",
+      "sublabel": "집계 결과만 올라옴",
+      "width": 142
+    },
+    {
+      "id": "sduck",
+      "lane": "scan",
+      "col": 2,
+      "type": "cloud",
+      "label": "DuckDB",
+      "sublabel": "외부 테이블 스캔만",
+      "width": 142
+    },
+    {
+      "id": "srow",
+      "lane": "scan",
+      "col": 3,
+      "type": "database",
+      "label": "약 6천만 행",
+      "sublabel": "모두 올라옴",
+      "width": 142
+    },
+    {
+      "id": "agg",
+      "lane": "scan",
+      "col": 4,
+      "type": "backend",
+      "label": "PostgreSQL",
+      "sublabel": "집계",
+      "width": 142
+    }
+  ],
+  "edges": [
+    {
+      "from": "sql",
+      "to": "check",
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "fduck",
+      "variant": "emphasis",
+      "label": "모두 지원"
+    },
+    {
+      "from": "fduck",
+      "to": "frow",
+      "variant": "emphasis"
+    },
+    {
+      "from": "check",
+      "to": "sduck",
+      "label": "하나라도 미지원"
+    },
+    {
+      "from": "sduck",
+      "to": "srow"
+    },
+    {
+      "from": "srow",
+      "to": "agg"
+    }
+  ]
+}
