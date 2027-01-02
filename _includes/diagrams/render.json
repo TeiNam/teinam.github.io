@@ -78,5 +78,7 @@
   "claude-harness-flow": {"pitch": 408},
   "pdf-to-gp-flow": {"pitch": 204},
   "aurora-io-optimized-decision": {"pitch": 149},
-  "aurora-iceberg-query-path": {"pitch": 198}
+  "aurora-iceberg-query-path": {"pitch": 198},
+  "aurora-duckdb-process": {"pitch": 196},
+  "aurora-duckdb-pushdown": {"pitch": 196}
 }
