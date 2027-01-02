@@ -77,5 +77,6 @@
   "kiro-harness-flow": {"pitch": 185.5},
   "claude-harness-flow": {"pitch": 408},
   "pdf-to-gp-flow": {"pitch": 204},
-  "aurora-io-optimized-decision": {"pitch": 149}
+  "aurora-io-optimized-decision": {"pitch": 149},
+  "aurora-iceberg-query-path": {"pitch": 198}
 }

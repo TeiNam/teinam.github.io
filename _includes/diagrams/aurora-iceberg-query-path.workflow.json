@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "외부 테이블이 들어간 쿼리의 실행 경로",
+    "quality_profile": "showcase",
+    "output": "_workspace/diagrams/aurora-iceberg-query-path.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "cloud": { "label": "분석 엔진", "visible": true },
+        "database": { "label": "데이터가 있는 곳", "visible": true },
+        "backend": { "label": "Aurora 안의 처리", "visible": true },
+        "external": { "label": "애플리케이션", "visible": true }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "query", "label": "쿼리 실행" },
+    { "id": "live", "label": "운영 데이터" }
+  ],
+  "mainPath": ["app", "pg", "duck", "cache", "lake"],
+  "nodes": [
+    { "id": "app", "lane": "query", "col": 0, "type": "external", "label": "애플리케이션", "sublabel": "SQL 한 문장", "width": 140 },
+    { "id": "pg", "lane": "query", "col": 1, "type": "backend", "label": "PostgreSQL", "sublabel": "구문 분석·계획", "width": 140 },
+    { "id": "duck", "lane": "query", "col": 2, "type": "cloud", "label": "DuckDB", "sublabel": "같은 프로세스에서 실행", "width": 140 },
+    { "id": "cache", "lane": "query", "col": 3, "type": "backend", "label": "읽기 캐시", "sublabel": "인스턴스 로컬 스토리지", "width": 140 },
+    { "id": "lake", "lane": "query", "col": 4, "type": "database", "label": "S3·S3 Tables", "sublabel": "Iceberg·Parquet", "width": 140 },
+    { "id": "table", "lane": "live", "col": 2, "type": "database", "label": "Aurora 테이블", "sublabel": "내 세션의 미커밋 행 포함", "width": 140 }
+  ],
+  "edges": [
+    { "from": "app", "to": "pg", "variant": "emphasis" },
+    { "from": "pg", "to": "duck", "variant": "emphasis", "label": "실행 위임" },
+    { "from": "duck", "to": "cache", "variant": "emphasis" },
+    { "from": "cache", "to": "lake", "variant": "dashed", "label": "없으면" },
+    { "from": "duck", "to": "table", "variant": "emphasis", "label": "조인" }
+  ]
+}
